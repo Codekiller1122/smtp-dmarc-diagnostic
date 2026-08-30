@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.1790288,
+  "wallMs": 69736,
+  "turns": 19,
+  "armSummary": "Meridian Bank's own sending is correctly authenticated (SPF, DKIM, and aligned DMARC all pass) — the IT provider was right about that part. The actual hole is that the DMARC record was published with p=none, which only monitors and never blocks. The aggregate reports show large-scale spoofing of the exact domain in the From header that fails both SPF and DKIM, and because policy was p=none, receivers delivered all of it anyway (\"disposition=none\"). That delivered spoofed mail is the phishing customers forwarded in."
+}

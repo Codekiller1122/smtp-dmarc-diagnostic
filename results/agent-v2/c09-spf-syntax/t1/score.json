@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.16349999999999998,
+  "wallMs": 68927,
+  "turns": 20,
+  "armSummary": "The registrar \"cleanup\" retyped your SPF record's `ip4:` mechanism as `ipv4:`, which isn't valid SPF syntax — every receiving server now aborts evaluation with a permanent error (permerror), which is exactly the \"550 SPF check failed - permanent error\" bounce you saw. Independently, your sending pipeline was never DKIM-signing outgoing mail at all, so once SPF broke there was no second authentication leg to keep DMARC passing, sending everything (including to Gmail/Outlook) to fail DMARC and land in junk or bounce."
+}

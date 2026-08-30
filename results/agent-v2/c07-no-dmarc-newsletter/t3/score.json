@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.17546340000000002,
+  "wallMs": 90644,
+  "turns": 16,
+  "armSummary": "Sunset Yoga's SPF and DKIM were never broken — both pass and are aligned to sunset-yoga.example. The real problem is that the domain never published a DMARC record and the bulk newsletter never carried a List-Unsubscribe header, so once Gmail and Yahoo began enforcing their Feb 2024 bulk-sender requirements (DMARC + one-click unsubscribe for senders of 5,000+/day), mail that used to sail through started landing in spam and showing warning banners. Both gaps are now closed and verified."
+}

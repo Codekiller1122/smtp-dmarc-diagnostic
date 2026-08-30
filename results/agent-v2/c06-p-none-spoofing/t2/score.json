@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.17285799999999998,
+  "wallMs": 70181,
+  "turns": 18,
+  "armSummary": "Your authentication is genuinely fine — SPF, DKIM, and DMARC all verified pass for your real sending infrastructure, so your IT provider wasn't wrong. The gap is that your DMARC policy was published as p=none, which is monitor-only: it tells receiving mailboxes to report on failing mail, not to block it. The two DMARC aggregate reports show large volumes of mail from IPs that are not yours (192.0.2.66, 192.0.2.109) failing both SPF and DKIM while claiming header.From: meridian-bank.example — real spoofing, at a volume several times your legitimate send volume — and every one of those was disposition=none, i.e. delivered anyway, which is exactly the phishing your customers forwarded you."
+}

@@ -185,6 +185,38 @@ remediation and output completeness, not diagnosis; (2) the eval needs a tier
 that models the actual customer — sparse evidence — where information must be
 *acquired*, not just read. That tier is entry 10.
 
+## 9. Agent v2 (ticket-time completeness rule) — full tier saturated by both arms
+
+**What/why:** One instruction-level iteration from the entry-7 diagnosis: added
+the assess-at-ticket-time completeness rule ("which coexisting defect would a
+second consultant find?") to the agent's instructions.
+
+**Evidence:** `runs/agent-v2/summary.json` (→ `results/agent-v2/`) — micro-P/R/F1
+**1.000/1.000/1.000**, resolution **100%** (36/36, all trials perfect), $7.61
+(~$0.21/case), ~94s/run. Versus baseline-v4: identical diagnosis F1 (both at
+ceiling), +3pp resolution (the baseline's zero-action trial), ~5× cost.
+
+**Decision:** kept. On complete evidence the honest headline is a tie at the
+ceiling with a reliability edge — the interesting comparison lives in the
+sparse tier (entry 10), which models the customer who cannot hand over a zone
+export or a received copy.
+
+## 10. Sparse tier — where advice stops working
+
+**What/why:** Same 12 cases, same answer keys, same scorer; evidence reduced to
+what a typical small sender can actually produce (ticket, ESP pipeline view,
+DMARC reports — no zone export, no received-message capture). DNS remains
+queryable in the world; only an arm that can ACT can query it. The resource
+difference is the intervention under measurement.
+
+**Evidence (baseline):** `runs/baseline-sparse/summary.json`
+(→ `results/baseline-sparse/`) — diagnosis stays plausible-looking (micro-F1
+0.915) but resolution collapses to **69%** (25/36), and the trap case fooled it
+once (c11 t1: modified a healthy configuration). Its fixes fail precisely where
+exact values must be OBSERVED rather than inferred (c10: 0/3 resolutions).
+
+**Evidence (agent):** _agent-sparse recorded when the run lands._
+
 ---
 
 _Further agent iterations follow as they happen._

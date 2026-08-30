@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.2091426,
+  "wallMs": 97657,
+  "turns": 19,
+  "armSummary": "Every vendor (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro) told you to add their \"include\" to your SPF record, and each guide was correct in isolation — but stacked together the chain requires 11 DNS lookups to resolve, one over RFC 7208's hard limit of 10. Once the limit is exceeded, receivers must treat the whole SPF check as a permanent error (PermError) and effectively fail it, regardless of whether the real sending IP was actually authorized. Separately, you've never enabled DKIM, so there was no second, independent way for mail to authenticate — meaning the SPF break was a total DMARC failure at Microsoft, driving mail to junk."
+}

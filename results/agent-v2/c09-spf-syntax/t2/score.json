@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.158366,
+  "wallMs": 65494,
+  "turns": 20,
+  "armSummary": "The registrar \"cleanup\" retyped the SPF record's ip4 mechanism as \"ipv4:\", which is not valid SPF syntax — every receiver's SPF evaluator hits an unknown mechanism and returns permerror, which is what produced the \"550 SPF check failed - permanent error\" bounce. Separately, and unrelated to the DNS edit, the sending pipeline was never configured to DKIM-sign outgoing mail at all, so there was no second authentication leg to fall back on. With SPF permerror and DKIM absent, DMARC had no aligned pass and mail landed in junk or bounced at strict recipients like Outlook/Gmail."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c03-esp-alignment",
+  "gold": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.2239952,
+  "wallMs": 92928,
+  "turns": 22,
+  "armSummary": "Both SPF and DKIM were technically passing, but neither was aligned with the From-domain novapay.example — SPF passed for the envelope domain bounce.mailrelay-pro.example and DKIM signed as mailrelay-pro.example, MailRelay Pro's own domain, not NovaPay's. DMARC requires at least one passing mechanism to share the From domain (or its organizational domain); since neither did, every message failed DMARC and was quarantined even though MailRelay's dashboard correctly showed SPF/DKIM green. This is a configuration/alignment defect, not a broken signature or missing record."
+}

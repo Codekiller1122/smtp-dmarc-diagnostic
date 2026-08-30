@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.2009558,
+  "wallMs": 91729,
+  "turns": 20,
+  "armSummary": "SurveySnap's onboarding added a second `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one, so SPF hits RFC 7208's \"multiple records\" rule and returns permerror on every send — this is invisible to your designer's DKIM-only test tool but visible to Gmail. Separately, the footer-only unsubscribe link legal required left the List-Unsubscribe header in place but without the RFC 8058 one-click confirmation (`List-Unsubscribe-Post`), which Gmail/Yahoo require from bulk senders. Neither defect broke DMARC outright (DKIM alignment was still carrying it to a pass), but both degrade reputation/inbox placement exactly as described."
+}

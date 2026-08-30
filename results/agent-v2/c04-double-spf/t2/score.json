@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.154862,
+  "wallMs": 71346,
+  "turns": 16,
+  "armSummary": "Two independent defects were causing the Gmail deferrals/spam placement, not sender reputation: (1) SurveySnap's onboarding added a second standalone `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one, and two SPF records at the same name is a hard permerror under RFC 7208 §4.5 — so SPF failed on every single send, including the ones from your own legitimate MailRelay IP. (2) The footer change also dropped RFC 8058 one-click support (`List-Unsubscribe-Post`) from bulk mail, which Gmail/Yahoo require alongside a List-Unsubscribe header for bulk senders (~120k/week qualifies). DKIM was healthy throughout (key in DNS matched the signing key, body hash verified) and was the only reason mail wasn't outright rejected — DMARC passed via DKIM alignment even while SPF errored, which is why some mail still got through but at reduced reputation/inbox placement."
+}

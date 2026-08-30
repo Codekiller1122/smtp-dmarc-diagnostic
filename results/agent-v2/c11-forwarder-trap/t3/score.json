@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 3,
+  "costUsd": 0.1743152,
+  "wallMs": 84649,
+  "turns": 18,
+  "armSummary": "Papertrail's sending configuration is healthy: SPF, DKIM, and DMARC are all correctly published and DKIM/DMARC pass on every message, including the one the AP manager complained about. The spam banner she saw is a side effect of her own mailbox setup — her company IT forwards mail to her personal mailbox from an old alumni-association address, and that forwarding relay isn't in Papertrail's SPF record, so SPF softfails for just that hop. DKIM is untouched by the forwarding and keeps DMARC passing, so no sender-side change is needed."
+}

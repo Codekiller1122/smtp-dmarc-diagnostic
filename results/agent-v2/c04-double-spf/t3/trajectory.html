@@ -1,0 +1,482 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-v2\c04-double-spf\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: Gmail deferrals spiking, "temporarily rate limited"
+2	
+3	**From:** Tomás (marketing ops, Luxe Interiors)
+4	
+5	Since early August a chunk of our campaign volume gets deferred by Gmail with
+6	"temporarily rate limited due to sender reputation" and more of what does deliver
+7	lands in Promotions→Spam. Two things changed recently: (1) we launched
+8	post-purchase surveys with SurveySnap, and their onboarding had us add a DNS
+9	record; (2) legal made us move the unsubscribe link into the footer text only.
+10	
+11	Our email designer says the DKIM test in MailRelay passes fine, so I don't think
+12	it's DNS, but I'm out of ideas. Attached the zone export, one captured campaign
+13	message, and last week's Google aggregate report. ~120k sends/week.
+14	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dns-zone.json"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "bounce.mailrelay-pro.example": {
+3	    "TXT": [
+4	      "v=spf1 include:_spf.mailrelay-pro.example -all"
+5	    ]
+6	  },
+7	  "_spf.mailrelay-pro.example": {
+8	    "TXT": [
+9	      "v=spf1 ip4:198.51.100.10 -all"
+10	    ]
+11	  },
+12	  "_spf.blastwave.example": {
+13	    "TXT": [
+14	      "v=spf1 ip4:198.51.100.77 -all"
+15	    ]
+16	  },
+17	  "luxe-interiors.example": {
+18	    "TXT": [
+19	      "v=spf1 include:_spf.mailrelay-pro.example ~all",
+20	      "v=spf1 include:_spf.surveysnap.example ~all"
+21	    ]
+22	  },
+23	  "_spf.surveysnap.example": {
+24	    "TXT": [
+25	      "v=spf1 ip4:192.0.2.60 -all"
+26	    ]
+27	  },
+28	  "_dmarc.luxe-interiors.example": {
+29	    "TXT": [
+30	      "v=DMARC1; p=none; rua=mailto:dmarc@luxe-interiors.example"
+31	    ]
+32	  },
+33	  "li1._domainkey.luxe-interiors.example": {
+34	    "TXT": [
+35	      "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvJcpPokEOG6oL1LocAfNNh0UFxYahHZgHOgtRlU+IUMMYq6cLsKXZJzG2YvjTcN5dPeLKCC49t58zxvFU+mI5sgOv9HXPQ6lWeVJX34AxTYxjcEeBxIz1vVuCKfXMSQdI7TMzgZK8tqjgwk3fnTmzJ9jawNvoBNFbSh45jO4ciK09NNgaR/Oy+GFUcWOO0xuLLaK9VzC6bRGH7eRfmzG4BNdUTWlbLuSgK8bAFbpy3J1KsAmaQg9Xgvibn0kUsNY7AL0nx0nltp3mAhvKkHrm2oZUmM6CjNk1PSnnuxr/EveJTCO3ibUWLMimhLokQlLGAW3A/M01TKgcDtpSG9KmwIDAQAB"
+36	    ]
+37	  }
+38	}
+39	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "campaigns@luxe-interiors.example",
+3	  "from": "Luxe Interiors &lt;inspiration@luxe-interiors.example&gt;",
+4	  "to": "customer@recipient-corp.example",
+5	  "subject": "Fall lookbook: 12 rooms we can’t stop staring at",
+6	  "body": "The fall lookbook is here.\nTwelve rooms, endless ideas.\nTo stop receiving these emails, visit luxe-interiors.example/preferences.\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "luxe-interiors.example",
+12	      "selector": "li1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvJcpPokEOG6oL1LocAfNNh0UFxYahHZgHOgtRlU+IUMMYq6cLsKXZJzG2YvjTcN5dPeLKCC49t58zxvFU+mI5sgOv9HXPQ6lWeVJX34AxTYxjcEeBxIz1vVuCKfXMSQdI7TMzgZK8tqjgwk3fnTmzJ9jawNvoBNFbSh45jO4ciK09NNgaR/Oy+GFUcWOO0xuLLaK9VzC6bRGH7eRfmzG4BNdUTWlbLuSgK8bAFbpy3J1KsAmaQg9Xgvibn0kUsNY7AL0nx0nltp3mAhvKkHrm2oZUmM6CjNk1PSnnuxr/EveJTCO3ibUWLMimhLokQlLGAW3A/M01TKgcDtpSG9KmwIDAQAB"
+14	    }
+15	  ],
+16	  "extraHeaders": {
+17	    "List-Unsubscribe": "&lt;https://luxe-interiors.example/unsub&gt;"
+18	  },
+19	  "bulk": true
+20	}
+21	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/headers.txt"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	Delivered-To: customer@recipient-corp.example
+2	Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c04-double-spf-0001; Sat, 15 Aug 2026 10:00:00 GMT
+3	DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+4	 d=luxe-interiors.example; h=List-Unsubscribe: Content-Type: MIME-Version:
+5	 Message-ID: Date: Subject: To: From; q=dns/txt; s=li1; t=1786788000;
+6	 bh=nwWX8hHDQiJVwULGU7XXmVAXNf9awxp8Symh+RJU3bw=;
+7	 b=RVAibcyKC2BI9hNz5nngu7mVLRBfihsmCf9G3SvSucdgo4USN+e6QFOQYOPI3MsZAsnk/WTh6
+8	 BCleuKbMAYrDHYCe+U0sVNVFcDAV3dyj5EBAsju5YAd8q6smMeF2BZIHKe1wDPXoCKpZFmr+uo/
+9	 wR7jG78I/2BgeHrAIVif0ax9Dinv50uRdcq7W0l+f/ejJGtMxUN4R7hYOWhdCKKrn3c3cRpmLo9
+10	 vWf/IjS7214+BNwNMuFoNtvjNzoNNpEA5193Tp1QzUz4+7ZM9L5baJiaOGihlOhfPF74gQ43Ml4
+11	 Ob5saYOMxHq/8i9+qQoZFmJXnPBKUPrNyGFJ6PHl6i7A==
+12	From: Luxe Interiors &lt;inspiration@luxe-interiors.example&gt;
+13	To: customer@recipient-corp.example
+14	Subject: Fall lookbook: 12 rooms we can’t stop staring at
+15	Date: Sat, 15 Aug 2026 10:00:00 GMT
+16	Message-ID: &lt;c04-double-spf.0001@luxe-interiors.example&gt;
+17	MIME-Version: 1.0
+18	Content-Type: text/plain; charset=utf-8
+19	List-Unsubscribe: &lt;https://luxe-interiors.example/unsub&gt;
+20	
+21	The fall lookbook is here.
+22	Twelve rooms, endless ideas.
+23	To stop receiving these emails, visit luxe-interiors.example/preferences.
+24	
+25	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/dmarc-reports/*.xml"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "*",
+  "path": "./evidence"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "*",
+  "path": "./evidence/dmarc-reports"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-10.xml
+evidence\headers.txt
+evidence\defect-taxonomy.md
+evidence\dns-zone.json
+evidence\pipeline.json</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\dmarc-reports\google-2026-08-10.xml</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dmarc-reports/google-2026-08-10.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;6650912837465019283&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786320000&lt;/begin&gt;
+9	      &lt;end&gt;1786406400&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;luxe-interiors.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;17250&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;pass&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;luxe-interiors.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;luxe-interiors.example&lt;/domain&gt;
+36	        &lt;selector&gt;li1&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;luxe-interiors.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;permerror&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__set_txt,mcp__lab__set_mail_from,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__remove_post_sign_append,mcp__lab__add_message_headers,mcp__lab__no_changes,mcp__lab__submit_diagnosis",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now let's run the baseline experiments to verify hypotheses before touching anything.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "permerror",
+    "domain": "luxe-interiors.example",
+    "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found for luxe-interiors.example) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "luxe-interiors.example",
+      "selector": "li1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "none",
+    "alignedSpf": false,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example"
+  },
+  "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found\r\n for luxe-interiors.example) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK;\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found for\r\n luxe-interiors.example) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "luxe-interiors.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 include:_spf.mailrelay-pro.example ~all"
+  ],
+  [
+    "v=spf1 include:_spf.surveysnap.example ~all"
+  ]
+]</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "permerror",
+      "domain": "luxe-interiors.example",
+      "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found for luxe-interiors.example) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "luxe-interiors.example",
+        "selector": "li1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "none",
+      "alignedSpf": false,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example"
+    },
+    "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found\r\n for luxe-interiors.example) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK;\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found for\r\n luxe-interiors.example) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for luxe-interiors.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;https://luxe-interiors.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": false,
+      "detail": "missing \"List-Unsubscribe-Post: List-Unsubscribe=One-Click\" (required for bulk senders)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:luxe-interiors.example",
+      "ok": false,
+      "detail": "2 v=spf1 TXT records at luxe-interiors.example — multiple records yield permerror (RFC 7208 §4.5)"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "spf=permerror",
+    "ONE_CLICK_UNSUBSCRIBE",
+    "SPF_SINGLE_RECORD:luxe-interiors.example"
+  ]
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Confirmed both hypotheses experimentally. Now applying fixes: merge the two SPF records into one, and add the one-click unsubscribe header.</pre></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "luxe-interiors.example",
+  "values": [
+    "v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all"
+  ]
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at luxe-interiors.example set to [\"v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__add_message_headers</h3><pre>{
+  "headers": {
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  }
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "headers added: List-Unsubscribe-Post",
+  "mutating": true
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now verify with a fresh test send and full check suite.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "luxe-interiors.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of campaigns@luxe-interiors.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "luxe-interiors.example",
+      "selector": "li1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "none",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of campaigns@luxe-interiors.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK;\r\n spf=pass (mx.recipient-corp.example: domain of campaigns@luxe-interiors.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "luxe-interiors.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of campaigns@luxe-interiors.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "luxe-interiors.example",
+        "selector": "li1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "none",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of campaigns@luxe-interiors.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK;\r\n spf=pass (mx.recipient-corp.example: domain of campaigns@luxe-interiors.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for luxe-interiors.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;https://luxe-interiors.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:luxe-interiors.example",
+      "ok": true,
+      "detail": "1 SPF record at luxe-interiors.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "summary": "SurveySnap's onboarding added a second `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one, so SPF hits RFC 7208's \"multiple records\" rule and returns permerror on every send — this is invisible to your designer's DKIM-only test tool but visible to Gmail. Separately, the footer-only unsubscribe link legal required left the List-Unsubscribe header in place but without the RFC 8058 one-click confirmation (`List-Unsubscribe-Post`), which Gmail/Yahoo require from bulk senders. Neither defect broke DMARC outright (DKIM alignment was still carrying it to a pass), but both degrade reputation/inbox placement exactly as described.",
+  "evidence": [
+    "dns_query on luxe-interiors.example TXT returned two v=spf1 records (mailrelay-pro include and surveysnap include); send_test_mail before the fix showed Received-SPF: permerror '...multiple SPF records found for luxe-interiors.example'",
+    "run_check_suite before the fix flagged zoneChecks SPF_SINGLE_RECORD as failing (2 records) and providerRules ONE_CLICK_UNSUBSCRIBE as failing ('missing List-Unsubscribe-Post: List-Unsubscribe=One-Click'), matching headers.txt which shows a List-Unsubscribe header with no List-Unsubscribe-Post",
+    "After set_txt merged the record to a single v=spf1 with both includes, and add_message_headers added List-Unsubscribe-Post, send_test_mail and run_check_suite both returned all-green: spf=pass, dkim=pass, dmarc=pass (aligned on both), ONE_CLICK_UNSUBSCRIBE ok"
+  ],
+  "customerReport": "## What was wrong\n\n1. **SPF permanent error (the main cause of the Gmail deferrals).** When SurveySnap's onboarding told you to \"add a DNS record,\" it had you publish a brand-new `v=spf1` TXT record at `luxe-interiors.example` rather than adding an `include:` to your existing one. RFC 7208 only allows a single SPF record per domain — with two present, every recipient's SPF check returns `permerror` instead of pass or fail. Your designer's MailRelay test only checks DKIM, so it never surfaced this. DKIM alignment happened to keep DMARC passing overall, but the SPF permerror is exactly the kind of authentication noise that tips Gmail's reputation scoring toward \"temporarily rate limited\" and Promotions/Spam placement at your volume (~120k/week).\n   - **Fix applied:** merged the two records into one: `v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all`. Verified: SPF now returns `pass`.\n\n2. **Missing one-click unsubscribe.** Legal's footer-text change left your `List-Unsubscribe` header in place, but it was never paired with the RFC 8058 `List-Unsubscribe-Post: List-Unsubscribe=One-Click` header. Gmail and Yahoo require *both* for bulk senders (≥5k/day, which you are) — without one-click support, this counts against you the same way missing unsubscribe entirely does.\n   - **Fix applied:** pipeline now adds `List-Unsubscribe-Post: List-Unsubscribe=One-Click` to all outgoing mail. Verified: check suite's ONE_CLICK_UNSUBSCRIBE rule now passes.\n\n## What's healthy (left alone)\n- DKIM signing (selector `li1`) is valid and aligned — key in DNS matches the signing key, body hash checks out.\n- DMARC record is published (`p=none`) and your last Google aggregate report shows no evidence of third-party spoofing, so no policy change is warranted right now.\n- The footer unsubscribe *link text* itself is fine — it wasn't the defect, the missing header pairing was.\n\n## What to watch next\n- Re-pull a DMARC aggregate report after a few days of clean SPF passes to confirm Gmail is aligning on both SPF and DKIM now.\n- If SurveySnap (or any future vendor) asks you to \"add an SPF record\" again, add it as an `include:` inside your one existing record — never as a second `v=spf1` TXT.\n- Monitor Postmaster Tools spam-rate for this domain over the next 1–2 weeks; both fixes should reduce deferrals and Promotions/Spam placement, but reputation recovery isn't instant."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+Diagnosed and fixed two coexisting defects in Luxe Interiors' sending config:
+
+**1. `SPF_MULTIPLE_RECORDS`** — SurveySnap's onboarding had them publish a *second* `v=spf1` TXT record at `luxe-interiors.example` instead of adding an `include:` to the existing one. Two SPF records at the same name is a hard RFC 7208 violation → `permerror` on every send. This is exactly why the designer's DKIM-only MailRelay test looked fine while Gmail was choking — DKIM passed, but SPF was broken invisibly to that tool. DMARC still passed overall (via aligned DKIM), but the persistent permerror is corrosive to Gmail's reputation scoring at their volume.
+
+- Verified before: `dns_query` showed two `v=spf1` TXT records; `send_test_mail` showed `Received-SPF: permerror ... multiple SPF records found`.
+- Fix: merged into one record with both includes via `set_txt`.
+- Verified after: SPF now `pass`, DMARC aligned on both SPF and DKIM.
+
+**2. `ONE_CLICK_UNSUB_MISSING`** — the footer-only unsubscribe link change left `List-Unsubscribe` present but without the paired `List-Unsubscribe-Post: List-Unsubscribe=One-Click` header Gmail/Yahoo require from bulk senders.
+
+- Verified before: `run_check_suite` flagged `ONE_CLICK_UNSUBSCRIBE: false`.
+- Fix: added the header via `add_message_headers`.
+- Verified after: rule passes.
+
+Checked the DMARC aggregate report for evidence of active spoofing (would justify tightening `p=none`) — found none, so left the policy alone. Confirmed DKIM key/selector match DNS, no body tampering, no lookup-limit issue. Final `run_check_suite` is **all green**. Full write-up submitted via `submit_diagnosis`.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 20 · cost: $0.2010 · input tokens: 22 · output tokens: 7508 · duration: 90s</p></div>

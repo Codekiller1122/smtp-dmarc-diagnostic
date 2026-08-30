@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.16984359999999998,
+  "wallMs": 142349,
+  "turns": 18,
+  "armSummary": "Meridian Bank's own SPF, DKIM, and DMARC configuration was already correct and fully aligned — that's why your IT provider's tests showed everything passing. The phishing customers received was sent from unrelated IPs (192.0.2.66, 192.0.2.109) that fail SPF and DKIM outright and never touch your infrastructure. The gap is that your DMARC policy was `p=none`, which only monitors and never blocks — so mailbox providers deliver spoofed mail failing every check straight to the inbox anyway. I've raised the policy to `p=reject`."
+}

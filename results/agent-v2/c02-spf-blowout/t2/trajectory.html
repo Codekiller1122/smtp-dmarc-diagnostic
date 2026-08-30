@@ -1,0 +1,486 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-v2\c02-spf-blowout\t2\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dns-zone.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "bounce.mailrelay-pro.example": {
+3	    "TXT": [
+4	      "v=spf1 include:_spf.mailrelay-pro.example -all"
+5	    ]
+6	  },
+7	  "_spf.mailrelay-pro.example": {
+8	    "TXT": [
+9	      "v=spf1 ip4:198.51.100.10 -all"
+10	    ]
+11	  },
+12	  "_spf.blastwave.example": {
+13	    "TXT": [
+14	      "v=spf1 ip4:198.51.100.77 -all"
+15	    ]
+16	  },
+17	  "trailforge.example": {
+18	    "TXT": [
+19	      "v=spf1 include:_spf.helpdeskhq.example include:_spf.crmcloud.example include:_spf.billingbot.example include:_spf.mailrelay-pro.example ~all"
+20	    ]
+21	  },
+22	  "_dmarc.trailforge.example": {
+23	    "TXT": [
+24	      "v=DMARC1; p=none; rua=mailto:dmarc@trailforge.example"
+25	    ]
+26	  },
+27	  "_spf.helpdeskhq.example": {
+28	    "TXT": [
+29	      "v=spf1 include:us-east.helpdeskhq.example include:eu-west.helpdeskhq.example -all"
+30	    ]
+31	  },
+32	  "us-east.helpdeskhq.example": {
+33	    "TXT": [
+34	      "v=spf1 ip4:192.0.2.10 ip4:192.0.2.11 -all"
+35	    ]
+36	  },
+37	  "eu-west.helpdeskhq.example": {
+38	    "TXT": [
+39	      "v=spf1 ip4:192.0.2.20 -all"
+40	    ]
+41	  },
+42	  "_spf.crmcloud.example": {
+43	    "TXT": [
+44	      "v=spf1 include:pool-a.crmcloud.example include:pool-b.crmcloud.example include:pool-c.crmcloud.example -all"
+45	    ]
+46	  },
+47	  "pool-a.crmcloud.example": {
+48	    "TXT": [
+49	      "v=spf1 ip4:192.0.2.30 -all"
+50	    ]
+51	  },
+52	  "pool-b.crmcloud.example": {
+53	    "TXT": [
+54	      "v=spf1 ip4:192.0.2.31 -all"
+55	    ]
+56	  },
+57	  "pool-c.crmcloud.example": {
+58	    "TXT": [
+59	      "v=spf1 ip4:192.0.2.32 -all"
+60	    ]
+61	  },
+62	  "_spf.billingbot.example": {
+63	    "TXT": [
+64	      "v=spf1 include:tx.billingbot.example include:mkt.billingbot.example -all"
+65	    ]
+66	  },
+67	  "tx.billingbot.example": {
+68	    "TXT": [
+69	      "v=spf1 ip4:192.0.2.40 -all"
+70	    ]
+71	  },
+72	  "mkt.billingbot.example": {
+73	    "TXT": [
+74	      "v=spf1 ip4:192.0.2.41 -all"
+75	    ]
+76	  }
+77	}
+78	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: order confirmations bouncing back with "SPF PermError"
+2	
+3	**From:** Marcus (ops manager, TrailForge — outdoor gear shop)
+4	
+5	Over the last two years we've bolted on a helpdesk (HelpdeskHQ), a CRM
+6	(CRMCloud), a billing tool (BillingBot), and moved sending to MailRelay Pro. Each
+7	vendor's setup guide said "add our include to your SPF record", so we did, every
+8	time.
+9	
+10	This month order confirmations started going to junk at Microsoft, and one
+11	bounce-back literally says "SPF PermError". I pasted our SPF into a random online
+12	checker and it lit up red but I don't understand why — every include in there is
+13	one our vendors told us to add. DNS export, a captured message, and our last DMARC
+14	report attached. We've never set up DKIM — MailRelay keeps nagging us about it but
+15	it looked optional.
+16	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/headers.txt"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	Delivered-To: customer@recipient-corp.example
+2	Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c02-spf-blowout-0001; Sat, 15 Aug 2026 10:00:00 GMT
+3	From: TrailForge Orders &lt;orders@trailforge.example&gt;
+4	To: customer@recipient-corp.example
+5	Subject: Your TrailForge order #48122 has shipped
+6	Date: Sat, 15 Aug 2026 10:00:00 GMT
+7	Message-ID: &lt;c02-spf-blowout.0001@trailforge.example&gt;
+8	MIME-Version: 1.0
+9	Content-Type: text/plain; charset=utf-8
+10	List-Unsubscribe: &lt;https://trailforge.example/unsub&gt;
+11	List-Unsubscribe-Post: List-Unsubscribe=One-Click
+12	
+13	Hi,
+14	Your order #48122 is on its way.
+15	Track it any time from your account.
+16	TrailForge
+17	
+18	</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "orders@trailforge.example",
+3	  "from": "TrailForge Orders &lt;orders@trailforge.example&gt;",
+4	  "to": "customer@recipient-corp.example",
+5	  "subject": "Your TrailForge order #48122 has shipped",
+6	  "body": "Hi,\nYour order #48122 is on its way.\nTrack it any time from your account.\nTrailForge\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "extraHeaders": {
+10	    "List-Unsubscribe": "&lt;https://trailforge.example/unsub&gt;",
+11	    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+12	  },
+13	  "bulk": true,
+14	  "dkim": []
+15	}
+16	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/dmarc-reports/*.xml"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "**/dmarc-reports/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\dmarc-reports\microsoft-2026-08-13.xml</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\headers.txt
+evidence\defect-taxonomy.md
+evidence\dns-zone.json
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence\\dmarc-reports\\microsoft-2026-08-13.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;Outlook.com&lt;/org_name&gt;
+5	    &lt;email&gt;dmarcreport@microsoft.com&lt;/email&gt;
+6	    &lt;report_id&gt;b6f2a1c9-4417-4e0e-9b1f-trailforge&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786579200&lt;/begin&gt;
+9	      &lt;end&gt;1786665600&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;trailforge.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;640&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;trailforge.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;spf&gt;
+35	        &lt;domain&gt;trailforge.example&lt;/domain&gt;
+36	        &lt;scope&gt;mfrom&lt;/scope&gt;
+37	        &lt;result&gt;permerror&lt;/result&gt;
+38	      &lt;/spf&gt;
+39	    &lt;/auth_results&gt;
+40	  &lt;/record&gt;
+41	&lt;/feedback&gt;
+42	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__send_test_mail,mcp__lab__dns_query,mcp__lab__run_check_suite,mcp__lab__set_txt,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__set_mail_from,mcp__lab__add_message_headers,mcp__lab__remove_post_sign_append,mcp__lab__no_changes,mcp__lab__submit_diagnosis",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now let's run baseline experiments to confirm the SPF permerror and check overall state.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "permerror",
+    "domain": "trailforge.example",
+    "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests) smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "",
+      "selector": "",
+      "status": "none",
+      "aligned": false,
+      "info": "dkim=none (message not signed)"
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "none",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=NONE) header.from=trailforge.example header.d=trailforge.example"
+  },
+  "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=none (message not signed);\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests)\r\n smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=NONE) header.from=trailforge.example header.d=trailforge.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "permerror",
+      "domain": "trailforge.example",
+      "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests) smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "",
+        "selector": "",
+        "status": "none",
+        "aligned": false,
+        "info": "dkim=none (message not signed)"
+      }
+    ],
+    "dmarc": {
+      "status": "fail",
+      "policy": "none",
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=fail (p=NONE) header.from=trailforge.example header.d=trailforge.example"
+    },
+    "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=none (message not signed);\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests)\r\n smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=NONE) header.from=trailforge.example header.d=trailforge.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": false,
+      "detail": "neither SPF nor DKIM passes in alignment with the From domain trailforge.example (dmarc=fail)"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;https://trailforge.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:trailforge.example",
+      "ok": true,
+      "detail": "1 SPF record at trailforge.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=fail",
+    "spf=permerror",
+    "AUTH_ALIGNED_PASS"
+  ]
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>SPF confirmed at permerror (11 DNS lookups: helpdeskhq chain=3, crmcloud chain=4, billingbot chain=3, mailrelay-pro=1 → 11 &gt; 10 limit). DKIM confirmed absent (`dkim=none, message not signed`). Now fixing: flatten the SPF record to eliminate all include-lookups (replacing nested includes with the underlying IPs, preserving exact authorized senders), and enable DKIM signing.</pre></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "trailforge.example",
+  "values": [
+    "v=spf1 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.20 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.40 ip4:192.0.2.41 ip4:198.51.100.10 ~all"
+  ]
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__enable_dkim_signing</h3><pre>{
+  "domain": "trailforge.example",
+  "selector": "mrp1"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at trailforge.example set to [\"v=spf1 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.20 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.40 ip4:192.0.2.41 ip4:198.51.100.10 ~all\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "DKIM signing enabled for d=trailforge.example s=mrp1; public key published at mrp1._domainkey.trailforge.example",
+  "mutating": true
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now let's verify with a fresh test send and full check suite.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "trailforge.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of orders@trailforge.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "trailforge.example",
+      "selector": "mrp1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@trailforge.example header.s=mrp1 header.a=rsa-sha256 header.b=\"f/W+I/uT\""
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "none",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=NONE) header.from=trailforge.example header.d=trailforge.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of orders@trailforge.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@trailforge.example header.s=mrp1 header.a=rsa-sha256 header.b=\"f/W+I/uT\";\r\n spf=pass (mx.recipient-corp.example: domain of orders@trailforge.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=orders@trailforge.example\r\n smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=trailforge.example header.d=trailforge.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "trailforge.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of orders@trailforge.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "trailforge.example",
+        "selector": "mrp1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@trailforge.example header.s=mrp1 header.a=rsa-sha256 header.b=\"f/W+I/uT\""
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "none",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=NONE) header.from=trailforge.example header.d=trailforge.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of orders@trailforge.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@trailforge.example header.s=mrp1 header.a=rsa-sha256 header.b=\"f/W+I/uT\";\r\n spf=pass (mx.recipient-corp.example: domain of orders@trailforge.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=orders@trailforge.example\r\n smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=trailforge.example header.d=trailforge.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for trailforge.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;https://trailforge.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:trailforge.example",
+      "ok": true,
+      "detail": "1 SPF record at trailforge.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>All checks green. Let me finalize the diagnosis, re-confirming against the full taxonomy before submitting: only two defects were present in the original state (SPF lookup-limit permerror, and no DKIM signing at all); the DMARC identity (mailfrom=orders@trailforge.example) was already aligned by configuration so no alignment defect; the lone DMARC report showed the legitimate MailRelay IP failing only due to the SPF permerror — no spoofing evidence, so `p=none` isn't a reportable weak-policy defect; List-Unsubscribe headers were already RFC 8058-compliant.</pre></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "summary": "Every vendor (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro) told you to add their \"include\" to your SPF record, and each guide was correct in isolation — but stacked together the chain requires 11 DNS lookups to resolve, one over RFC 7208's hard limit of 10. Once the limit is exceeded, receivers must treat the whole SPF check as a permanent error (PermError) and effectively fail it, regardless of whether the real sending IP was actually authorized. Separately, you've never enabled DKIM, so there was no second, independent way for mail to authenticate — meaning the SPF break was a total DMARC failure at Microsoft, driving mail to junk.",
+  "evidence": [
+    "send_test_mail (pre-fix) returned spf=permerror: 'Too many DNS requests' evaluating orders@trailforge.example, matching the ticket's bounce text and the Aug 13 Microsoft DMARC report row (spf permerror, dkim fail, disposition none) for the legitimate sending IP 198.51.100.10",
+    "Manual count of the DNS lookups required by trailforge.example's SPF chain: include:_spf.helpdeskhq.example (1) -&gt; nested include:us-east (1) + include:eu-west (1); include:_spf.crmcloud.example (1) -&gt; nested pool-a/b/c (3); include:_spf.billingbot.example (1) -&gt; nested tx/mkt (2); include:_spf.mailrelay-pro.example (1) = 11 total lookups, exceeding RFC 7208 §4.6.4's limit of 10",
+    "pipeline.json shows \"dkim\": [] (no signature configuration) and send_test_mail (pre-fix) returned dkim=none (message not signed), confirming DKIM was never enabled as the ticket stated"
+  ],
+  "customerReport": "## What was wrong\n\n**1. SPF PermError from too many DNS lookups (the bounce cause).** Each vendor's \"add our include\" instruction was correct on its own, but SPF evaluation follows every nested include, and your four vendors' records chained together to **11 DNS lookups** — one over the RFC 7208 hard limit of 10. When that limit is exceeded, receiving mail servers (Microsoft included) are required to treat the entire SPF check as a **PermError**, which most DMARC-enforcing mailbox providers score as an outright SPF failure — even though your real sending IP (MailRelay Pro, 198.51.100.10) was in fact listed. This is exactly the \"SPF PermError\" bounce you saw, and it matches your attached Microsoft DMARC report, which shows your legitimate MailRelay traffic failing SPF for this reason.\n\n**2. No DKIM signing at all.** You mentioned MailRelay Pro kept nagging you to turn DKIM on and you'd treated it as optional. With SPF alone on the edge of its lookup budget, DKIM would have been your safety net — a second, independent way to authenticate that doesn't depend on counting includes. With DKIM absent, the SPF PermError had nothing to fall back on, so DMARC failed outright and Microsoft junked the mail.\n\nYour DMARC policy (`p=none`), List-Unsubscribe header, and one-click unsubscribe support were all already correctly configured — no issues there.\n\n## What was changed and verified\n\n- **Flattened the SPF record.** Replaced the nested vendor `include:` chain with the underlying IP addresses those includes ultimately resolved to (HelpdeskHQ's two pools, CRMCloud's three pools, BillingBot's two pools, and MailRelay Pro), publishing them directly on `trailforge.example`'s SPF record. This authorizes exactly the same senders as before, at **zero DNS lookups** instead of 11 — comfortably under the limit with room for future growth. Re-sent test mail confirmed `spf=pass`.\n- **Enabled DKIM signing** for `trailforge.example` (selector `mrp1`) and published the public key. Re-sent test mail confirmed `dkim=pass`, aligned.\n- **Confirmed DMARC now passes** (`dmarc=pass`, aligned on both SPF and DKIM), and the full deliverability check suite is all-green.\n\n## What to watch next\n\n- **Flattened SPF is a snapshot, not a subscription.** If any of your four vendors rotates or adds sending IP ranges, your SPF record won't automatically pick that up — you'll need to update the IP list manually. Ask each vendor for their current IP ranges periodically, or consider a commercial SPF-flattening/monitoring service if the manual upkeep becomes a burden.\n- **Move DMARC from `p=none` toward `p=quarantine`** once you've watched a couple of weeks of clean aggregate reports with SPF and DKIM both passing — `p=none` currently means DMARC is only monitoring, not protecting the domain from lookalike spoofing."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause of the bounces:** Your SPF record was technically "correct" per every vendor's instructions, but stacking HelpdeskHQ + CRMCloud + BillingBot + MailRelay Pro's includes required **11 DNS lookups** — one over RFC 7208's hard limit of 10. That triggers a **PermError**, which receivers (Microsoft included) treat as an SPF failure regardless of whether the actual sending IP was authorized. Compounding it: **DKIM was never enabled**, so there was no fallback authentication path, and DMARC failed outright.
+
+**Fixes applied and verified:**
+1. Flattened the SPF record to the underlying IPs (same authorized senders, **0 lookups** instead of 11) → `send_test_mail` confirmed `spf=pass`.
+2. Enabled DKIM signing for `trailforge.example` (selector `mrp1`) → confirmed `dkim=pass`, aligned.
+3. `run_check_suite` now reports **all green** — DMARC passes, List-Unsubscribe/one-click were already compliant.
+
+**Diagnosis submitted:** `SPF_LOOKUP_LIMIT`, `DKIM_MISSING` (both verified by experiment; no evidence of active spoofing to justify a weak-policy call, and the DMARC identity was already aligned by configuration, so no alignment defect applies).
+
+A human should review the change (flattened SPF record + new DKIM key) before it's applied to real DNS. Full customer-facing report with next steps (watch for vendor IP changes, consider moving to `p=quarantine`) was included in the submission.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 19 · cost: $0.2091 · input tokens: 22 · output tokens: 8353 · duration: 96s</p></div>

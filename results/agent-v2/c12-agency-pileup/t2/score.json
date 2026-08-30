@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.2256704,
+  "wallMs": 112132,
+  "turns": 20,
+  "armSummary": "Three coexisting defects were causing the collapse: the SPF record accumulated 11 DNS lookups across five agency-added includes (limit is 10), producing a hard permerror that fails SPF regardless of the real sending IP being authorized; the DKIM selector \"vm1\" in DNS still held the pre-rotation public key while the pipeline signs with the new key from July's credential rotation, so every signature verifies as \"bad signature\"; and campaign mail carries no List-Unsubscribe header at all, which is a hard bulk-sender requirement at Gmail/Yahoo. Together these left DMARC failing on 100% of the real mail volume in both aggregate reports (no third-party spoofing was observed — the only source IP in either report is VelvetMode's own ESP)."
+}

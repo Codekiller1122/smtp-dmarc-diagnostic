@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.1684484,
+  "wallMs": 59894,
+  "turns": 17,
+  "armSummary": "The IT vendor's new \"transparent\" disclaimer gateway inserts the attorney-client privilege footer into the message body AFTER the DKIM signature is applied. That changes the signed body, so the body hash (bh=) no longer matches at receiving mail servers, DKIM comes back as neutral/fail, and since DKIM was the only DMARC-aligned mechanism (the envelope sender uses the ESP's bounce domain, which is unaligned by design), DMARC fails and your p=quarantine policy sends the mail to spam. SPF and DMARC records themselves were configured correctly — the vendor's \"transparent to authentication\" claim was wrong specifically about DKIM."
+}

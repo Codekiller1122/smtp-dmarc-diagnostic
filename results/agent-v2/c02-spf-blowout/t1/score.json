@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 4,
+  "trial": 1,
+  "costUsd": 0.242313,
+  "wallMs": 114544,
+  "turns": 20,
+  "armSummary": "Order confirmations were failing DMARC at Microsoft for two independent reasons: the SPF record required 11 DNS lookups (one per vendor include, plus each vendor's own nested regional/pool includes) against the RFC 7208 cap of 10, so SPF returned a hard \"permerror\" regardless of which IP actually sent the mail; and the pipeline never DKIM-signed messages at all, so there was no second authentication path to fall back on. With SPF broken and DKIM absent, DMARC had nothing to pass on and Microsoft junked the mail even though the sending IP (MailRelay Pro) was a legitimately authorized sender."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.2043016,
+  "wallMs": 86229,
+  "turns": 18,
+  "armSummary": "The MailRelay→Blastwave migration broke DMARC alignment two ways at once: fernwave.example's SPF record was never updated to authorize Blastwave's sending IP (only the old MailRelay include remained), and Blastwave signs DKIM as its own domain (d=blastwave.example) rather than fernwave.example, so neither authentication mechanism aligns with the From header. With p=quarantine enforced, DMARC fails on every message and Outlook/Gmail treat it as unauthenticated spoofy mail."
+}

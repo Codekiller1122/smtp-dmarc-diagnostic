@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.22217720000000002,
+  "wallMs": 86581,
+  "turns": 18,
+  "armSummary": "The newsletter platform (MailRelay Pro) signs Bloom Botanicals' mail with DKIM selector \"bb1\", but the web agency published the key under \"bbl\" (lowercase L, not the digit 1) — a one-character selector typo. Gmail's DNS lookup for bb1._domainkey.bloom-botanicals.example found nothing, so DKIM verified as \"neutral (no key)\" and DMARC failed (SPF was already unaligned by the normal ESP-bounce-domain pattern), landing every campaign in quarantine/spam. Both the agency and MailRelay were individually \"correct\" — DNS was published exactly as given, and signing was enabled — but the two selector strings didn't match each other."
+}

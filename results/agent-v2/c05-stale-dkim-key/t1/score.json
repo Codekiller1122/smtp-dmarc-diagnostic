@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.8274086000000002,
+  "wallMs": 314032,
+  "turns": 42,
+  "armSummary": "A stale DKIM key in DNS after the MailRelay Pro key rotation caused DKIM to fail and, since SPF only passes as the unaligned ESP bounce domain, DMARC had no aligned pass left, so Gmail and Fastmail quarantined all mail under the p=quarantine policy."
+}

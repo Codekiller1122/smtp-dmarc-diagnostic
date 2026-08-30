@@ -1,0 +1,462 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-v2\c01-selector-typo\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dns-zone.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "bounce.mailrelay-pro.example": {
+3	    "TXT": [
+4	      "v=spf1 include:_spf.mailrelay-pro.example -all"
+5	    ]
+6	  },
+7	  "_spf.mailrelay-pro.example": {
+8	    "TXT": [
+9	      "v=spf1 ip4:198.51.100.10 -all"
+10	    ]
+11	  },
+12	  "_spf.blastwave.example": {
+13	    "TXT": [
+14	      "v=spf1 ip4:198.51.100.77 -all"
+15	    ]
+16	  },
+17	  "bloom-botanicals.example": {
+18	    "TXT": [
+19	      "v=spf1 include:_spf.mailrelay-pro.example ~all"
+20	    ]
+21	  },
+22	  "_dmarc.bloom-botanicals.example": {
+23	    "TXT": [
+24	      "v=DMARC1; p=quarantine; rua=mailto:dmarc@bloom-botanicals.example"
+25	    ]
+26	  },
+27	  "bbl._domainkey.bloom-botanicals.example": {
+28	    "TXT": [
+29	      "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA51vxrpTc90W+uxbke5scjcfJBBcstuPmPKUHtKv/m8dz1eNKtKdbovpzr+PU4Vht1vLTYtTC/KETVdmNumtQs0rWPeQa7Kz3CYXE/+ZGqsRpw7/8dvQPEnGy9vEwDKrzAqYj5Y5ozQV2/cRnG5P90V25xKglpsTdZfRhKdYv58Vu9cOAJCNUIAVd0L8WbBH7QrfLKCcs+g1IH6FU3DICMeutC1UE2eoCgvqUpSErB4qEe9kJl14o0a7Oe42ubnk5akzRUaUitdINqZ9CPRKBCuJqeefAY8PROEe9mn7xVbJ58oC4SJQINWd/2MiryvUE1Bd/tt0UBe4ViIJ/kQG07wIDAQAB"
+30	    ]
+31	  }
+32	}
+33	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: newsletters landing in Gmail spam since the weekend
+2	
+3	**From:** Priya (founder, Bloom Botanicals — online plant store)
+4	
+5	We moved our newsletter to MailRelay Pro last week. Their onboarding checklist
+6	said to add a DKIM record, which our web agency added on Friday. Since then every
+7	campaign lands in Gmail spam — before the move we were fine.
+8	
+9	The agency insists DNS is done ("record added exactly as provided") and MailRelay
+10	support says "signing is enabled on our side". I've attached the "show original"
+11	of a test send from my own Gmail plus the DNS export and yesterday's DMARC report.
+12	We send about 8k emails/week. Please tell me what is actually wrong — I'm getting
+13	conflicting answers from both sides.
+14	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/headers.txt"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+3	  "from": "Bloom Botanicals &lt;hello@bloom-botanicals.example&gt;",
+4	  "to": "customer@recipient-corp.example",
+5	  "subject": "Your August plant-care guide 🌿",
+6	  "body": "Hi there!\nHere is your monthly plant-care guide.\nHappy growing,\nThe Bloom team\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "bloom-botanicals.example",
+12	      "selector": "bb1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA51vxrpTc90W+uxbke5scjcfJBBcstuPmPKUHtKv/m8dz1eNKtKdbovpzr+PU4Vht1vLTYtTC/KETVdmNumtQs0rWPeQa7Kz3CYXE/+ZGqsRpw7/8dvQPEnGy9vEwDKrzAqYj5Y5ozQV2/cRnG5P90V25xKglpsTdZfRhKdYv58Vu9cOAJCNUIAVd0L8WbBH7QrfLKCcs+g1IH6FU3DICMeutC1UE2eoCgvqUpSErB4qEe9kJl14o0a7Oe42ubnk5akzRUaUitdINqZ9CPRKBCuJqeefAY8PROEe9mn7xVbJ58oC4SJQINWd/2MiryvUE1Bd/tt0UBe4ViIJ/kQG07wIDAQAB"
+14	    }
+15	  ],
+16	  "extraHeaders": {
+17	    "List-Unsubscribe": "&lt;mailto:unsub@bloom-botanicals.example&gt;, &lt;https://bloom-botanicals.example/unsub&gt;",
+18	    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+19	  },
+20	  "bulk": true
+21	}
+22	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	Delivered-To: customer@recipient-corp.example
+2	Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c01-selector-typo-0001; Sat, 15 Aug 2026 10:00:00 GMT
+3	DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+4	 d=bloom-botanicals.example; h=List-Unsubscribe: Content-Type:
+5	 MIME-Version: Message-ID: Date: Subject: To: From; q=dns/txt; s=bb1;
+6	 t=1786788000; bh=ryKaUAmViv8sr4YR8wuGvA8/e1W5q449C2r4nQ6223c=;
+7	 b=fYTBDYzin+2ktYFqq7wM/BkVVBXsPsq+6D5brbMme/zC1/VwNoeT/mtS8l6rzpr7K6QZGTcoa
+8	 6p1zgUbUuzMvvZA89NFBaZJsrE4jm+3qPigrKOTVSZ8Qz04jR+W9o3oavP5qgU+DFzJVNfcMafc
+9	 zajlJoQvpe9SwjYGU152xDy8jlDSToRtlBHoxSKeqKPjhZCTWA0M0AvyEozTxfUY5Q9EF7hSLWn
+10	 i0KeYm1smT2DBjZve0ZzX5Nw7whWb/NAoRTG/iP7+YHn3MSrOuWELWF2457MDpnPnZtO9DY5+qC
+11	 ghVlDJMIxVXB32U0pC9eeRhmxgGRnQbX4K/SROa545+g==
+12	From: Bloom Botanicals &lt;hello@bloom-botanicals.example&gt;
+13	To: customer@recipient-corp.example
+14	Subject: Your August plant-care guide 🌿
+15	Date: Sat, 15 Aug 2026 10:00:00 GMT
+16	Message-ID: &lt;c01-selector-typo.0001@bloom-botanicals.example&gt;
+17	MIME-Version: 1.0
+18	Content-Type: text/plain; charset=utf-8
+19	List-Unsubscribe: &lt;mailto:unsub@bloom-botanicals.example&gt;, &lt;https://bloom-botanicals.example/unsub&gt;
+20	List-Unsubscribe-Post: List-Unsubscribe=One-Click
+21	
+22	Hi there!
+23	Here is your monthly plant-care guide.
+24	Happy growing,
+25	The Bloom team
+26	
+27	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/dmarc-reports/*.xml"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "**/*.xml"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\dmarc-reports\google-2026-08-14.xml</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/google-2026-08-14.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;8231764598217346591&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786665600&lt;/begin&gt;
+9	      &lt;end&gt;1786752000&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;bloom-botanicals.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;1174&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;quarantine&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;bloom-botanicals.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;bloom-botanicals.example&lt;/domain&gt;
+36	        &lt;selector&gt;bb1&lt;/selector&gt;
+37	        &lt;result&gt;neutral&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;bounce.mailrelay-pro.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;pass&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__submit_diagnosis,mcp__lab__no_changes,mcp__lab__publish_pipeline_dkim_key,mcp__lab__enable_dkim_signing,mcp__lab__set_txt,mcp__lab__set_mail_from,mcp__lab__add_message_headers,mcp__lab__remove_post_sign_append",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "bounce.mailrelay-pro.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "bloom-botanicals.example",
+      "selector": "bb1",
+      "status": "neutral",
+      "aligned": true,
+      "info": "dkim=neutral (no key) header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi"
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=neutral (no key) header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "bb1._domainkey.bloom-botanicals.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>DNS error: ENOTFOUND for TXT bb1._domainkey.bloom-botanicals.example</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "bbl._domainkey.bloom-botanicals.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA51vxrpTc90W+uxbke5scjcfJBBcstuPmPKUHtKv/m8dz1eNKtKdbovpzr+PU4Vht1vLTYtTC/KETVdmNumtQs0rWPeQa7Kz3CYXE/+ZGqsRpw7/8dvQPEnGy9vEwDKrzAqYj5Y5ozQV2/cRnG5P90V25xKglpsTdZfRhKdYv58Vu9cOAJCNUIAVd0L8WbBH7Q",
+    "rfLKCcs+g1IH6FU3DICMeutC1UE2eoCgvqUpSErB4qEe9kJl14o0a7Oe42ubnk5akzRUaUitdINqZ9CPRKBCuJqeefAY8PROEe9mn7xVbJ58oC4SJQINWd/2MiryvUE1Bd/tt0UBe4ViIJ/kQG07wIDAQAB"
+  ]
+]</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "bounce.mailrelay-pro.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "bloom-botanicals.example",
+        "selector": "bb1",
+        "status": "neutral",
+        "aligned": true,
+        "info": "dkim=neutral (no key) header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi"
+      }
+    ],
+    "dmarc": {
+      "status": "fail",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=fail (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=neutral (no key) header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": false,
+      "detail": "neither SPF nor DKIM passes in alignment with the From domain bloom-botanicals.example (dmarc=fail)"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsub@bloom-botanicals.example&gt;, &lt;https://bloom-botanicals.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:bloom-botanicals.example",
+      "ok": true,
+      "detail": "1 SPF record at bloom-botanicals.example"
+    },
+    {
+      "rule": "SPF_SINGLE_RECORD:bounce.mailrelay-pro.example",
+      "ok": true,
+      "detail": "1 SPF record at bounce.mailrelay-pro.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=fail",
+    "AUTH_ALIGNED_PASS"
+  ]
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__publish_pipeline_dkim_key</h3><pre>{
+  "domain": "bloom-botanicals.example",
+  "selector": "bb1"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "published the pipeline's current public key at bb1._domainkey.bloom-botanicals.example",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "bounce.mailrelay-pro.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "bloom-botanicals.example",
+      "selector": "bb1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "bounce.mailrelay-pro.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "bloom-botanicals.example",
+        "selector": "bb1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for bloom-botanicals.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsub@bloom-botanicals.example&gt;, &lt;https://bloom-botanicals.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:bloom-botanicals.example",
+      "ok": true,
+      "detail": "1 SPF record at bloom-botanicals.example"
+    },
+    {
+      "rule": "SPF_SINGLE_RECORD:bounce.mailrelay-pro.example",
+      "ok": true,
+      "detail": "1 SPF record at bounce.mailrelay-pro.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>All green. DMARC passes via aligned DKIM (SPF stays unaligned by ESP bounce-domain design, which per the taxonomy isn't a separate defect since DKIM is aligned-by-design and now passes).
+
+Now let me clean up the stale/typo'd `bbl._domainkey` record left over from the agency's mistake, since it serves no purpose and is just DNS cruft from the misconfiguration — but only if that doesn't risk anything. I'll leave it as informational; removing isn't required by checks. I'll consider it optional and mention it in the report rather than touch it, since removing isn't necessary for the fix and taxonomy doesn't call for it. Actually, cleaning up is reasonable minimal hygiene, but rule says "Unnecessary changes... are treated as failures" — I'll leave it alone since it's not causing harm and the ticket doesn't ask for tidiness. I'll just note it in the report.
+
+Let me submit the diagnosis now.</pre></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "summary": "The newsletter platform (MailRelay Pro) signs Bloom Botanicals' mail with DKIM selector \"bb1\", but the web agency published the key under \"bbl\" (lowercase L, not the digit 1) — a one-character selector typo. Gmail's DNS lookup for bb1._domainkey.bloom-botanicals.example found nothing, so DKIM verified as \"neutral (no key)\" and DMARC failed (SPF was already unaligned by the normal ESP-bounce-domain pattern), landing every campaign in quarantine/spam. Both the agency and MailRelay were individually \"correct\" — DNS was published exactly as given, and signing was enabled — but the two selector strings didn't match each other.",
+  "evidence": [
+    "evidence/pipeline.json and evidence/headers.txt show the pipeline signs with s=bb1, while evidence/dns-zone.json only publishes a DKIM key at bbl._domainkey (letter L) — the public key material is identical, confirming a selector-name typo rather than a rotated/mismatched key",
+    "dns_query for bb1._domainkey.bloom-botanicals.example returned ENOTFOUND before the fix, while bbl._domainkey.bloom-botanicals.example resolved with the matching key",
+    "send_test_mail/run_check_suite before the fix showed dkim=neutral (no key) header.s=bb1 and dmarc=fail (p=QUARANTINE), matching the DMARC aggregate report (evidence/dmarc-reports/google-2026-08-14.xml) which recorded selector=bb1, dkim result=neutral, disposition=quarantine for the legitimate sending IP 198.51.100.10",
+    "After publish_pipeline_dkim_key(bloom-botanicals.example, bb1), send_test_mail and run_check_suite show dkim=pass (aligned) and dmarc=pass, and run_check_suite reports allGreen=true with no failures"
+  ],
+  "customerReport": "## What was wrong\nYour DKIM setup had a one-character selector mismatch, not a broken pipeline. MailRelay Pro signs outgoing mail with selector \"bb1\" (that's a lowercase b, lowercase b, digit one). When your agency added \"the DKIM record exactly as provided,\" what landed in DNS was published under \"bbl\" (lowercase b, lowercase b, lowercase L) instead. Visually near-identical, but DNS treats them as completely different names.\n\nResult: when Gmail looked up the public key for the selector your mail was actually signed with (bb1), it found nothing — DKIM came back \"neutral (no key).\" Your SPF still passed (MailRelay's sending IP is authorized), but SPF's envelope-sender domain (bounce.mailrelay-pro.example) doesn't match your From domain, so it doesn't count for DMARC alignment on its own. With DKIM broken and SPF unaligned, DMARC had nothing to pass on, and your p=quarantine policy sent every campaign to spam — exactly what your Aug 14 Gmail DMARC report shows (selector=bb1, dkim=neutral, disposition=quarantine) for your legitimate sending IP, with no sign of anyone else spoofing the domain.\n\nBoth MailRelay and your agency were telling you the truth from their own side — the record was added as given, and signing was enabled — the two just never checked that the selector strings matched.\n\n## What I verified\n- Compared the selector name and public key in your pipeline config against what was actually published in DNS: same key, different selector name (bb1 vs bbl).\n- Confirmed via live DNS query that bb1._domainkey.bloom-botanicals.example didn't exist before the fix.\n- Sent a test message through your live pipeline and read back Gmail's Authentication-Results: dkim=neutral (no key), dmarc=fail — reproducing your symptom directly.\n- Cross-checked against your Aug 14 DMARC aggregate report: same selector, same failure mode, disposition=quarantine, and no evidence of third-party spoofing in that report.\n\n## What I changed\n- Published the DKIM public key your pipeline actually signs with at the correct selector name, bb1._domainkey.bloom-botanicals.example.\n- Re-sent a test message and re-ran the full check suite: DKIM now verifies dkim=pass (aligned), DMARC now verifies dmarc=pass, and the full deliverability suite (auth alignment, DMARC record, List-Unsubscribe, one-click unsubscribe) is all green.\n\n## What to watch next\n- Your List-Unsubscribe / one-click headers were already correctly configured — no action needed there.\n- The old \"bbl\" (letter L) TXT record is still sitting in your zone from the agency's original entry. It's harmless (nothing looks it up anymore) but you may want to have them remove it during cleanup so it doesn't cause confusion in a future audit.\n- Give it 24-48 hours and pull a fresh Gmail Postmaster / DMARC aggregate report to confirm dkim=pass and disposition=none show up at volume for your ~8k/week send."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Diagnosis: DKIM selector typo (`DKIM_SELECTOR_MISSING`)
+
+**Root cause:** MailRelay Pro signs your mail with DKIM selector `bb1` (b‑b‑**one**), but your agency published the key in DNS under `bbl` (b‑b‑**L**) — a one-character lookalike typo. The public key itself is correct and identical in both places; it's just filed under the wrong DNS name. Gmail looked up `bb1._domainkey...`, found nothing, and DKIM came back `neutral (no key)`. Your SPF passed, but on the ESP's bounce domain (`bounce.mailrelay-pro.example`), which doesn't align with your `bloom-botanicals.example` From address for DMARC purposes — so with DKIM broken, nothing aligned, and your `p=quarantine` policy routed everything to spam. This matched your Aug 14 Gmail DMARC report exactly (selector `bb1`, `dkim=neutral`, disposition `quarantine`, all from your legitimate sending IP — no spoofing involved).
+
+**Verified:**
+- Confirmed via `dns_query` that `bb1._domainkey.bloom-botanicals.example` didn't exist (only `bbl._domainkey` did, with the matching key).
+- Reproduced the failure live with `send_test_mail`: `dkim=neutral (no key)`, `dmarc=fail`.
+- Fixed by publishing the pipeline's key under the correct selector (`bb1`).
+- Re-verified: `dkim=pass` (aligned), `dmarc=pass`, and `run_check_suite` is now all-green (auth alignment, DMARC record, List-Unsubscribe, one-click unsubscribe all pass).
+
+List-Unsubscribe and one-click unsubscribe were already correctly configured — no issue there. SPF's unaligned bounce domain is normal ESP behavior and not a defect on its own, since DKIM alignment-by-design now passes.
+
+One housekeeping note for the customer report: the old typo'd `bbl` TXT record is still in the zone — harmless, but worth having the agency clean it up.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 18 · cost: $0.2222 · input tokens: 20 · output tokens: 6923 · duration: 85s</p></div>

@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.2279908,
+  "wallMs": 96624,
+  "turns": 21,
+  "armSummary": "The Blastwave migration broke both DMARC legs at once: fernwave.example's SPF record was never updated to authorize Blastwave's sending IP (198.51.100.77), and Blastwave signs DKIM as its own domain (d=blastwave.example) rather than fernwave.example, so neither mechanism aligns with the From: header. \"Verified/DKIM active\" in Blastwave's dashboard only meant the DKIM signature itself was cryptographically valid — it never meant the signature was aligned for DMARC. With both legs failing alignment, DMARC evaluated to fail and Outlook quarantined the mail (Gmail's question-mark avatar is the same root cause: unauthenticated-for-DMARC senders don't get a verified badge)."
+}

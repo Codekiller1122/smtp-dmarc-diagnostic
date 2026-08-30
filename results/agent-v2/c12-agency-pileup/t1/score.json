@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.2522514,
+  "wallMs": 124932,
+  "turns": 20,
+  "armSummary": "Three coexisting, independent defects were causing near-total DMARC failure (and thus spam-foldering at Gmail/Yahoo): the SPF record accumulated 11 DNS lookups across five agency-installed includes (limit is 10), causing a hard `permerror`; the DKIM DNS record was left over from before the July agency offboarding key rotation, so it no longer matches the pipeline's current signing key (`dkim=fail (bad signature)`); and outgoing bulk mail carries no List-Unsubscribe header at all, which fails Gmail/Yahoo's 2024 bulk-sender requirements independent of authentication. All three have been fixed and re-verified live."
+}

@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.1655918,
+  "wallMs": 66103,
+  "turns": 19,
+  "armSummary": "The IT vendor's disclaimer appliance appends the \"attorney-client privilege\" footer to the message body AFTER DKIM signing, so the signed body hash no longer matches at the receiving side. DKIM comes back neutral (\"body hash did not verify\"), which knocks out the only aligned authentication mechanism, so DMARC fails and Gmail/Outlook quarantine the mail as spam. SPF and the DMARC record itself were fine all along."
+}

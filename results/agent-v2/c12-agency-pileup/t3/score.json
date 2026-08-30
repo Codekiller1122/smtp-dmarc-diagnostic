@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 3,
+  "costUsd": 0.257108,
+  "wallMs": 125177,
+  "turns": 22,
+  "armSummary": "Three coexisting, independent defects were causing the collapse: (1) years of agencies piling SPF includes onto velvetmode.example pushed DNS lookups to 11 (limit is 10), so SPF returned permerror on every message regardless of sender identity; (2) the July credential rotation generated a new DKIM private key without republishing the matching public key at vm1._domainkey.velvetmode.example, so every signature verified as a bad signature; (3) the mail is bulk marketing mail with no List-Unsubscribe header at all, which fails Gmail/Yahoo's bulk-sender requirement outright. Because both SPF and DKIM failed, DMARC failed too (p=none, so nothing was rejected, but Gmail/Yahoo's own filters heavily penalize unauthenticated bulk mail — hence the spam-foldering and MailRelay Pro's amber warning)."
+}

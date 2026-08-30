@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.2307784,
+  "wallMs": 106779,
+  "turns": 18,
+  "armSummary": "Two years of \"add our include to your SPF record\" pushed trailforge.example's SPF chain to 11 DNS lookups (limit is 10), so every receiver hit a hard SPF permerror regardless of whether the sending IP was actually authorized. On top of that, DKIM was never turned on, so once SPF broke there was no second authentication leg to keep DMARC passing — Microsoft had nothing to trust and dropped the mail to junk."
+}

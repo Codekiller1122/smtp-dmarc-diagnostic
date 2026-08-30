@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 1,
+  "costUsd": 0.1894368,
+  "wallMs": 86415,
+  "turns": 17,
+  "armSummary": "Papertrail's SPF, DKIM, and DMARC configuration for papertrail-receipts.example is correctly set up and passing for all direct mail. The AP manager's spam warning is a side effect of her mailbox forwarding (via fwd1.alumnimail-forwarding.example), which breaks SPF alignment on that hop — but DKIM travels intact and keeps DMARC passing, so nothing in Papertrail's configuration is broken or needs to change."
+}

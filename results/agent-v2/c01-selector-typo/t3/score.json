@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.1841318,
+  "wallMs": 70944,
+  "turns": 19,
+  "armSummary": "The web agency published the DKIM public key under the wrong selector name — \"bbl._domainkey\" (letter L) instead of \"bb1._domainkey\" (digit 1) — which MailRelay Pro's pipeline actually signs with. Every message therefore verified as DKIM \"neutral (no key)\", and since the envelope sender (bounce.mailrelay-pro.example) is never DMARC-aligned with the From domain by design, there was no passing aligned mechanism, so DMARC failed and Gmail quarantined the mail. Both the agency and MailRelay were individually correct — the record existed and signing was enabled — but the two pieces didn't match."
+}

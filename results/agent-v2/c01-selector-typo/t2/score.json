@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.1761864,
+  "wallMs": 75306,
+  "turns": 19,
+  "armSummary": "Every campaign was DKIM-signing with selector \"bb1\" (digit one), but the web agency published the public key under \"bbl\" (letter L) — a one-character transcription slip during onboarding. DNS had no key at the selector actually used, so DKIM verified as \"neutral (no key)\", and since DMARC has no aligned SPF fallback (the ESP's bounce domain is unaligned by design), the message failed DMARC and was quarantined by Gmail. Publishing the pipeline's key under the correct \"bb1\" selector fixed DKIM and restored a full DMARC pass; everything else in the setup was already healthy."
+}

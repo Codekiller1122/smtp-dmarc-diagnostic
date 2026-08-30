@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.1778728,
+  "wallMs": 69690,
+  "turns": 17,
+  "armSummary": "Gmail deferrals were caused by two coexisting, unrelated defects that both started around the same time as recent changes: (1) SurveySnap's onboarding added a second `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one, and RFC 7208 treats two SPF records at the same name as a permanent error — every send got `spf=permerror`. (2) The campaign pipeline sends List-Unsubscribe but never added List-Unsubscribe-Post, so it fails Gmail/Yahoo's one-click bulk-sender requirement even though a working unsubscribe link exists. DKIM was healthy throughout (valid, aligned signature, matching key in DNS), which is why \"the DKIM test passes\" — DKIM alone kept DMARC at an overall pass, masking the SPF break and giving false comfort that DNS was fine."
+}

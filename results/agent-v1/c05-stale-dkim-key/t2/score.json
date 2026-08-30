@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.15525379999999997,
+  "wallMs": 59258,
+  "turns": 17,
+  "armSummary": "The DKIM key rotation in MailRelay Pro two weeks ago updated the pipeline's signing key but never republished the new public key at px2._domainkey.pixelpress.example — DNS was still serving the pre-rotation key. Every message signed with the new private key therefore failed DKIM verification (\"bad signature\") even though selector, domain, and headers all looked correct, which in turn made DMARC fail (SPF only passes for the unaligned ESP bounce domain, so it can't carry alignment on its own) and pushed mail to spam at Gmail/Fastmail. Publishing the pipeline's current public key at the px2 selector fixed it; no other configuration changes were needed."
+}

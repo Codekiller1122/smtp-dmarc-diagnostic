@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.15908040000000004,
+  "wallMs": 78768,
+  "turns": 17,
+  "armSummary": "Migrating from MailRelay Pro to Blastwave added a new sending IP (198.51.100.77) but nobody added Blastwave's SPF include to fernwave.example's SPF record, which still only authorized MailRelay. Blastwave's mail therefore fails SPF for the From domain, and since Blastwave's DKIM signs as blastwave.example (unaligned with the fernwave.example From header), DMARC had no aligned pass and quarantined the mail at Outlook/Gmail."
+}

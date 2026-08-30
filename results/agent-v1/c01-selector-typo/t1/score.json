@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.17193920000000001,
+  "wallMs": 61318,
+  "turns": 17,
+  "armSummary": "The web agency published the DKIM public key under the selector \"bbl\" (letter L) instead of \"bb1\" (digit one) — the selector MailRelay Pro actually signs with — so every message verified as dkim=neutral (no key), DMARC failed, and Gmail quarantined the mail to spam. SPF alone never covers this because it only authenticates the ESP's unaligned bounce domain (bounce.mailrelay-pro.example), not bloom-botanicals.example."
+}

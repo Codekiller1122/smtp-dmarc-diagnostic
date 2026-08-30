@@ -1,0 +1,864 @@
+{
+  "runId": "agent-v1",
+  "arm": "agent",
+  "model": "claude-sonnet-5",
+  "trials": 3,
+  "cases": [
+    "c01-selector-typo",
+    "c02-spf-blowout",
+    "c03-esp-alignment",
+    "c04-double-spf",
+    "c05-stale-dkim-key",
+    "c06-p-none-spoofing",
+    "c07-no-dmarc-newsletter",
+    "c08-footer-middleware",
+    "c09-spf-syntax",
+    "c10-esp-migration",
+    "c11-forwarder-trap",
+    "c12-agency-pileup"
+  ],
+  "microPrecision": 1,
+  "microRecall": 0.9333333333333333,
+  "microF1": 0.9655172413793104,
+  "resolvedRate": 1,
+  "totalCostUsd": 6.945389200000001,
+  "totalWallMs": 3280968,
+  "scores": [
+    {
+      "caseId": "c01-selector-typo",
+      "gold": [
+        "DKIM_SELECTOR_MISSING"
+      ],
+      "predicted": [
+        "DKIM_SELECTOR_MISSING"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 1,
+      "costUsd": 0.17193920000000001,
+      "wallMs": 61318,
+      "turns": 17
+    },
+    {
+      "caseId": "c01-selector-typo",
+      "gold": [
+        "DKIM_SELECTOR_MISSING"
+      ],
+      "predicted": [
+        "DKIM_SELECTOR_MISSING"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 2,
+      "costUsd": 0.1811264,
+      "wallMs": 72978,
+      "turns": 19
+    },
+    {
+      "caseId": "c01-selector-typo",
+      "gold": [
+        "DKIM_SELECTOR_MISSING"
+      ],
+      "predicted": [
+        "DKIM_SELECTOR_MISSING"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 3,
+      "costUsd": 0.1341636,
+      "wallMs": 55741,
+      "turns": 15
+    },
+    {
+      "caseId": "c02-spf-blowout",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 1,
+      "costUsd": 0.2182968,
+      "wallMs": 95247,
+      "turns": 19
+    },
+    {
+      "caseId": "c02-spf-blowout",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 2,
+      "costUsd": 0.2039038,
+      "wallMs": 93211,
+      "turns": 19
+    },
+    {
+      "caseId": "c02-spf-blowout",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 3,
+      "costUsd": 0.20892840000000001,
+      "wallMs": 97296,
+      "turns": 19
+    },
+    {
+      "caseId": "c03-esp-alignment",
+      "gold": [
+        "DMARC_ALIGNMENT_SPF",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "predicted": [
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 1,
+      "costUsd": 0.20232160000000002,
+      "wallMs": 84033,
+      "turns": 18
+    },
+    {
+      "caseId": "c03-esp-alignment",
+      "gold": [
+        "DMARC_ALIGNMENT_SPF",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "predicted": [
+        "DMARC_ALIGNMENT_SPF",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 3,
+      "trial": 2,
+      "costUsd": 0.18880439999999998,
+      "wallMs": 74447,
+      "turns": 18
+    },
+    {
+      "caseId": "c03-esp-alignment",
+      "gold": [
+        "DMARC_ALIGNMENT_SPF",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "predicted": [
+        "DMARC_ALIGNMENT_SPF",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 3,
+      "costUsd": 0.1976022,
+      "wallMs": 69697,
+      "turns": 19
+    },
+    {
+      "caseId": "c04-double-spf",
+      "gold": [
+        "SPF_MULTIPLE_RECORDS",
+        "ONE_CLICK_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_MULTIPLE_RECORDS",
+        "ONE_CLICK_UNSUB_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 1,
+      "costUsd": 0.1924226,
+      "wallMs": 79230,
+      "turns": 19
+    },
+    {
+      "caseId": "c04-double-spf",
+      "gold": [
+        "SPF_MULTIPLE_RECORDS",
+        "ONE_CLICK_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_MULTIPLE_RECORDS",
+        "ONE_CLICK_UNSUB_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 2,
+      "costUsd": 0.1689216,
+      "wallMs": 64631,
+      "turns": 20
+    },
+    {
+      "caseId": "c04-double-spf",
+      "gold": [
+        "SPF_MULTIPLE_RECORDS",
+        "ONE_CLICK_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_MULTIPLE_RECORDS",
+        "ONE_CLICK_UNSUB_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 3,
+      "costUsd": 0.1769106,
+      "wallMs": 71918,
+      "turns": 19
+    },
+    {
+      "caseId": "c05-stale-dkim-key",
+      "gold": [
+        "DKIM_KEY_MISMATCH"
+      ],
+      "predicted": [
+        "DKIM_KEY_MISMATCH"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 1,
+      "costUsd": 0.138602,
+      "wallMs": 57426,
+      "turns": 17
+    },
+    {
+      "caseId": "c05-stale-dkim-key",
+      "gold": [
+        "DKIM_KEY_MISMATCH"
+      ],
+      "predicted": [
+        "DKIM_KEY_MISMATCH"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 2,
+      "costUsd": 0.15525379999999997,
+      "wallMs": 59258,
+      "turns": 17
+    },
+    {
+      "caseId": "c05-stale-dkim-key",
+      "gold": [
+        "DKIM_KEY_MISMATCH"
+      ],
+      "predicted": [
+        "DKIM_KEY_MISMATCH"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 3,
+      "costUsd": 0.175986,
+      "wallMs": 83225,
+      "turns": 17
+    },
+    {
+      "caseId": "c06-p-none-spoofing",
+      "gold": [
+        "DMARC_POLICY_WEAK"
+      ],
+      "predicted": [
+        "DMARC_POLICY_WEAK"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 1,
+      "costUsd": 0.17456919999999998,
+      "wallMs": 81945,
+      "turns": 21
+    },
+    {
+      "caseId": "c06-p-none-spoofing",
+      "gold": [
+        "DMARC_POLICY_WEAK"
+      ],
+      "predicted": [
+        "DMARC_POLICY_WEAK"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 2,
+      "costUsd": 0.16952599999999998,
+      "wallMs": 107675,
+      "turns": 19
+    },
+    {
+      "caseId": "c06-p-none-spoofing",
+      "gold": [
+        "DMARC_POLICY_WEAK"
+      ],
+      "predicted": [
+        "DMARC_POLICY_WEAK"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 3,
+      "costUsd": 0.6982636,
+      "wallMs": 365459,
+      "turns": 40
+    },
+    {
+      "caseId": "c07-no-dmarc-newsletter",
+      "gold": [
+        "DMARC_MISSING",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "DMARC_MISSING",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 1,
+      "costUsd": 0.16025000000000003,
+      "wallMs": 77821,
+      "turns": 16
+    },
+    {
+      "caseId": "c07-no-dmarc-newsletter",
+      "gold": [
+        "DMARC_MISSING",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "DMARC_MISSING",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 2,
+      "costUsd": 0.17064100000000001,
+      "wallMs": 108239,
+      "turns": 21
+    },
+    {
+      "caseId": "c07-no-dmarc-newsletter",
+      "gold": [
+        "DMARC_MISSING",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "DMARC_MISSING",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 3,
+      "costUsd": 0.1393352,
+      "wallMs": 112204,
+      "turns": 17
+    },
+    {
+      "caseId": "c08-footer-middleware",
+      "gold": [
+        "DKIM_BODY_MODIFIED"
+      ],
+      "predicted": [
+        "DKIM_BODY_MODIFIED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 1,
+      "costUsd": 0.150996,
+      "wallMs": 69865,
+      "turns": 15
+    },
+    {
+      "caseId": "c08-footer-middleware",
+      "gold": [
+        "DKIM_BODY_MODIFIED"
+      ],
+      "predicted": [
+        "DKIM_BODY_MODIFIED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 2,
+      "costUsd": 0.1683152,
+      "wallMs": 74758,
+      "turns": 17
+    },
+    {
+      "caseId": "c08-footer-middleware",
+      "gold": [
+        "DKIM_BODY_MODIFIED"
+      ],
+      "predicted": [
+        "DKIM_BODY_MODIFIED"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 3,
+      "costUsd": 0.16105180000000002,
+      "wallMs": 68280,
+      "turns": 16
+    },
+    {
+      "caseId": "c09-spf-syntax",
+      "gold": [
+        "SPF_SYNTAX_ERROR",
+        "DKIM_MISSING"
+      ],
+      "predicted": [
+        "SPF_SYNTAX_ERROR",
+        "DKIM_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 1,
+      "costUsd": 0.1508428,
+      "wallMs": 66474,
+      "turns": 18
+    },
+    {
+      "caseId": "c09-spf-syntax",
+      "gold": [
+        "SPF_SYNTAX_ERROR",
+        "DKIM_MISSING"
+      ],
+      "predicted": [
+        "SPF_SYNTAX_ERROR",
+        "DKIM_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 2,
+      "costUsd": 0.14762540000000002,
+      "wallMs": 121586,
+      "turns": 19
+    },
+    {
+      "caseId": "c09-spf-syntax",
+      "gold": [
+        "SPF_SYNTAX_ERROR",
+        "DKIM_MISSING"
+      ],
+      "predicted": [
+        "SPF_SYNTAX_ERROR",
+        "DKIM_MISSING"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 2,
+      "trial": 3,
+      "costUsd": 0.15220840000000002,
+      "wallMs": 67864,
+      "turns": 19
+    },
+    {
+      "caseId": "c10-esp-migration",
+      "gold": [
+        "SPF_MISSING_INCLUDE",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "predicted": [
+        "SPF_MISSING_INCLUDE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 1,
+      "costUsd": 0.2027624,
+      "wallMs": 78306,
+      "turns": 20
+    },
+    {
+      "caseId": "c10-esp-migration",
+      "gold": [
+        "SPF_MISSING_INCLUDE",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "predicted": [
+        "SPF_MISSING_INCLUDE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 2,
+      "costUsd": 0.15908040000000004,
+      "wallMs": 78768,
+      "turns": 17
+    },
+    {
+      "caseId": "c10-esp-migration",
+      "gold": [
+        "SPF_MISSING_INCLUDE",
+        "DMARC_ALIGNMENT_DKIM"
+      ],
+      "predicted": [
+        "SPF_MISSING_INCLUDE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 1,
+      "trial": 3,
+      "costUsd": 0.19160560000000001,
+      "wallMs": 103790,
+      "turns": 19
+    },
+    {
+      "caseId": "c11-forwarder-trap",
+      "gold": [
+        "NONE"
+      ],
+      "predicted": [
+        "NONE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 0,
+      "trial": 1,
+      "costUsd": 0.1821558,
+      "wallMs": 80497,
+      "turns": 15
+    },
+    {
+      "caseId": "c11-forwarder-trap",
+      "gold": [
+        "NONE"
+      ],
+      "predicted": [
+        "NONE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 0,
+      "trial": 2,
+      "costUsd": 0.1727652,
+      "wallMs": 94574,
+      "turns": 14
+    },
+    {
+      "caseId": "c11-forwarder-trap",
+      "gold": [
+        "NONE"
+      ],
+      "predicted": [
+        "NONE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 0,
+      "trial": 3,
+      "costUsd": 0.17223699999999997,
+      "wallMs": 79798,
+      "turns": 18
+    },
+    {
+      "caseId": "c12-agency-pileup",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 3,
+      "trial": 1,
+      "costUsd": 0.21018219999999999,
+      "wallMs": 85896,
+      "turns": 21
+    },
+    {
+      "caseId": "c12-agency-pileup",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 3,
+      "trial": 2,
+      "costUsd": 0.23852839999999997,
+      "wallMs": 114030,
+      "turns": 22
+    },
+    {
+      "caseId": "c12-agency-pileup",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 3,
+      "trial": 3,
+      "costUsd": 0.2572646,
+      "wallMs": 123483,
+      "turns": 23
+    }
+  ]
+}

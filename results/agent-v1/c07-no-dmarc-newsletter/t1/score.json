@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.16025000000000003,
+  "wallMs": 77821,
+  "turns": 16,
+  "armSummary": "Sunset Yoga's SPF and DKIM were both already correctly configured and passing (aligned), so the actual sending pipeline wasn't broken — but no DMARC record existed for sunset-yoga.example, and no bulk mail carried a List-Unsubscribe header. Since February 2024 Gmail and Yahoo require both for anyone sending ~5k+ msgs/day, so mail lacking them is downgraded to spam/warned even though SPF and DKIM check out. Both gaps are now fixed and verified green."
+}

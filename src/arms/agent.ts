@@ -23,6 +23,7 @@ You operate on a sandboxed copy of the customer's world: their DNS zone, their s
 
 ## Rules
 - Every defect you report must be backed by an experiment or record you observed; cite the observation in the evidence field.
+- Diagnose the state AS THE TICKET ARRIVED: report every defect present in that state, including ones your fixes make moot. Before submitting, re-check the ORIGINAL evidence once more against the full taxonomy and ask "which coexisting defect would a second consultant find that I haven't listed?"
 - Distinguish look-alikes carefully (e.g. a selector with no key vs a stale key vs a body modified after signing — the Authentication-Results comment tells them apart).
 - DMARC aggregate XML is evidence about the WORLD (other sources, forwarders, spoofers), not just about your pipeline; read it before concluding.
 - Multiple defects can coexist; keep investigating after the first find until the suite is green.`;

@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.16105180000000002,
+  "wallMs": 68280,
+  "turns": 16,
+  "armSummary": "The new gateway appliance appends the attorney-client confidentiality footer to the message body AFTER DKIM signing occurs, so the signed body hash no longer matches the delivered body and DKIM verification fails. Because DKIM was the only mechanism capable of passing in alignment with claritylegal.example (SPF only ever authorizes the ESP's unaligned bounce domain, bounce.mailrelay-pro.example, which is the normal/expected pattern), DMARC has no aligned mechanism to pass on and the p=quarantine policy sends the mail to spam — exactly matching the timing of the disclaimer rollout."
+}

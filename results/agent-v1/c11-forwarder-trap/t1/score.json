@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 1,
+  "costUsd": 0.1821558,
+  "wallMs": 80497,
+  "turns": 15,
+  "armSummary": "Papertrail's DNS and sending pipeline are healthy: SPF, DKIM, and DMARC are all correctly configured and DMARC evaluates to pass. The AP manager's mail travels through her employer's forwarder (fwd1.alumnimail-forwarding.example), which changes the sending IP and breaks SPF — but that's expected, benign forwarding behavior, not a defect, because the DKIM signature survives the hop untouched and is properly aligned, so DMARC still passes and the mail is not quarantined."
+}

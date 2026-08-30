@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.17456919999999998,
+  "wallMs": 81945,
+  "turns": 21,
+  "armSummary": "Your own authentication is genuinely fine — SPF and DKIM both pass and are properly aligned for every legitimate notification your pipeline sends. The phishing customers are receiving is not slipping through a hole in your SPF/DKIM setup; it's unauthenticated mail forged with your exact From address that DMARC correctly flags as failing, but your policy (p=none) tells receiving mailboxes to deliver it anyway. Your IT provider checked the wrong control — the fix wasn't in SPF/DKIM, it was in the DMARC enforcement policy."
+}

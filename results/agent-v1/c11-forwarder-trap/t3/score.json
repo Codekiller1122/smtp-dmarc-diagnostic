@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 3,
+  "costUsd": 0.17223699999999997,
+  "wallMs": 79798,
+  "turns": 18,
+  "armSummary": "Papertrail's sending configuration is fully healthy: DKIM (selector pt1) verifies and is aligned with the From domain, so DMARC passes on every send (p=quarantine). The AP manager's spam-folder experience is a side effect of her personal mailbox forwarding rule (set up by her own IT department) — the forwarding hop breaks SPF because the forwarder's IP isn't Papertrail's, but DKIM/DMARC alignment carries the message through regardless. No sender-side defect exists and no change is warranted."
+}

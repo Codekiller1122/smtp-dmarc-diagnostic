@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.19160560000000001,
+  "wallMs": 103790,
+  "turns": 19,
+  "armSummary": "The Blastwave migration was fine on Blastwave's side (DKIM signing with selector bw1 was correctly set up and verified against the published key), but nobody updated Fernwave's own SPF record to authorize Blastwave's sending IPs. fernwave.example's SPF still only includes the old MailRelay Pro range, so Blastwave's mail (198.51.100.77) fails SPF for the mailfrom domain. Since DKIM signs as d=blastwave.example (not aligned with the From: fernwave.example), DMARC had no aligned mechanism to pass on, so Outlook/Gmail quarantined the mail per the p=quarantine policy."
+}

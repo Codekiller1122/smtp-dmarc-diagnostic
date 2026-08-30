@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.21018219999999999,
+  "wallMs": 85896,
+  "turns": 21,
+  "armSummary": "Three agency-cruft defects were compounding: the domain's SPF record pulled in 11 DNS lookups (over the RFC 7208 limit of 10) via four unused/cancelled marketing tools, so SPF permanently errored regardless of the real sending IP; the July credential rotation left a stale DKIM public key in DNS that no longer matches the ESP's signing key, so DKIM failed bad-signature; and the bulk campaign template carries no List-Unsubscribe header at all, violating Gmail/Yahoo's bulk-sender requirement. Together these left DMARC failing on 100% of real mail (confirmed by both aggregate reports), which is why Gmail and Yahoo were foldering everything — there is no evidence of third-party spoofing in either report, only the sender's own mail failing."
+}

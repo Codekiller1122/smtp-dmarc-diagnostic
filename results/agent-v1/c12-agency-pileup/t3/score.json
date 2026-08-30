@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 3,
+  "costUsd": 0.2572646,
+  "wallMs": 123483,
+  "turns": 23,
+  "armSummary": "Three agency-era leftovers were stacking up: the SPF record still included five vendors' lookup chains (11 total DNS lookups, over RFC 7208's 10-lookup cap), so SPF returned permerror on every message regardless of sender; DNS still held the DKIM public key from before July's credential rotation while the pipeline signs with the new private key, so DKIM verification failed as a bad signature; and the campaign template had no List-Unsubscribe header at all, which is enough by itself to get bulk mail penalized by Gmail/Yahoo. Together these left DMARC with no aligned pass, so p=none mail was going straight to spam. No evidence of third-party spoofing was found in the two aggregate reports — the only reporting source IP in both was VelvetMode's own ESP (MailRelay Pro), so p=none does not need to be treated as a live protection gap yet."
+}

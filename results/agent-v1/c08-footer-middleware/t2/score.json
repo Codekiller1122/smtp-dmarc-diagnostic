@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.1683152,
+  "wallMs": 74758,
+  "turns": 17,
+  "armSummary": "The \"transparent\" gateway appliance the IT vendor installed was appending the attorney-client confidentiality footer to the message body AFTER DKIM signing, not before. That invalidated the DKIM body hash on every outbound message, and because SPF only ever passes for the ESP's unaligned bounce domain (bounce.mailrelay-pro.example), DMARC had no aligned mechanism left to pass on — so p=quarantine sent every intake email to spam at Gmail/Outlook. Reconfiguring the gateway to fold the footer in before signing fixed it; no DNS or key changes were needed."
+}

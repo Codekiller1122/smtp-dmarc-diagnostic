@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.16952599999999998,
+  "wallMs": 107675,
+  "turns": 19,
+  "armSummary": "Your SPF and DKIM are indeed configured correctly for your real sending pipeline (203.0.113.20, selector mb1) — your IT provider was right about that part. The actual hole is that your DMARC policy was published as p=none, which tells every mailbox provider \"check authentication, but deliver the mail regardless of the result.\" Your own aggregate reports show attackers sending tens of thousands of messages that use your exact From address and fail both SPF and DKIM, yet Google and Yahoo still delivered them (disposition=none) because policy=none doesn't instruct them to do otherwise."
+}

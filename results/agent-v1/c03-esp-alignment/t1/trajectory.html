@@ -1,0 +1,516 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-v1\c03-esp-alignment\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dns-zone.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: payment notifications quarantined at customer domains
+2	
+3	**From:** Dana (platform lead, NovaPay — payment notifications)
+4	
+5	We onboarded MailRelay Pro three weeks ago using their default setup, and their
+6	dashboard shows everything green: "SPF: PASS, DKIM: PASS" on every send. Yet
+7	enterprise customers on Google Workspace tell us our payout notifications go to
+8	quarantine, and their IT teams keep sending us screenshots that say "DMARC fail".
+9	
+10	How can DMARC fail when both SPF and DKIM pass?? MailRelay's status page is green,
+11	our checker shows the include is in place, and honestly their support has stopped
+12	replying. Attached: DNS export, a quarantined message sample from a customer
+13	admin, and the last two aggregate reports. We send ~40k notifications/day, this is
+14	our worst incident of the year.
+15	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "bounce.mailrelay-pro.example": {
+3	    "TXT": [
+4	      "v=spf1 include:_spf.mailrelay-pro.example -all"
+5	    ]
+6	  },
+7	  "_spf.mailrelay-pro.example": {
+8	    "TXT": [
+9	      "v=spf1 ip4:198.51.100.10 -all"
+10	    ]
+11	  },
+12	  "_spf.blastwave.example": {
+13	    "TXT": [
+14	      "v=spf1 ip4:198.51.100.77 -all"
+15	    ]
+16	  },
+17	  "novapay.example": {
+18	    "TXT": [
+19	      "v=spf1 include:_spf.mailrelay-pro.example ~all"
+20	    ]
+21	  },
+22	  "_dmarc.novapay.example": {
+23	    "TXT": [
+24	      "v=DMARC1; p=quarantine; rua=mailto:dmarc-rua@novapay.example; ruf=mailto:dmarc-ruf@novapay.example"
+25	    ]
+26	  },
+27	  "mrp2026._domainkey.mailrelay-pro.example": {
+28	    "TXT": [
+29	      "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzUQW12q+6X6pMR/wMqIzj8ar7Y0WaSrZG4JVWdk49Rgtq3N9Ao124rZdI5hxK1FSFmlGixMr6NkyF5IebuQsEkwMo7SbOyZiH+1Licjc/ewxc6LRPVKFMo1SJg0i6nIX5J0OaYY1LMVFl6fVp2uBSNC5PBpUnQxy3965cz/VhCKIQ6NUBQZmrjcwagOeSRbHg8xiv+chpajDU2njVLZpEku8h3UiC0mdvghfqCSJ9xm80gwxe7NyffaATTH3t5FKZ5k07G2EiwvD4eMpkRDYduxJNpJYKHFYzlNybko8gXJZCzGvwUkZqUrihGR+b4ugQVMCBHQpIAzHGS+t7b1B2QIDAQAB"
+30	    ]
+31	  }
+32	}
+33	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/headers.txt"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+3	  "from": "NovaPay &lt;notify@novapay.example&gt;",
+4	  "to": "finance@recipient-corp.example",
+5	  "subject": "Payout of $12,840.00 initiated",
+6	  "body": "Hello,\nA payout of $12,840.00 was initiated to your account ending 4417.\nExpected arrival: 2 business days.\nNovaPay\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "mailrelay-pro.example",
+12	      "selector": "mrp2026",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzUQW12q+6X6pMR/wMqIzj8ar7Y0WaSrZG4JVWdk49Rgtq3N9Ao124rZdI5hxK1FSFmlGixMr6NkyF5IebuQsEkwMo7SbOyZiH+1Licjc/ewxc6LRPVKFMo1SJg0i6nIX5J0OaYY1LMVFl6fVp2uBSNC5PBpUnQxy3965cz/VhCKIQ6NUBQZmrjcwagOeSRbHg8xiv+chpajDU2njVLZpEku8h3UiC0mdvghfqCSJ9xm80gwxe7NyffaATTH3t5FKZ5k07G2EiwvD4eMpkRDYduxJNpJYKHFYzlNybko8gXJZCzGvwUkZqUrihGR+b4ugQVMCBHQpIAzHGS+t7b1B2QIDAQAB"
+14	    }
+15	  ],
+16	  "extraHeaders": {
+17	    "List-Unsubscribe": "&lt;mailto:unsub@novapay.example&gt;",
+18	    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+19	  },
+20	  "bulk": true
+21	}
+22	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	Delivered-To: finance@recipient-corp.example
+2	Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c03-esp-alignment-0001; Sat, 15 Aug 2026 10:00:00 GMT
+3	DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+4	 d=mailrelay-pro.example; h=List-Unsubscribe: Content-Type: MIME-Version:
+5	 Message-ID: Date: Subject: To: From; q=dns/txt; s=mrp2026; t=1786788000;
+6	 bh=/hBabohoYgo4jFTZKLFSyQlywzBQWeQvNlXM2Ex1Z0s=;
+7	 b=Iq0mlHXOVEo8E0XO2nB/5Q6dENWmIZT5/FzLJtyhug0pvsvafCTJoQbGG0Tgk5iiIXw4jWn9F
+8	 /t3VjyucR8+wri51cdWSIp37GnYOyMUOBC4lfixoRc3g7eO/lwWLp4KExzofuWo8YNF+FYABIIA
+9	 UpLGQaBlQIpY2VIA41Pn5daDdqPrDloYd608wMU9O4pR75I5mJ0W+RN0y/2NAzNGqHTlGsPiTX8
+10	 Vcp9J1cBYASYYgE759i6jkRqkMsKfBNPMGGEqdJ412OPhkPIxbZjaqcBS2OOc2VidUVF64vOTvq
+11	 8o0Wh/N0P7zHqgixB9w5A39GqZEw5J70q5qkX+a0XF6A==
+12	From: NovaPay &lt;notify@novapay.example&gt;
+13	To: finance@recipient-corp.example
+14	Subject: Payout of $12,840.00 initiated
+15	Date: Sat, 15 Aug 2026 10:00:00 GMT
+16	Message-ID: &lt;c03-esp-alignment.0001@novapay.example&gt;
+17	MIME-Version: 1.0
+18	Content-Type: text/plain; charset=utf-8
+19	List-Unsubscribe: &lt;mailto:unsub@novapay.example&gt;
+20	List-Unsubscribe-Post: List-Unsubscribe=One-Click
+21	
+22	Hello,
+23	A payout of $12,840.00 was initiated to your account ending 4417.
+24	Expected arrival: 2 business days.
+25	NovaPay
+26	
+27	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | SPF passes only for an unaligned domain (e.g. the ESP's bounce domain) AND this gap is load-bearing: no aligned mechanism passes (or would pass once the other reported defects are fixed), so the misalignment itself keeps DMARC failing. Do NOT report for the normal ESP bounce-domain pattern when an aligned DKIM signature passes or will pass after the reported fixes. |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM passes only for an unaligned signing domain (e.g. the ESP's domain) AND this gap is load-bearing for DMARC (see above). Do NOT report unaligned-but-passing DKIM as a defect when another aligned mechanism carries DMARC. |
+20	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+21	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+22	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+23	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+24	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/dmarc-reports/*.xml"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__add_message_headers,mcp__lab__dns_query,mcp__lab__enable_dkim_signing,mcp__lab__no_changes,mcp__lab__publish_pipeline_dkim_key,mcp__lab__remove_post_sign_append,mcp__lab__run_check_suite,mcp__lab__send_test_mail,mcp__lab__set_mail_from,mcp__lab__set_txt,mcp__lab__submit_diagnosis",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "bounce.mailrelay-pro.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "mailrelay-pro.example",
+      "selector": "mrp2026",
+      "status": "pass",
+      "aligned": false,
+      "info": "dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO"
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=QUARANTINE) header.from=novapay.example header.d=novapay.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=QUARANTINE) header.from=novapay.example header.d=novapay.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "bounce.mailrelay-pro.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "mailrelay-pro.example",
+        "selector": "mrp2026",
+        "status": "pass",
+        "aligned": false,
+        "info": "dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO"
+      }
+    ],
+    "dmarc": {
+      "status": "fail",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=fail (p=QUARANTINE) header.from=novapay.example header.d=novapay.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=QUARANTINE) header.from=novapay.example header.d=novapay.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": false,
+      "detail": "neither SPF nor DKIM passes in alignment with the From domain novapay.example (dmarc=fail)"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsub@novapay.example&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:novapay.example",
+      "ok": true,
+      "detail": "1 SPF record at novapay.example"
+    },
+    {
+      "rule": "SPF_SINGLE_RECORD:bounce.mailrelay-pro.example",
+      "ok": true,
+      "detail": "1 SPF record at bounce.mailrelay-pro.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=fail",
+    "AUTH_ALIGNED_PASS"
+  ]
+}</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "**/*",
+  "path": "./evidence"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\defect-taxonomy.md
+evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-12.xml
+evidence\dmarc-reports\yahoo-2026-08-12.xml
+evidence\headers.txt
+evidence\dns-zone.json
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence\\dmarc-reports\\google-2026-08-12.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;4471928375610384756&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786492800&lt;/begin&gt;
+9	      &lt;end&gt;1786579200&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;novapay.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;26310&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;quarantine&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;novapay.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;mailrelay-pro.example&lt;/domain&gt;
+36	        &lt;selector&gt;mrp2026&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;bounce.mailrelay-pro.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;pass&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence\\dmarc-reports\\yahoo-2026-08-12.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;Yahoo&lt;/org_name&gt;
+5	    &lt;email&gt;dmarchelp@yahooinc.com&lt;/email&gt;
+6	    &lt;report_id&gt;1755021600.982134&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786492800&lt;/begin&gt;
+9	      &lt;end&gt;1786579200&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;novapay.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;8115&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;quarantine&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;novapay.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;mailrelay-pro.example&lt;/domain&gt;
+36	        &lt;selector&gt;mrp2026&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;bounce.mailrelay-pro.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;pass&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__enable_dkim_signing</h3><pre>{
+  "domain": "novapay.example",
+  "selector": "novapay1"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "DKIM signing enabled for d=novapay.example s=novapay1; public key published at novapay1._domainkey.novapay.example",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "bounce.mailrelay-pro.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "novapay.example",
+      "selector": "novapay1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@novapay.example header.s=novapay1 header.a=rsa-sha256 header.b=mXTdANUR"
+    },
+    {
+      "signingDomain": "mailrelay-pro.example",
+      "selector": "mrp2026",
+      "status": "pass",
+      "aligned": false,
+      "info": "dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=QUARANTINE) header.from=novapay.example header.d=novapay.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@novapay.example header.s=novapay1 header.a=rsa-sha256 header.b=mXTdANUR;\r\n dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=novapay.example header.d=novapay.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "bounce.mailrelay-pro.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "novapay.example",
+        "selector": "novapay1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@novapay.example header.s=novapay1 header.a=rsa-sha256 header.b=mXTdANUR"
+      },
+      {
+        "signingDomain": "mailrelay-pro.example",
+        "selector": "mrp2026",
+        "status": "pass",
+        "aligned": false,
+        "info": "dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=QUARANTINE) header.from=novapay.example header.d=novapay.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@novapay.example header.s=novapay1 header.a=rsa-sha256 header.b=mXTdANUR;\r\n dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=novapay.example header.d=novapay.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for novapay.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsub@novapay.example&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:novapay.example",
+      "ok": true,
+      "detail": "1 SPF record at novapay.example"
+    },
+    {
+      "rule": "SPF_SINGLE_RECORD:bounce.mailrelay-pro.example",
+      "ok": true,
+      "detail": "1 SPF record at bounce.mailrelay-pro.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>All green. DMARC now passes via aligned DKIM (novapay.example), SPF remains unaligned on the ESP bounce domain (normal pattern, no longer load-bearing), and List-Unsubscribe/one-click were already fine. Submitting the diagnosis.</pre></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "summary": "MailRelay Pro's SPF and DKIM were both technically passing, but neither passed in DMARC alignment with the From domain novapay.example: SPF passed for the ESP's own bounce domain (bounce.mailrelay-pro.example) and DKIM was signed as d=mailrelay-pro.example. With no aligned mechanism, DMARC failed and quarantined every message at Google Workspace, exactly matching the customer's DKIM/SPF-pass-but-DMARC-fail report. Aggregate reports confirm this was pure alignment failure on legitimate traffic (single source IP, 198.51.100.10, MailRelay's own), not spoofing. Fix: enabled a second DKIM signature keyed to d=novapay.example, giving DMARC an aligned pass while the ESP's unaligned bounce-domain SPF remains in place (normal and no longer load-bearing).",
+  "evidence": [
+    "send_test_mail (pre-fix): dkim=pass header.i=@mailrelay-pro.example (aligned:false); spf=pass smtp.mailfrom=bounces@bounce.mailrelay-pro.example (aligned:false); dmarc=fail (p=QUARANTINE) header.from=novapay.example",
+    "run_check_suite (pre-fix): AUTH_ALIGNED_PASS ok:false, 'neither SPF nor DKIM passes in alignment with the From domain novapay.example'",
+    "dmarc-reports/google-2026-08-12.xml and yahoo-2026-08-12.xml: single source_ip 198.51.100.10 (MailRelay's own sending IP, matches pipeline.json), both records show dkim=fail/spf=fail at the DMARC-alignment level with disposition=quarantine despite auth_results dkim domain=mailrelay-pro.example (pass) and spf domain=bounce.mailrelay-pro.example (pass) -- confirming alignment failure on the sender's own legitimate mail, not third-party spoofing",
+    "send_test_mail (post-fix, after enable_dkim_signing domain=novapay.example selector=novapay1): dkim=pass header.i=@novapay.example (aligned:true); dmarc=pass (p=QUARANTINE) header.from=novapay.example",
+    "run_check_suite (post-fix): allGreen:true, AUTH_ALIGNED_PASS ok:true, no failures"
+  ],
+  "customerReport": "## Root cause\n\nYour MailRelay Pro dashboard wasn't wrong, and neither was your SPF include check -- but \"SPF: PASS\" and \"DKIM: PASS\" on the ESP's side don't automatically mean **DMARC** passes. DMARC has a stricter requirement than plain SPF/DKIM: whichever check passes has to be *aligned*, meaning it has to authenticate a domain that matches (or is a subdomain of) the address your customers see in the From: line -- `novapay.example`.\n\nYour mail was:\n- **SPF-passing** for `bounce.mailrelay-pro.example` (MailRelay's own return-path/bounce domain) -- not `novapay.example`.\n- **DKIM-passing** but signed as `d=mailrelay-pro.example` (MailRelay's own signing domain) -- also not `novapay.example`.\n\nNeither check was aligned to your domain, so DMARC had nothing to pass on, and with your policy at `p=quarantine`, Google Workspace and Yahoo correctly quarantined the mail. This is a very common trap with default ESP setups: the ESP signs and returns mail under its *own* domain unless you configure it to sign under yours.\n\nWe confirmed this is exactly what happened, not an incident of someone spoofing your domain: both aggregate DMARC reports you attached (Google and Yahoo, ~34k messages combined) show only one source IP -- MailRelay's own sending IP -- failing alignment. There's no evidence of third-party abuse here.\n\n## What we changed\n\nWe enabled a second DKIM signature on your outgoing mail, keyed to your own domain: `d=novapay.example`, selector `novapay1`, with the public key published at `novapay1._domainkey.novapay.example`. Test sends now show:\n\n- DKIM passes and is **aligned** (`header.i=@novapay.example`)\n- DMARC passes (`dmarc=pass`)\n\nMailRelay's original bounce-domain SPF pass is left exactly as-is -- that's the normal, expected ESP pattern and is no longer a problem now that DKIM carries alignment.\n\n## What we did not need to touch\n\n- Your DMARC policy (`p=quarantine`) is appropriate and doesn't need loosening.\n- List-Unsubscribe and one-click unsubscribe (RFC 8058) were already correctly present on your bulk mail -- no bulk-sender compliance gap.\n- Your SPF record and its single `include:` are fine as published; no lookup-limit or syntax issues.\n\n## What to watch next\n\n- Pull a fresh DMARC aggregate report in ~24-48h and confirm `dkim` alignment now shows `pass` for the `novapay.example` records.\n- If MailRelay Pro's dashboard has a \"custom DKIM domain\" or \"domain signing\" setting, ask them to reflect this same `novapay.example` / `novapay1` key pairing on their side so it's their production signing config, not just this lab fix -- otherwise a future key rotation on their end could silently drop back to their own domain.\n- Keep the DNS TXT record at `novapay1._domainkey.novapay.example` in place; removing it will make DKIM fail outright (selector-missing), which would put you right back to DMARC failure."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause:** DMARC alignment failure, not an authentication failure. MailRelay Pro's mail genuinely passed SPF (for `bounce.mailrelay-pro.example`) and DKIM (signed as `d=mailrelay-pro.example`) — but neither of those domains aligns with the From address `novapay.example`, so DMARC had nothing to pass on and quarantined everything under the `p=quarantine` policy. This explains the customer's exact confusion ("how can DMARC fail when SPF and DKIM pass?").
+
+**Verification:**
+- `send_test_mail` reproduced it live: `dkim aligned:false`, `spf aligned:false`, `dmarc=fail`.
+- Both DMARC aggregate reports (Google, Yahoo — ~34k msgs) showed a single source IP (MailRelay's own), ruling out spoofing/forwarders as the cause.
+
+**Fix applied:** Enabled a second DKIM signature keyed to the customer's own domain (`d=novapay.example`, selector `novapay1`), giving DMARC an aligned pass while leaving MailRelay's normal unaligned bounce-domain SPF in place (harmless once DKIM carries alignment).
+
+**Confirmed green:** Re-ran `send_test_mail` and `run_check_suite` — `dmarc=pass`, `AUTH_ALIGNED_PASS: ok`, `allGreen: true`, no remaining failures. List-Unsubscribe/one-click and SPF record hygiene were already compliant, so no other defects were reported.
+
+Diagnosis submitted with defect `DMARC_ALIGNMENT_DKIM` and a customer-facing report explaining the cause, the fix, and what to monitor next.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 18 · cost: $0.2023 · input tokens: 18 · output tokens: 6991 · duration: 83s</p></div>

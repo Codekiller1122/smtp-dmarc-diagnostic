@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.1924226,
+  "wallMs": 79230,
+  "turns": 19,
+  "armSummary": "SurveySnap's onboarding added a second, separate `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one — two SPF records at the same name is a hard permerror under RFC 7208, which google.com's DMARC aggregate report confirmed was happening on every send (dkim=pass, spf=permerror). Separately, the campaign's List-Unsubscribe header had no List-Unsubscribe-Post, so Gmail/Yahoo's one-click bulk-sender requirement wasn't met. Both are now fixed and verified green."
+}

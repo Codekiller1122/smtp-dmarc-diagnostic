@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.23852839999999997,
+  "wallMs": 114030,
+  "turns": 22,
+  "armSummary": "Three years of agency churn left velvetmode.example's SPF record with 5 nested includes (11 DNS lookups, over RFC 7208's 10-lookup cap) for tools like adtrackly/popupgenie/surveysnap/chatnudge that aren't part of the actual sending path, so SPF returned permerror on every message. Independently, July's credential rotation at the outgoing agency left a stale DKIM public key in DNS while the pipeline signed with the new private key, so DKIM verified as a bad signature. Both aligned mechanisms failing meant DMARC failed outright (p=none, so mail was still delivered but unauthenticated - explaining Gmail/Yahoo spam-foldering and MailRelay Pro's \"authentication degraded\" warning). Separately, bulk mail had no List-Unsubscribe/One-Click headers at all, which alone would violate Gmail/Yahoo's 5000+/day bulk-sender rules."
+}

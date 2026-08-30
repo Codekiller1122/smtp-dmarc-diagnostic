@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.2182968,
+  "wallMs": 95247,
+  "turns": 19,
+  "armSummary": "TrailForge's SPF record required 11 DNS lookups to evaluate (4 vendor includes, each nesting further includes for helpdeskhq, crmcloud, and billingbot regional pools), exceeding RFC 7208's 10-lookup cap and causing a hard `permerror` on every message — this is what Microsoft reported back as \"SPF PermError\" and why mail landed in junk/bounced. Compounding this, the pipeline was never DKIM-signing at all, so once SPF broke there was no second authentication leg to keep DMARC passing. List-Unsubscribe/one-click headers were already correctly in place."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.1393352,
+  "wallMs": 112204,
+  "turns": 17,
+  "armSummary": "SPF and DKIM were already configured correctly and passing in alignment for sunset-yoga.example — those were never the problem. The actual causes were (1) no DMARC record at all for the domain, which is why no aggregate reports were ever received and why Gmail/Yahoo's bulk-sender requirements (effective Feb 2024) flagged the mail, and (2) a total absence of a List-Unsubscribe header, also required for a sender doing ~6,500 msgs/week. Both are now fixed and verified."
+}

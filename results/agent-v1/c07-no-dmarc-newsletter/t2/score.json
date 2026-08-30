@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.17064100000000001,
+  "wallMs": 108239,
+  "turns": 21,
+  "armSummary": "SPF and DKIM were both configured correctly and passing aligned all along — the DNS export and a lab test send confirmed that. The actual causes of the Gmail/Yahoo problems were (1) no DMARC record at all for sunset-yoga.example, and (2) no List-Unsubscribe / one-click unsubscribe headers on the bulk newsletter, both of which Google and Yahoo began requiring for bulk senders (~5,000+ msgs/day) starting February 2024 — matching exactly when the reports of spam/\"be careful\" banners began."
+}

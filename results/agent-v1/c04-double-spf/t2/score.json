@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.1689216,
+  "wallMs": 64631,
+  "turns": 20,
+  "armSummary": "SurveySnap's onboarding added a second standalone `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one, which by RFC 7208 §4.5 makes SPF evaluate to permerror on every send — Gmail's \"rate limited due to sender reputation\" and Promotions/spam placement is consistent with SPF failing outright on 100% of mail even though DKIM/DMARC pass. Separately, when legal moved the unsubscribe link into the footer, the required RFC 8058 `List-Unsubscribe-Post: List-Unsubscribe=One-Click` header was dropped even though the plain `List-Unsubscribe` header remained, which fails Gmail/Yahoo's bulk-sender one-click requirement and independently hurts inbox placement. DKIM signing (selector li1) and DMARC alignment were verified healthy throughout — no defect there."
+}

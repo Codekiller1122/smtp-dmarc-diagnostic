@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.1341636,
+  "wallMs": 55741,
+  "turns": 15,
+  "armSummary": "Mail was DKIM-signed with selector \"bb1\" (digit one) but the web agency published the public key under a look-alike selector \"bbl\" (letter L), so DKIM verified as neutral/no-key on every send. Because DMARC only had SPF as a fallback, and SPF passes for MailRelay's unaligned bounce domain (bounce.mailrelay-pro.example) rather than bloom-botanicals.example, no mechanism aligned and DMARC failed under p=quarantine — sending every campaign to spam. Publishing the key at the correct selector (bb1) fixed DKIM and restored DMARC pass via aligned DKIM."
+}

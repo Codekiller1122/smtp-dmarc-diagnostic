@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.15220840000000002,
+  "wallMs": 67864,
+  "turns": 19,
+  "armSummary": "The DNS \"cleanup\" retyped the SPF mechanism `ip4:` as `ipv4:`, which is not a valid SPF term — every lookup now dies with a permanent error (permerror), producing the \"550 SPF check failed - permanent error\" bounces. Independently, the pipeline was never DKIM-signing outbound mail at all, so once SPF broke there was no aligned fallback to keep DMARC passing, sending receipts to junk/bounce at Gmail and Outlook. Both are fixed and verified."
+}

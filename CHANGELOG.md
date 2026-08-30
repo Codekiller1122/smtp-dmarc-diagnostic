@@ -140,6 +140,34 @@ on multi-defect cases, run-to-run consistency (the one-shot produced 2
 unparseable responses across the 72 superseded trials), and the difference
 between ASSERTED fixes and VERIFIED ones — not in raw diagnostic IQ.
 
+## 7. Agent v1: a dead heat — and what identical failures prove
+
+**What/why:** First full agent run (12×3, same model/evidence/vocabulary as the
+baseline, plus the experiment tools).
+
+**Evidence:** `runs/agent-v1/summary.json` — micro-P 1.000, micro-R 0.933,
+**micro-F1 0.966**, resolution 100%, $6.95 (~$0.19/case), ~91s/run. Identical
+headline numbers to baseline-v3 — and imperfect on the IDENTICAL trials
+(c03 t1, c10 t1–t3), each missing the same coexisting alignment code, at 5.6×
+the cost.
+
+**Diagnosis:** when two independent arms fail on exactly the same items in
+exactly the same way, suspect the spec before the models. Reading my taxonomy
+against my own gold keys confirmed it: the "load-bearing" clause I added in
+entry 4 said not to report alignment gaps that "will pass after the reported
+fixes" — which on c10 *contradicts the gold key* (after adding the missing SPF
+include, SPF aligns, so the clause tells a careful reader to omit
+`DMARC_ALIGNMENT_DKIM` — the code my key demands). Both arms lawyered my
+ambiguous sentence correctly; my answer key didn't.
+
+**Decision:** replaced the clause with a principle that derives every gold key
+cleanly — alignment codes flag identities that are unaligned **by
+configuration** (ESP defaults), never aligned-by-design mechanisms temporarily
+broken by a separately-reported defect — plus an explicit assess-at-ticket-time
+completeness rule. Taxonomy is shared task spec, so the baseline gets a final
+re-run (v4) as the canonical target, and the agent iterates (v2) with a
+matching completeness emphasis in its instructions.
+
 ---
 
-_Agent iterations follow as they happen._
+_Further agent iterations follow as they happen._

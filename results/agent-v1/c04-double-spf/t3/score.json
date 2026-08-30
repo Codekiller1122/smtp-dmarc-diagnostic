@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.1769106,
+  "wallMs": 71918,
+  "turns": 19,
+  "armSummary": "Two independent defects were causing the Gmail deferrals and spam placement: (1) SurveySnap's onboarding had you publish a second, separate `v=spf1` TXT record instead of adding an `include` to your existing one, and two SPF records at the same name is a hard permerror under RFC 7208 — Gmail was seeing SPF fail on every message. (2) Your List-Unsubscribe header was present but lacked the RFC 8058 one-click mechanism (`List-Unsubscribe-Post`), which Google/Yahoo require for bulk senders at your volume (~120k/week). DKIM and DMARC were healthy throughout (DKIM aligned and passing kept DMARC at pass despite the SPF permerror), so this was not a DMARC or DKIM problem as your designer suspected — the MailRelay DKIM test passing was a red herring since it never checks SPF or bulk-sender headers."
+}

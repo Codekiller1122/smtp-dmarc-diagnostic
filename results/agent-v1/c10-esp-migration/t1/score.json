@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.2027624,
+  "wallMs": 78306,
+  "turns": 20,
+  "armSummary": "The Blastwave migration broke SPF, not DKIM: fernwave.example's SPF record still only authorizes the old MailRelay Pro sending IPs and never gained an include for Blastwave, so every message from Blastwave's 198.51.100.77 (returned as smtp.mailfrom=updates@fernwave.example) failed/softfailed SPF. Blastwave's own DKIM signature (d=blastwave.example, s=bw1) was valid throughout, but that signing domain isn't aligned with the From domain fernwave.example, so DMARC had no aligned mechanism to pass on and quarantined the mail at Outlook and left it unverified at Gmail. Adding Blastwave's SPF include restored an aligned SPF pass, which now carries DMARC to a full pass."
+}

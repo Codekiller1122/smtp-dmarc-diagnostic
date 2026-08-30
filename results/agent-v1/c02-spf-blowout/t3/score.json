@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.20892840000000001,
+  "wallMs": 97296,
+  "turns": 19,
+  "armSummary": "Order confirmations were failing DMARC at Microsoft because two independent things were broken: your SPF record required 11 DNS lookups to evaluate (RFC 7208 caps it at 10), so every receiver's SPF check aborted with PermError; and MailRelay Pro was never actually signing mail with DKIM, so there was no backup path for DMARC to pass. Fixing either alone would have restored delivery, but both needed fixing for a durable pass."
+}

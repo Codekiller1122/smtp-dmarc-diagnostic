@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 2,
+  "costUsd": 0.1727652,
+  "wallMs": 94574,
+  "turns": 14,
+  "armSummary": "Papertrail's authentication setup is healthy: SPF, DKIM, and DMARC are all correctly published and passing. The AP manager's forwarding rule (alumni-association mailbox → her personal inbox) relays mail from a third-party IP that Papertrail's SPF record never authorized and never could — that's expected and harmless because the aligned DKIM signature still carries DMARC to a pass. The spam-folder banner is happening downstream in her personal mailbox after that forwarding hop, not in Papertrail's sending configuration."
+}

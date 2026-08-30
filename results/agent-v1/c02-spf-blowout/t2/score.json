@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.2039038,
+  "wallMs": 93211,
+  "turns": 19,
+  "armSummary": "Two years of vendors each adding their own \"include\" to TrailForge's SPF record pushed the total DNS-lookup count for a single SPF check to 11, one over RFC 7208's hard limit of 10 — so every receiver doing a strict evaluation (Microsoft included) returned SPF permerror, and the bounce your customer forwarded even said so verbatim. Separately, TrailForge has never DKIM-signed outbound mail, so once SPF broke there was no second authentication leg to fall back on, and DMARC failed outright. Neither issue is a sign of spoofing — your DMARC aggregate report confirms the only sender at play is your own legitimate MailRelay Pro IP."
+}

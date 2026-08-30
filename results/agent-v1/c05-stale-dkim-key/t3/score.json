@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.175986,
+  "wallMs": 83225,
+  "turns": 17,
+  "armSummary": "The DKIM key rotation in MailRelay Pro regenerated the keypair, but the new public key was never republished to the px2._domainkey.pixelpress.example TXT record — DNS still held the pre-rotation public key. Every message signed with the new private key therefore failed DKIM verification (\"bad signature\"), which caused DMARC to fail (since the only aligned mechanism, DKIM, was broken) and sent mail to spam/quarantine at Gmail and Fastmail. SPF was passing the whole time, but only for the ESP's unaligned bounce domain, so it couldn't rescue DMARC on its own."
+}

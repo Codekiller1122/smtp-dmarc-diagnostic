@@ -1,0 +1,511 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-v1\c10-esp-migration\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: product updates junked at Outlook after switching to Blastwave
+2	
+3	**From:** Sam (growth engineer, Fernwave — team-analytics SaaS)
+4	
+5	Last sprint we migrated all product email from MailRelay Pro to Blastwave for the
+6	better API. Since the cutover, Outlook users barely receive us (junk folder), and
+7	Gmail shows a question-mark avatar on our messages. Blastwave's checklist was
+8	just "verify your domain" which we did — their dashboard shows the domain as
+9	Verified with DKIM "active".
+10	
+11	I diffed our DNS against the pre-migration backup and we never removed anything —
+12	the old MailRelay include is still there, so I don't get how migration could break
+13	SPF. Attached: current zone export, one junked message with full headers, and
+14	this week's aggregate reports from Google and Microsoft.
+15	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dns-zone.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "bounce.mailrelay-pro.example": {
+3	    "TXT": [
+4	      "v=spf1 include:_spf.mailrelay-pro.example -all"
+5	    ]
+6	  },
+7	  "_spf.mailrelay-pro.example": {
+8	    "TXT": [
+9	      "v=spf1 ip4:198.51.100.10 -all"
+10	    ]
+11	  },
+12	  "_spf.blastwave.example": {
+13	    "TXT": [
+14	      "v=spf1 ip4:198.51.100.77 -all"
+15	    ]
+16	  },
+17	  "fernwave.example": {
+18	    "TXT": [
+19	      "v=spf1 include:_spf.mailrelay-pro.example ~all"
+20	    ]
+21	  },
+22	  "_dmarc.fernwave.example": {
+23	    "TXT": [
+24	      "v=DMARC1; p=quarantine; rua=mailto:dmarc@fernwave.example"
+25	    ]
+26	  },
+27	  "bw1._domainkey.blastwave.example": {
+28	    "TXT": [
+29	      "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5mBCPsybxHokRfQm62ydCsmoYb/uEDfE2ORsh4whoPKpUM0+ZO2URkFqNUAu0HDfxpoUkYtYAK6l9ZLMg9iuRLS4YbHAOBhsV0giRqZhN9dB109X8aJ8KKuygGy1Gqw7ehIrD2l05vzvfb57zWvsUyeYaxPnS6ceT0S4SAD8vDoX74ZDtWQDQtYPbJP7khhEMgex1ChDIwRJJ3od7fXg3cTX7j5nbrcMXS0cDhb8JeIv36lfo8zbrxXtLwpnt+0RsGiHH1s9ViCYOujgniDCu0QXcgvP4sfCxqKQa0a/k7McneP3SkihVPuhIGOqCOiS62ddq7SUu/uvqct8COceSwIDAQAB"
+30	    ]
+31	  }
+32	}
+33	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/headers.txt"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "updates@fernwave.example",
+3	  "from": "Fernwave &lt;updates@fernwave.example&gt;",
+4	  "to": "user@recipient-corp.example",
+5	  "subject": "New: shared dashboards for your whole team",
+6	  "body": "Shared dashboards just shipped.\nCreate one from any report and invite your team.\nThe Fernwave crew\n",
+7	  "ip": "198.51.100.77",
+8	  "helo": "mta.blastwave.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "blastwave.example",
+12	      "selector": "bw1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5mBCPsybxHokRfQm62ydCsmoYb/uEDfE2ORsh4whoPKpUM0+ZO2URkFqNUAu0HDfxpoUkYtYAK6l9ZLMg9iuRLS4YbHAOBhsV0giRqZhN9dB109X8aJ8KKuygGy1Gqw7ehIrD2l05vzvfb57zWvsUyeYaxPnS6ceT0S4SAD8vDoX74ZDtWQDQtYPbJP7khhEMgex1ChDIwRJJ3od7fXg3cTX7j5nbrcMXS0cDhb8JeIv36lfo8zbrxXtLwpnt+0RsGiHH1s9ViCYOujgniDCu0QXcgvP4sfCxqKQa0a/k7McneP3SkihVPuhIGOqCOiS62ddq7SUu/uvqct8COceSwIDAQAB"
+14	    }
+15	  ],
+16	  "extraHeaders": {
+17	    "List-Unsubscribe": "&lt;mailto:unsub@fernwave.example&gt;, &lt;https://fernwave.example/unsub&gt;",
+18	    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+19	  },
+20	  "bulk": true
+21	}
+22	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	Delivered-To: user@recipient-corp.example
+2	Received: from mta.blastwave.example (mta.blastwave.example [198.51.100.77]) by mx.recipient-corp.example with ESMTPS id c10-esp-migration-0001; Sat, 15 Aug 2026 10:00:00 GMT
+3	DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blastwave.example;
+4	 h=List-Unsubscribe: Content-Type: MIME-Version: Message-ID: Date: Subject:
+5	 To: From; q=dns/txt; s=bw1; t=1786788000;
+6	 bh=Pfc5UgczVoO78RS1nLhWfI2w+rQqV71RObdbeCLt63s=;
+7	 b=5Iv3V/PSG5mbXqS2z15bHHSv2fxYXV7fZGcsfRgEoleJk2xyUHCLIiDWEDMzRjFbrqzvbxhWI
+8	 S/k8jfQEiTsIfWy7gxAjjHbTo7kPEtdIxfYfPSG3MeLthTTjhgXZfv3u/crOv63fxE6pTgruVbT
+9	 jITNQNkVIRhU3JoSVAXbVASHblcSFrhyFn2g/gqPjrmWe7EmY0jgL63ZsI+7hOhOEBEeWJwJIRb
+10	 TbEfp6TpT9W5HUoLPJk87xwmQGh2Wdm0HZSIVlnm5Dsl4Wmno7cy4sf+SdMzy52wuqKSDyOJ6n1
+11	 m9ajoBFgM6QB4d6WoRibhPjiUGpzj8GIn9eyg3lfMGRA==
+12	From: Fernwave &lt;updates@fernwave.example&gt;
+13	To: user@recipient-corp.example
+14	Subject: New: shared dashboards for your whole team
+15	Date: Sat, 15 Aug 2026 10:00:00 GMT
+16	Message-ID: &lt;c10-esp-migration.0001@fernwave.example&gt;
+17	MIME-Version: 1.0
+18	Content-Type: text/plain; charset=utf-8
+19	List-Unsubscribe: &lt;mailto:unsub@fernwave.example&gt;, &lt;https://fernwave.example/unsub&gt;
+20	List-Unsubscribe-Post: List-Unsubscribe=One-Click
+21	
+22	Shared dashboards just shipped.
+23	Create one from any report and invite your team.
+24	The Fernwave crew
+25	
+26	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | SPF passes only for an unaligned domain (e.g. the ESP's bounce domain) AND this gap is load-bearing: no aligned mechanism passes (or would pass once the other reported defects are fixed), so the misalignment itself keeps DMARC failing. Do NOT report for the normal ESP bounce-domain pattern when an aligned DKIM signature passes or will pass after the reported fixes. |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM passes only for an unaligned signing domain (e.g. the ESP's domain) AND this gap is load-bearing for DMARC (see above). Do NOT report unaligned-but-passing DKIM as a defect when another aligned mechanism carries DMARC. |
+20	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+21	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+22	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+23	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+24	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/dmarc-reports/*.xml"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "*",
+  "path": "./evidence"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\defect-taxonomy.md
+evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-14.xml
+evidence\dmarc-reports\microsoft-2026-08-14.xml
+evidence\headers.txt
+evidence\dns-zone.json
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "*",
+  "path": "./evidence/dmarc-reports"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\dmarc-reports\google-2026-08-14.xml
+evidence\dmarc-reports\microsoft-2026-08-14.xml</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Windows-style paths — good to know. Let's read both DMARC XML reports.</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/google-2026-08-14.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;5568392017465829103&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786665600&lt;/begin&gt;
+9	      &lt;end&gt;1786752000&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;fernwave.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.77&lt;/source_ip&gt;
+23	      &lt;count&gt;9420&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;quarantine&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;fernwave.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;blastwave.example&lt;/domain&gt;
+36	        &lt;selector&gt;bw1&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;fernwave.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;softfail&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/microsoft-2026-08-14.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;Outlook.com&lt;/org_name&gt;
+5	    &lt;email&gt;dmarcreport@microsoft.com&lt;/email&gt;
+6	    &lt;report_id&gt;e77d3c15-2209-49ab-b7d3-fernwave&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786665600&lt;/begin&gt;
+9	      &lt;end&gt;1786752000&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;fernwave.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.77&lt;/source_ip&gt;
+23	      &lt;count&gt;3115&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;quarantine&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;fernwave.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;blastwave.example&lt;/domain&gt;
+36	        &lt;selector&gt;bw1&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;fernwave.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;softfail&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__set_txt,mcp__lab__submit_diagnosis,mcp__lab__no_changes,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__remove_post_sign_append,mcp__lab__set_mail_from,mcp__lab__add_message_headers",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now let's verify current live state with a test send and check suite before making changes.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "softfail",
+    "domain": "fernwave.example",
+    "info": "spf=softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender) smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "blastwave.example",
+      "selector": "bw1",
+      "status": "pass",
+      "aligned": false,
+      "info": "dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\""
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example"
+  },
+  "authenticationResults": "Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)\r\n client-ip=198.51.100.77;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\";\r\n spf=softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)\r\n smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example;\r\n dmarc=fail (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "softfail",
+      "domain": "fernwave.example",
+      "info": "spf=softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender) smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "blastwave.example",
+        "selector": "bw1",
+        "status": "pass",
+        "aligned": false,
+        "info": "dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\""
+      }
+    ],
+    "dmarc": {
+      "status": "fail",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=fail (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example"
+    },
+    "authenticationResults": "Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)\r\n client-ip=198.51.100.77;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\";\r\n spf=softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)\r\n smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example;\r\n dmarc=fail (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": false,
+      "detail": "neither SPF nor DKIM passes in alignment with the From domain fernwave.example (dmarc=fail)"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsub@fernwave.example&gt;, &lt;https://fernwave.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:fernwave.example",
+      "ok": true,
+      "detail": "1 SPF record at fernwave.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=fail",
+    "AUTH_ALIGNED_PASS"
+  ]
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "fernwave.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 include:_spf.mailrelay-pro.example ~all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "fernwave.example",
+  "values": [
+    "v=spf1 include:_spf.mailrelay-pro.example include:_spf.blastwave.example ~all"
+  ]
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at fernwave.example set to [\"v=spf1 include:_spf.mailrelay-pro.example include:_spf.blastwave.example ~all\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now re-test to confirm the fix.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "fernwave.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of updates@fernwave.example designates 198.51.100.77 as permitted sender) smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "blastwave.example",
+      "selector": "bw1",
+      "status": "pass",
+      "aligned": false,
+      "info": "dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\""
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "quarantine",
+    "alignedSpf": true,
+    "alignedDkim": false,
+    "info": "dmarc=pass (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of updates@fernwave.example designates 198.51.100.77 as permitted sender) client-ip=198.51.100.77;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\";\r\n spf=pass (mx.recipient-corp.example: domain of updates@fernwave.example designates 198.51.100.77 as permitted sender) smtp.mailfrom=updates@fernwave.example\r\n smtp.helo=mta.blastwave.example;\r\n dmarc=pass (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "fernwave.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of updates@fernwave.example designates 198.51.100.77 as permitted sender) smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "blastwave.example",
+        "selector": "bw1",
+        "status": "pass",
+        "aligned": false,
+        "info": "dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\""
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "quarantine",
+      "alignedSpf": true,
+      "alignedDkim": false,
+      "info": "dmarc=pass (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of updates@fernwave.example designates 198.51.100.77 as permitted sender) client-ip=198.51.100.77;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b=\"5Iv3V/PS\";\r\n spf=pass (mx.recipient-corp.example: domain of updates@fernwave.example designates 198.51.100.77 as permitted sender) smtp.mailfrom=updates@fernwave.example\r\n smtp.helo=mta.blastwave.example;\r\n dmarc=pass (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for fernwave.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsub@fernwave.example&gt;, &lt;https://fernwave.example/unsub&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:fernwave.example",
+      "ok": true,
+      "detail": "1 SPF record at fernwave.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>All green. SPF now aligned and passing, DMARC passes overall (DKIM stays unaligned but that's the normal ESP-domain pattern — not load-bearing since SPF alignment now carries DMARC, so `DMARC_ALIGNMENT_DKIM` is correctly not reported per taxonomy). List-Unsubscribe/one-click were already fine. Submitting the diagnosis.</pre></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "summary": "The Blastwave migration broke SPF, not DKIM: fernwave.example's SPF record still only authorizes the old MailRelay Pro sending IPs and never gained an include for Blastwave, so every message from Blastwave's 198.51.100.77 (returned as smtp.mailfrom=updates@fernwave.example) failed/softfailed SPF. Blastwave's own DKIM signature (d=blastwave.example, s=bw1) was valid throughout, but that signing domain isn't aligned with the From domain fernwave.example, so DMARC had no aligned mechanism to pass on and quarantined the mail at Outlook and left it unverified at Gmail. Adding Blastwave's SPF include restored an aligned SPF pass, which now carries DMARC to a full pass.",
+  "evidence": [
+    "send_test_mail before the fix: spf=softfail (domain of updates@fernwave.example does not designate 198.51.100.77 as permitted sender); dns_query on fernwave.example TXT showed only 'v=spf1 include:_spf.mailrelay-pro.example ~all', no Blastwave include, while _spf.blastwave.example resolves to ip4:198.51.100.77 in evidence/dns-zone.json.",
+    "run_check_suite before the fix: dmarc=fail (p=QUARANTINE), AUTH_ALIGNED_PASS not ok, alignedSpf=false and alignedDkim=false, matching the aggregate reports (google-2026-08-14.xml, microsoft-2026-08-14.xml) which show source_ip 198.51.100.77 with policy_evaluated spf=fail/dkim=fail and disposition=quarantine for 100% of the ~12.5k messages sampled -- only Blastwave's IP appears, so this is Fernwave's own gap, not forwarding or spoofing.",
+    "DKIM was passing raw throughout (dkim=pass header.i=@blastwave.example header.s=bw1) both in send_test_mail and in both DMARC aggregate reports, confirming the DKIM key in DNS (bw1._domainkey.blastwave.example) matches the signing key -- ruling out DKIM_SELECTOR_MISSING/KEY_MISMATCH/BODY_MODIFIED -- but aligned=false since the signing domain is blastwave.example, not fernwave.example.",
+    "After set_txt added 'include:_spf.blastwave.example' to fernwave.example's SPF record, send_test_mail showed spf=pass (aligned) and dmarc=pass (p=QUARANTINE); run_check_suite returned allGreen=true with AUTH_ALIGNED_PASS ok and zero failures.",
+    "List-Unsubscribe and List-Unsubscribe-Post (RFC 8058 one-click) headers were present on the message throughout (evidence/headers.txt, evidence/pipeline.json extraHeaders, and run_check_suite's LIST_UNSUBSCRIBE_PRESENT/ONE_CLICK_UNSUBSCRIBE both ok both before and after the fix) -- no bulk-sender header defect."
+  ],
+  "customerReport": "## Root cause: SPF was never updated for Blastwave\n\nYou were right that nothing was *removed* from your DNS during the migration — that's exactly the problem. Your SPF record at `fernwave.example` still only lists the old MailRelay Pro include:\n\n```\nv=spf1 include:_spf.mailrelay-pro.example ~all\n```\n\nBlastwave sends your product email from `198.51.100.77` using return-path `updates@fernwave.example`, but that IP was never added to your SPF authorization. Every message failed SPF (`softfail`, and would be `fail` under a strict policy).\n\nBlastwave's DKIM signing (`d=blastwave.example`, selector `bw1`) was working correctly the whole time — the key in DNS matches what they sign with. But because they sign as `blastwave.example` rather than your domain, that DKIM pass doesn't count toward DMARC alignment for `fernwave.example`. With SPF failing and DKIM unaligned, DMARC had nothing to pass on, so Outlook quarantined the mail (your junk folder reports) and Gmail couldn't verify the sender identity (the question-mark avatar).\n\n**This is a classic \"checklist verified, but SPF wasn't\" migration gap** — Blastwave's dashboard \"Verified\"/\"DKIM active\" only confirmed their own DKIM setup, not that your SPF record authorizes their sending IPs.\n\n## Fix applied (in the sandbox — pending your review)\n\nUpdated the SPF TXT record at `fernwave.example` to:\n\n```\nv=spf1 include:_spf.mailrelay-pro.example include:_spf.blastwave.example ~all\n```\n\nThis keeps the MailRelay include (harmless if you still use it anywhere, and well under the 10-lookup SPF limit at 2 lookups) and adds Blastwave's.\n\n**Verified:** a fresh test send now authenticates as `spf=pass (aligned)`, `dkim=pass (unaligned, as expected)`, and `dmarc=pass`. The full check suite is all-green: aligned-pass rule satisfied, DMARC record present, List-Unsubscribe and RFC 8058 one-click headers both already correctly in place (no action needed there).\n\n## What to watch next\n\n- Once you cut over fully to Blastwave and stop using MailRelay Pro, you can remove the `include:_spf.mailrelay-pro.example` term to keep the SPF record minimal.\n- Consider asking Blastwave whether they support custom/branded DKIM signing under `fernwave.example` (e.g. via a CNAME they provide) — that would give you an aligned DKIM pass as a second, independent path to DMARC success, so a future SPF hiccup alone can't take down deliverability.\n- Keep pulling weekly DMARC aggregate reports for a cycle to confirm `dmarc=pass` shows up at volume from both Google and Microsoft before declaring this fully closed."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause:** `SPF_MISSING_INCLUDE` — when Fernwave migrated to Blastwave, their SPF record kept the old MailRelay Pro include but was never updated to also authorize Blastwave's sending IP (`198.51.100.77`). Every message failed SPF alignment. Blastwave's DKIM was signing correctly the whole time, but under `blastwave.example` (unaligned with the `fernwave.example` From domain), so it couldn't carry DMARC on its own. With both mechanisms failing alignment, DMARC failed → Outlook quarantined the mail, Gmail showed the unverified-sender avatar.
+
+**Verification path:**
+1. Read the DMARC aggregate reports — confirmed the *only* source IP was Blastwave's own (198.51.100.77), ruling out forwarders/spoofers as the cause; both Google and Microsoft showed `spf=fail`, `dkim=fail` (alignment), `disposition=quarantine` for 100% of volume.
+2. `send_test_mail` reproduced it live: `spf=softfail`, `dkim=pass` (unaligned), `dmarc=fail`.
+3. Fixed with `set_txt`, adding `include:_spf.blastwave.example` to the SPF record.
+4. Re-ran `send_test_mail` and `run_check_suite` — SPF now passes aligned, DMARC passes, and the full suite reports `allGreen: true`.
+
+List-Unsubscribe and the RFC 8058 one-click header were already correctly configured throughout — no defect there.
+
+Diagnosis submitted with defect code `SPF_MISSING_INCLUDE`, full evidence trail, and a customer-facing report explaining the fix and recommending they eventually drop the stale MailRelay include and consider aligned/custom DKIM as a second path to DMARC resilience.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 20 · cost: $0.2028 · input tokens: 22 · output tokens: 6411 · duration: 76s</p></div>

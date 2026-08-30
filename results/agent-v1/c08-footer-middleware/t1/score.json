@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.150996,
+  "wallMs": 69865,
+  "turns": 15,
+  "armSummary": "The IT vendor's gateway appliance was appending the attorney-client privilege disclaimer footer to the message body AFTER DKIM signing, which invalidates the DKIM body hash on every outbound message. Since SPF only ever passed for the ESP's unaligned bounce domain (bounce.mailrelay-pro.example), a broken DKIM signature left DMARC with no aligned mechanism to pass, so p=quarantine sent every intake email to spam/quarantine at Gmail and Outlook. This started exactly when the disclaimer rollout began, matching the reported timeline."
+}

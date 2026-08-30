@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.1811264,
+  "wallMs": 72978,
+  "turns": 19,
+  "armSummary": "The web agency published the MailRelay Pro DKIM key under the selector \"bbl\" (lowercase L) in DNS, but MailRelay Pro's pipeline actually signs outgoing mail with the selector \"bb1\" (digit one) — a one-character look-alike typo. Every message therefore carried a DKIM signature pointing at a selector with no matching DNS record, so DKIM evaluated to \"neutral (no key)\". Because the only other candidate for DMARC alignment — SPF — passes solely for MailRelay's unaligned bounce domain (bounce.mailrelay-pro.example), DMARC had no aligned mechanism to pass on, so Gmail applied the domain's p=quarantine policy and every campaign was quarantined into spam."
+}

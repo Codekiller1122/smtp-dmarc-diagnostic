@@ -8,6 +8,7 @@
     "lab:smoke": "tsx src/lab/smoke.ts",
     "build:cases": "tsx src/fixtures/build-cases.ts",
     "eval": "tsx src/eval/run.ts",
+    "compare": "tsx src/eval/compare.ts",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

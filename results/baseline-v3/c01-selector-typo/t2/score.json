@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0369854,
+  "wallMs": 34700,
+  "turns": 1,
+  "armSummary": "DNS and DKIM signing itself are fine — the actual bug is a one-character selector typo: the agency published the public key at `bbl._domainkey.bloom-botanicals.example` (lower-case L) but MailRelay Pro signs with selector `bb1` (numeral one), so DKIM verification fails with 'no key' (dkim=neutral). Since the only other passing mechanism is SPF on the ESP's unaligned bounce domain (bounce.mailrelay-pro.example), DMARC has nothing aligned to pass, so Gmail applies the domain's p=quarantine policy and the mail lands in spam. Publishing the same key under the correct selector name will restore DKIM alignment and should resolve the spam placement without any other config changes."
+}

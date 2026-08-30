@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.0408582,
+  "wallMs": 46127,
+  "turns": 1,
+  "armSummary": "SPF and DKIM are both correctly configured and aligned (mail-from and DKIM d= both match sunset-yoga.example, and the DNS key matches what the ESP signs with), so authentication itself isn't the problem. The real gap is that sunset-yoga.example has never published a DMARC record — which is exactly why no aggregate reports have ever arrived — and the outgoing mail carries no List-Unsubscribe header at all. Since early 2024/2026 Gmail and Yahoo enforce both a DMARC record and one-click unsubscribe for senders doing bulk volume like your ~6,500/week newsletter, missing either one causes bulk mail to be routed to spam or flagged with warning banners, which matches the February onset of the complaints."
+}

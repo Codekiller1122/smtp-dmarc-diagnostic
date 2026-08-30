@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.043182,
+  "wallMs": 24408,
+  "turns": 1,
+  "armSummary": "SPF and DKIM are actually healthy and aligned (the SPF include and DKIM key in DNS both match what MailRelay Pro sends with), so the delivery drop isn't a signing or authorization break. The real cause is that sunset-yoga.example has never published a DMARC record — which is also why no aggregate reports exist to show your IT friend — and the messages carry no List-Unsubscribe header at all. Gmail and Yahoo's 2024 bulk-sender rules (rolled out through Feb) require both a DMARC policy and one-click unsubscribe for senders at your volume, so mail that used to pass now gets spam-foldered or flagged with a warning banner."
+}

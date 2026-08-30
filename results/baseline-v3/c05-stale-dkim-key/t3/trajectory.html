@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v3\c05-stale-dkim-key\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DKIM_KEY_MISMATCH"],
+  "summary": "The DKIM key rotation in MailRelay Pro generated a new private/public key pair, but only the pipeline's signing key was updated — the DNS TXT record at px2._domainkey.pixelpress.example still holds the OLD public key. Every outgoing message is now signed with the new private key, so recipients verifying against the stale published key see 'bad signature' (DKIM fail), which the Google DMARC aggregate report confirms (dkim=fail while SPF only passes for the unaligned bounce domain). Since DKIM is your only aligned authentication mechanism, this single mismatch is enough to fail DMARC and push everything to spam/quarantine even though SPF, DMARC policy, and List-Unsubscribe headers are all correctly configured. Republishing the current public key will restore DKIM alignment and should immediately fix delivery to Gmail and Fastmail.",
+  "actions": [
+    {"action": "publish_pipeline_dkim_key", "domain": "pixelpress.example", "selector": "px2"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0300 · input tokens: 2 · output tokens: 2376 · duration: 39s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "published the pipeline's current public key at px2._domainkey.pixelpress.example"
+  }
+]</pre></div>

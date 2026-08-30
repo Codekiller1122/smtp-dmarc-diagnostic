@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.0198336,
+  "wallMs": 18578,
+  "turns": 1,
+  "armSummary": "The DNS cleanup introduced a typo in your main SPF record: 'ipv4:203.0.113.40' is not a valid SPF mechanism (it must be 'ip4:'), which makes the whole record unparsable and forces a permanent SPF failure (permerror) — exactly the '550 SPF check failed - permanent error' bounce you're seeing, confirmed by the DMARC report showing spf=permerror. Separately, your pipeline isn't DKIM-signing outgoing mail at all (no DKIM-Signature header, empty dkim config), so once SPF is fixed you still have no secondary authentication path and DMARC evaluation currently fails on both fronts, which is why Outlook/Gmail are junking or rejecting the receipts. Fixing the SPF typo and turning on DKIM signing will restore aligned, passing authentication for your genuine receipt-sending domain and IP."
+}

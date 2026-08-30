@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.0312848,
+  "wallMs": 28578,
+  "turns": 1,
+  "armSummary": "The SurveySnap onboarding added a second 'v=spf1' TXT record at the apex of luxe-interiors.example instead of merging into the existing one; RFC 7208 treats two SPF records as a permanent error, which is exactly the spf=permerror Google's aggregate report shows for your MailRelay IP. DKIM itself is fine (aligned dkim=pass keeps DMARC passing), but Gmail still flags the broken SPF as a reputation/authentication signal, contributing to the deferrals and Promotions/spam placement. Separately, at 120k sends/week you're a bulk sender under Gmail/Yahoo rules: your List-Unsubscribe header exists but has no List-Unsubscribe-Post (RFC 8058 one-click), so the footer-only unsubscribe legal mandated doesn't satisfy the one-click requirement and is likely adding to the spam placement. Consolidating the two SPF records into one and adding the one-click header should resolve both issues; no DKIM changes are needed."
+}

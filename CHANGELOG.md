@@ -126,8 +126,19 @@ executed: `runs/agent-probe*`, scoring 3/3 perfect).
 
 ## 6. Baseline v3 — canonical pre-registered comparison target
 
-**Evidence:** `runs/baseline-v3/summary.json` — _recorded verbatim when the run
-lands._
+**Evidence:** `runs/baseline-v3/summary.json` (copied to `results/baseline-v3/`)
+— micro-P **1.000**, micro-R 0.933, **micro-F1 0.966**, resolution **100%**
+(36/36), $1.25 total (~$0.035/case), ~34s/run. Only imperfections: incomplete
+multi-defect diagnosis — c03 t1 and c10 t1–t3 each report the primary defect
+but miss the coexisting alignment gap (F1 0.67, still resolved).
+
+**Learning worth stating plainly:** every honest spec fix made the baseline
+STRONGER — 0.896 → 0.919 → 0.966 across the three runs. On clean, complete,
+correctly-labeled evidence, a frontier model one-shot is close to sufficient
+for this suite. Whatever the agent adds must therefore show up in completeness
+on multi-defect cases, run-to-run consistency (the one-shot produced 2
+unparseable responses across the 72 superseded trials), and the difference
+between ASSERTED fixes and VERIFIED ones — not in raw diagnostic IQ.
 
 ---
 

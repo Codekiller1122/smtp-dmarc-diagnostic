@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.0229386,
+  "wallMs": 22073,
+  "turns": 1,
+  "armSummary": "During the DNS 'cleanup' the SPF mechanism for ip4 was retyped as 'ipv4:' (203.0.113.40), which is not a valid SPF term — RFC 7208 has no 'ipv4' mechanism, so evaluators return permerror, matching the '550 SPF check failed - permanent error' bounce and the permerror seen in the Microsoft DMARC report. Compounding this, the pipeline sends with no DKIM signing at all (dkim: [] in the config), so there is no fallback authentication method — once SPF hits permerror, DMARC has nothing else to pass on, driving receivers to bounce or junk the receipts. Fixing the SPF typo and turning on DKIM signing will restore delivery; DMARC policy (p=none) itself is not the problem since the failing traffic is your own legitimate IP, not spoofing."
+}

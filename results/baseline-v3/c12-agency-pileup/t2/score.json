@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.049033799999999995,
+  "wallMs": 55321,
+  "turns": 1,
+  "armSummary": "VelvetMode's root SPF record still includes four abandoned agency tools (adtrackly, popupgenie, surveysnap, chatnudge) on top of the live ESP, pushing the lookup chain to 11 DNS lookups — over RFC 7208's limit — so SPF returns permerror on every message, exactly as seen in both DMARC reports. Separately, the July credential 'rotation' generated a new DKIM signing key at MailRelay Pro but the old public key was never updated in DNS, so every DKIM signature now fails verification, leaving DMARC with zero passing authentication mechanisms and pushing everything to spam. The rebuilt bulk template also has no List-Unsubscribe header at all, which alone triggers Gmail/Yahoo bulk-sender penalties. None of this is malicious spoofing, so p=none doesn't need tightening yet — fix authentication first, then consider enforcement (quarantine/reject) once passing cleanly for a few weeks."
+}

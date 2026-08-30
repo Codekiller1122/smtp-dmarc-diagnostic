@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.0196292,
+  "wallMs": 17854,
+  "turns": 1,
+  "armSummary": "Your IT provider is right that SPF and DKIM pass for your own legitimate mail (both align to meridian-bank.example on IP 203.0.113.20, selector mb1). But your DMARC record is published as p=none, which is monitoring-only: it never tells receiving mailservers to do anything about mail that fails authentication. The aggregate reports show exactly that gap being exploited — tens of thousands of messages per week from unrelated IPs (192.0.2.66, 192.0.2.109) claiming header-From meridian-bank.example, failing both SPF and DKIM, yet still delivered (disposition=none) because your policy doesn't instruct rejection. Moving the policy to enforcement (quarantine/reject) is what stops these phishing emails from reaching customer inboxes; your authentication setup itself does not need to change."
+}

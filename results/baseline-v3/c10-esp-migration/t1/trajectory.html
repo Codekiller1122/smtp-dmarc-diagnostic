@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v3\c10-esp-migration\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_MISSING_INCLUDE"],
+  "summary": "The root cause is SPF, not DKIM or DMARC config: fernwave.example's SPF record still only authorizes MailRelay Pro's IP and was never updated to include Blastwave's sending IP (198.51.100.77), so every message sent via Blastwave fails SPF (softfail, since policy is ~all). DKIM itself is fine — Blastwave signs correctly with a valid published key — but because the DKIM signing domain (blastwave.example) doesn't align with the From domain (fernwave.example), DMARC has no aligned pass path once SPF fails, driving the p=quarantine disposition seen in both Google's and Microsoft's aggregate reports. Fixing SPF to authorize Blastwave restores an aligned pass (envelope-from matches header-from) and resolves both the Outlook junking and the Gmail unverified-sender icon.",
+  "actions": [
+    {"action":"set_txt","name":"fernwave.example","values":["v=spf1 include:_spf.blastwave.example ~all"]}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0290 · input tokens: 2 · output tokens: 2223 · duration: 25s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at fernwave.example set to [\"v=spf1 include:_spf.blastwave.example ~all\"]"
+  }
+]</pre></div>

@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.0158292,
+  "wallMs": 13814,
+  "turns": 1,
+  "armSummary": "Your own mail is authenticating perfectly — SPF and DKIM both pass and are aligned with meridian-bank.example, exactly as your IT provider found. The DMARC aggregate reports show large volumes of mail (tens of thousands of messages) claiming header-From meridian-bank.example from IPs you don't own (192.0.2.66, 192.0.2.109), failing both SPF and DKIM — that's the phishing. Because your DMARC policy is p=none, mailbox providers only monitor these failures instead of blocking or quarantining them, so the forged mail is still reaching customer inboxes even though it fails authentication. The fix isn't your SPF/DKIM setup; it's moving DMARC enforcement from none to quarantine/reject."
+}

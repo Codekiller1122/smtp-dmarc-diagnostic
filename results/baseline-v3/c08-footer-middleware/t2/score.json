@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0169668,
+  "wallMs": 15781,
+  "turns": 1,
+  "armSummary": "The gateway appliance appends the attorney-client disclaimer to the message body *after* DKIM signing, so the body hash (bh=) computed at signing time no longer matches the delivered body — DKIM verification fails at both Gmail and Outlook. Because DKIM fails, DMARC alignment falls back entirely on SPF, but SPF only passes for the unaligned bounce domain (bounce.mailrelay-pro.example), so DMARC evaluates to fail and mail is quarantined per your p=quarantine policy — exactly matching the aggregate report (dkim=fail, spf=fail-aligned) and the 'transparent to authentication' claim being false for DKIM. Fixing the footer-insertion order will restore aligned DKIM and resolve delivery without touching SPF/DMARC."
+}

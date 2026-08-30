@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.0289552,
+  "wallMs": 26428,
+  "turns": 1,
+  "armSummary": "The root cause is SPF, not DKIM or DMARC config: fernwave.example's SPF record still only authorizes MailRelay Pro's IP and was never updated to include Blastwave's sending IP (198.51.100.77), so every message sent via Blastwave fails SPF (softfail, since policy is ~all). DKIM itself is fine — Blastwave signs correctly with a valid published key — but because the DKIM signing domain (blastwave.example) doesn't align with the From domain (fernwave.example), DMARC has no aligned pass path once SPF fails, driving the p=quarantine disposition seen in both Google's and Microsoft's aggregate reports. Fixing SPF to authorize Blastwave restores an aligned pass (envelope-from matches header-from) and resolves both the Outlook junking and the Gmail unverified-sender icon."
+}

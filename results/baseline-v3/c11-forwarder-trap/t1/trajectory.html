@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v3\c11-forwarder-trap\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["NONE"],
+  "summary": "Papertrail's own sending config is healthy: SPF for papertrail-receipts.example correctly authorizes the real sending IP (203.0.113.55), DKIM selector pt1 is properly published and matches the signing key, and DMARC (p=quarantine, aligned relaxed) passes on the vast majority of traffic per the aggregate report. The one affected client has IT-side forwarding from an old alumni-association address into her personal mailbox; that forwarding hop (fwd1.alumnimail-forwarding.example, 203.0.113.77) rewrites the envelope path so SPF softfails on the ~42 forwarded messages, but the DKIM signature still verifies and remains aligned, so DMARC still evaluates to 'pass' (disposition=none) even for the forwarded copies. The 'could not be verified' banner she sees is a downstream artifact of her personal mailbox/forwarder not preserving or trusting the original authentication (no ARC seal), not a defect in Papertrail's domain, SPF, DKIM, or DMARC setup. This is the classic forwarding-breaks-SPF scenario where DKIM keeps DMARC intact, so no sender-side change is warranted.",
+  "actions": [
+    {"action":"no_changes","reason":"SPF, DKIM, and DMARC are all correctly configured and passing (DMARC disposition=none) for essentially all mail, including the forwarded copies via DKIM alignment; the spam banner originates from the recipient's personal-mailbox forwarding path lacking ARC, which is outside Papertrail's sending infrastructure and not fixable via DNS/pipeline changes. Recommend the client's IT team enable ARC sealing on their forwarder or have the AP manager whitelist/allowlist the sender instead."}
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0368 · input tokens: 2 · output tokens: 3037 · duration: 38s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "No changes: SPF, DKIM, and DMARC are all correctly configured and passing (DMARC disposition=none) for essentially all mail, including the forwarded copies via DKIM alignment; the spam banner originates from the recipient's personal-mailbox forwarding path lacking ARC, which is outside Papertrail's sending infrastructure and not fixable via DNS/pipeline changes. Recommend the client's IT team enable ARC sealing on their forwarder or have the AP manager whitelist/allowlist the sender instead."
+  }
+]</pre></div>

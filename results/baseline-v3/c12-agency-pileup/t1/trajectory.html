@@ -1,0 +1,40 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v3\c12-agency-pileup\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_KEY_MISMATCH", "LIST_UNSUB_MISSING"],
+  "summary": "Two years of agency churn left velvetmode.example's SPF record chained through five vendor includes (adtrackly's three regional sub-includes, popupgenie, surveysnap, chatnudge's two sub-includes, plus mailrelay-pro) — 11 DNS lookups total, over RFC 7208's 10-lookup cap, so SPF returns permerror on every message regardless of the real sending IP being authorized. Separately, the July 'credential rotation' changed the DKIM private key MailRelay Pro signs with, but the old public key is still published at vm1._domainkey.velvetmode.example, so every signature now fails verification (DKIM key mismatch) — this combination is exactly what's driving DMARC to fail 100% of mail (dkim=fail, spf=permerror) and what MailRelay Pro's amber warning is flagging. Finally, since this is bulk marketing mail with no List-Unsubscribe header at all, Gmail/Yahoo's bulk-sender rules are also working against you. None of this requires touching the DMARC policy itself (p=none is fine once authentication actually passes) or the message body (it isn't being altered in transit).",
+  "actions": [
+    {"action": "set_txt", "name": "velvetmode.example", "values": ["v=spf1 include:_spf.mailrelay-pro.example ~all"]},
+    {"action": "publish_pipeline_dkim_key", "domain": "velvetmode.example", "selector": "vm1"},
+    {"action": "add_message_headers", "headers": {"List-Unsubscribe": "&lt;mailto:unsubscribe@velvetmode.example&gt;, &lt;https://velvetmode.example/unsubscribe&gt;", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0510 · input tokens: 2 · output tokens: 4375 · duration: 48s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at velvetmode.example set to [\"v=spf1 include:_spf.mailrelay-pro.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "published the pipeline's current public key at vm1._domainkey.velvetmode.example"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post"
+  }
+]</pre></div>

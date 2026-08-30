@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0281432,
+  "wallMs": 26576,
+  "turns": 1,
+  "armSummary": "SPF and DKIM are actually configured correctly and both pass and align with the sunset-yoga.example From domain, so those aren't the problem. The real cause is that no DMARC record was ever published for sunset-yoga.example (which is also why no weekly aggregate reports exist to show your friend) combined with the total absence of a List-Unsubscribe header on your bulk mail. Since February, Gmail and Yahoo have enforced bulk-sender requirements mandating a published DMARC policy and one-click unsubscribe support, so mail that lacks these is now routed to spam/flagged with warning banners even though authentication technically checks out."
+}

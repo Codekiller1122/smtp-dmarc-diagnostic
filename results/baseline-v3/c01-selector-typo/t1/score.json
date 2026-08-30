@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.023840399999999998,
+  "wallMs": 22796,
+  "turns": 1,
+  "armSummary": "The agency published the DKIM public key under the wrong selector name — DNS has 'bbl._domainkey' (lowercase L) while MailRelay Pro actually signs outgoing mail with selector 'bb1' (numeral one), as shown in both the pipeline config and the DKIM-Signature header ('s=bb1'). Because no key exists at that exact selector, Gmail can't verify the signature (dkim=neutral, no key), and since the passing SPF is only for the unaligned bounce domain (bounce.mailrelay-pro.example), DMARC has no aligned pass and the mail is quarantined into spam. SPF, the DMARC policy itself, and unsubscribe headers are all correctly configured and are not contributing to the problem."
+}

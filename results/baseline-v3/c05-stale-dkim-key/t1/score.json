@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.0167026,
+  "wallMs": 18343,
+  "turns": 1,
+  "armSummary": "The DKIM key rotation only updated the private key inside MailRelay Pro — the public key published at px2._domainkey.pixelpress.example is the old key and was never replaced with the new one. Every message is now signed with a key that doesn't match DNS, so DKIM verification fails (confirmed by the DMARC aggregate report showing dkim=fail from px2), and since your envelope-from (bounce.mailrelay-pro.example) doesn't align with your From domain, DMARC has no passing aligned mechanism and the mail is quarantined as spam. This is purely a stale-DNS-after-rotation issue, not a Gmail policy change. Publishing the current pipeline's public key under the px2 selector will restore DKIM pass and fix delivery immediately."
+}

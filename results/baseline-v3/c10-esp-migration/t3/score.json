@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.0348952,
+  "wallMs": 32073,
+  "turns": 1,
+  "armSummary": "The SPF record at fernwave.example only authorizes the old MailRelay Pro IP range (via include:_spf.mailrelay-pro.example); it was never updated to also authorize Blastwave's sending IP (198.51.100.77), so SPF fails/softfails for all Blastwave-sent mail. Since Blastwave signs DKIM as d=blastwave.example (unaligned with the fernwave.example From header), and the envelope MAIL FROM is fernwave.example itself (which would align if SPF passed), the missing SPF authorization is the sole reason DMARC fails on every message — matching the softfail/fail seen in both the Google and Microsoft aggregate reports and explaining the Outlook quarantine and Gmail question-mark treatment. DKIM signing, key publication, and List-Unsubscribe headers are all correctly configured and are not contributing to the problem."
+}

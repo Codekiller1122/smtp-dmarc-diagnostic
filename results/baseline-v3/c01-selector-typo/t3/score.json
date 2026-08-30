@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.027190400000000003,
+  "wallMs": 25117,
+  "turns": 1,
+  "armSummary": "DKIM signing itself is fine and SPF on the bounce domain passes, but the DNS record was published under the wrong selector name: the agency created 'bbl._domainkey' (letter L) while MailRelay actually signs with selector 'bb1' (digit one). Because no key exists at the selector the signature claims, Gmail sees DKIM as 'neutral/no key', so the aligned DKIM signal DMARC needs is missing — the unaligned SPF pass on the bounce domain doesn't count, so DMARC fails and mail is quarantined to spam. Publishing the (already-correct) public key under the exact selector 'bb1' will fix this without any other changes."
+}

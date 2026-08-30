@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 3,
+  "costUsd": 0.0476138,
+  "wallMs": 53245,
+  "turns": 1,
+  "armSummary": "The velvetmode.example SPF record chains through five now-largely-abandoned agency includes (adtrackly, popupgenie, surveysnap, chatnudge, mailrelay-pro), pushing total DNS lookups to 11 — over RFC 7208's limit of 10 — so SPF returns permerror on every message, exactly as the Google/Yahoo aggregate reports show. Separately, the July credential rotation left a stale DKIM public key published in DNS that no longer matches the private key the ESP signs with, so every DKIM signature fails verification ('bad signature'), and since aligned SPF is also broken, DMARC has nothing to pass on — hence the ESP's 'authentication degraded' warning and inbox placement collapse. Finally, the campaign is bulk mail with no List-Unsubscribe header at all, which violates Gmail/Yahoo's 2024+ bulk-sender requirements and independently worsens spam-foldering. None of this is spoofing; it's your own legitimate mail failing its own authentication checks, so the fixes are entirely in your DNS/ESP config, not policy hardening yet."
+}

@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0175492,
+  "wallMs": 15173,
+  "turns": 1,
+  "armSummary": "Your SPF and DKIM are correctly configured and aligned for legitimate mail (IP 203.0.113.20 passes SPF, and the mb1 DKIM signature validates and aligns with meridian-bank.example) — your IT provider is right about that. The problem is that your DMARC policy is still p=none, which is monitor-only: the DMARC aggregate reports show large volumes of mail from unauthorized IPs (192.0.2.66, 192.0.2.109) using your exact From domain and failing both SPF and DKIM, i.e. genuine spoofing. Because policy is 'none', receiving mailboxes are told to take no enforcement action on those failures, so the phishing sails through to inboxes despite failing authentication. Moving to p=quarantine (and ultimately p=reject) at 100% is what actually blocks this traffic — p=none by itself provides visibility only, never protection."
+}

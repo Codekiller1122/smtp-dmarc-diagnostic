@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.0387522,
+  "wallMs": 37865,
+  "turns": 1,
+  "armSummary": "Your SPF record is technically correct syntax-wise, but stacking every vendor's include (HelpdeskHQ→2 sub-includes, CRMCloud→3, BillingBot→2, plus MailRelay Pro) adds up to 11 DNS lookups, one over RFC 7208's 10-lookup ceiling — so validators return 'permerror' and treat SPF as failed even though MailRelay Pro's IP is technically listed. Because you've also never turned on DKIM, there is no second authentication method to fall back on, so DMARC has nothing to pass on and Microsoft is dispositioning your mail as unauthenticated (currently p=none, so it's junked rather than rejected — but that will get worse as reputation erodes). Fix requires collapsing the SPF chain to well under 10 lookups and enabling DKIM signing aligned to trailforge.example. List-Unsubscribe/One-Click headers are already present and correctly formed, so no bulk-sender defect there."
+}

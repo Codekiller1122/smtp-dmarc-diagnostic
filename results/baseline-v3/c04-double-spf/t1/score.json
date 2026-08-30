@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.0344248,
+  "wallMs": 32305,
+  "turns": 1,
+  "armSummary": "SurveySnap's onboarding added a second `v=spf1` TXT record at luxe-interiors.example instead of merging into the existing one; RFC 7208 treats multiple SPF records as a permanent error, which is exactly the `spf=permerror` seen in the Google aggregate report and is hurting sender reputation/deferrals even though DKIM still passes and keeps DMARC aligned for now. Separately, the List-Unsubscribe header present in your mail lacks the RFC 8058 one-click parameters (no `List-Unsubscribe-Post`), so Google's Promotions/Spam routing and 'rate limited' throttling for bulk senders is being triggered by non-compliance with the one-click unsubscribe requirement — legal's footer-link change didn't remove the header, but one-click support was never added. DKIM itself (selector `li1`) is correctly configured and verifying, so that is not a contributing factor."
+}

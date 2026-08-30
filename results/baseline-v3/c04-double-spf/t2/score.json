@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0261348,
+  "wallMs": 23418,
+  "turns": 1,
+  "armSummary": "The SurveySnap onboarding added a second 'v=spf1' TXT record at luxe-interiors.example instead of merging into the existing one; RFC 7208 forbids multiple SPF records at the same name, so SPF now returns permerror on every send (confirmed by the Google aggregate report) and Gmail's rate-limiting/reputation penalties stem from this broken authentication signal, even though aligned DKIM is currently saving DMARC from outright failing. Separately, the legal-mandated footer-only unsubscribe still leaves a List-Unsubscribe header in place, but it lacks the List-Unsubscribe-Post header required for RFC 8058 one-click behavior, which Gmail/Yahoo now treat as a bulk-sender compliance failure and route to Promotions/Spam. DKIM itself is healthy (key matches, body unmodified, alignment passes), so no DKIM or DMARC-policy changes are needed."
+}

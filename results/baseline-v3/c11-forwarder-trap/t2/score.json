@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 2,
+  "costUsd": 0.0651172,
+  "wallMs": 71056,
+  "turns": 1,
+  "armSummary": "Papertrail's own authentication is healthy: SPF (ip4:203.0.113.55 ~all), DKIM (selector pt1, key in DNS matches the signing key), and DMARC (p=quarantine, aligned) all pass for the vast majority of mail (5,230 msgs, spf=pass/dkim=pass/disposition=none per the Google aggregate report). This one client's mail is being forwarded through an old alumni-association forwarding relay (fwd1.alumnimail-forwarding.example, 203.0.113.77) before reaching her personal mailbox; that relay isn't authorized in Papertrail's SPF record and doesn't rewrite the return-path (no SRS), so SPF softfails on that hop — but the DKIM signature survives forwarding untouched and still passes and aligns, so DMARC still evaluates to an overall pass (disposition=none) even for this traffic. The 'could not be verified' banner she sees is therefore coming from quirks/limitations of that legacy forwarding infrastructure (not adding ARC, possibly triggering local heuristics) rather than from any misconfiguration in Papertrail's sending pipeline. This is the classic benign forwarding-breaks-SPF-but-DKIM-saves-DMARC scenario, and it does not affect any other client because they aren't routing through that same forwarder."
+}

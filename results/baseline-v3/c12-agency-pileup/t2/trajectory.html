@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v3\c12-agency-pileup\t2\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_KEY_MISMATCH", "LIST_UNSUB_MISSING"],
+  "summary": "VelvetMode's root SPF record still includes four abandoned agency tools (adtrackly, popupgenie, surveysnap, chatnudge) on top of the live ESP, pushing the lookup chain to 11 DNS lookups — over RFC 7208's limit — so SPF returns permerror on every message, exactly as seen in both DMARC reports. Separately, the July credential 'rotation' generated a new DKIM signing key at MailRelay Pro but the old public key was never updated in DNS, so every DKIM signature now fails verification, leaving DMARC with zero passing authentication mechanisms and pushing everything to spam. The rebuilt bulk template also has no List-Unsubscribe header at all, which alone triggers Gmail/Yahoo bulk-sender penalties. None of this is malicious spoofing, so p=none doesn't need tightening yet — fix authentication first, then consider enforcement (quarantine/reject) once passing cleanly for a few weeks.",
+  "actions": [
+    {"action": "set_txt", "name": "velvetmode.example", "values": ["v=spf1 include:_spf.mailrelay-pro.example ~all"]},
+    {"action": "publish_pipeline_dkim_key", "domain": "velvetmode.example", "selector": "vm1"},
+    {"action": "add_message_headers", "headers": {"List-Unsubscribe": "&lt;mailto:unsubscribe@velvetmode.example&gt;, &lt;https://velvetmode.example/unsubscribe&gt;", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0490 · input tokens: 2 · output tokens: 4176 · duration: 54s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at velvetmode.example set to [\"v=spf1 include:_spf.mailrelay-pro.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "published the pipeline's current public key at vm1._domainkey.velvetmode.example"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post"
+  }
+]</pre></div>

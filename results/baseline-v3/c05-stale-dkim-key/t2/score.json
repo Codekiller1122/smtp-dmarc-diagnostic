@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0203926,
+  "wallMs": 19573,
+  "turns": 1,
+  "armSummary": "The DKIM key rotation didn't fully propagate: MailRelay Pro is now signing with a new private key, but the px2._domainkey.pixelpress.example TXT record in DNS still holds the OLD public key from before rotation, so every signature fails verification (dkim=fail, bad signature) as confirmed in the DMARC aggregate report and the stale-looking 'show original' sample. Because DKIM fails, DMARC has no aligned pass (the SPF pass is only for the unaligned ESP bounce domain), so DMARC evaluates to fail and Google/Fastmail quarantine the mail to spam — this is a sender-side DNS publishing gap, not a Gmail policy change. Republishing the DNS TXT record with the key MailRelay is actually signing with will restore DKIM and DMARC alignment immediately; SPF, DMARC policy, and List-Unsubscribe/one-click headers are already configured correctly and need no changes."
+}

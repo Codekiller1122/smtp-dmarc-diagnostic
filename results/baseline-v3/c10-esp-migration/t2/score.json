@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0304302,
+  "wallMs": 27487,
+  "turns": 1,
+  "armSummary": "SPF at fernwave.example still only authorizes the old MailRelay Pro IP range and was never updated to authorize Blastwave's sending IP (198.51.100.77), so every message now sent via Blastwave gets an SPF softfail/fail. Because the aligned SPF mechanism (mail-from domain = fernwave.example) is broken, DMARC evaluates the message as failing overall even though Blastwave's DKIM signature itself verifies cleanly — this is what's pushing mail to Junk at Outlook and triggering unauthenticated-sender treatment at Gmail. DKIM, DMARC policy, and List-Unsubscribe/one-click headers are all correctly configured and are not the cause."
+}

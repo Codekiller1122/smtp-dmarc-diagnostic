@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0565422,
+  "wallMs": 53972,
+  "turns": 1,
+  "armSummary": "Each vendor's 'add our include' advice was followed literally, and those nested includes (HelpdeskHQ → 2 sub-includes, CRMCloud → 3 sub-includes, BillingBot → 2 sub-includes, MailRelay Pro → 1) push the total SPF DNS-lookup count to 11, over RFC 7208's 10-lookup ceiling — so Microsoft correctly returns a PermError and SPF fails outright regardless of which IP actually sent the mail. Because DKIM was never enabled (dkim: [] in the pipeline), there is no second authentication path to carry DMARC, so every message fails DMARC (dkim=fail, spf=permerror) even though it's legitimate mail from your own MailRelay Pro IP. Fix by collapsing the vendor chain into a single flat list of authorized IPs at your own trailforge.example record (0 lookups) and by finally turning on the DKIM signing MailRelay Pro has been prompting for."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0250936,
+  "wallMs": 24922,
+  "turns": 1,
+  "armSummary": "The DNS 'cleanup' introduced a typo in your main SPF record: it uses the invalid mechanism 'ipv4:203.0.113.40' instead of the correct 'ip4:203.0.113.40'. Per RFC 7208 this malformed term makes the entire SPF record unparseable, producing a permanent error (matches the '550 SPF check failed - permanent error' bounce and the permerror seen in Microsoft's DMARC report) — even though the IP and backup-mailer include are otherwise correct. Separately, your sending pipeline isn't DKIM-signing messages at all (dkim: [] and no signature in the received headers), so once SPF is fixed there's still no second authentication leg backing up deliverability, and DMARC currently fails on both checks. Fixing the SPF typo and turning on DKIM signing will restore aligned SPF and DKIM passes and stop the bounces/junking."
+}

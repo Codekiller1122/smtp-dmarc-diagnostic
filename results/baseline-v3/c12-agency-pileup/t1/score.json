@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.0510238,
+  "wallMs": 48794,
+  "turns": 1,
+  "armSummary": "Two years of agency churn left velvetmode.example's SPF record chained through five vendor includes (adtrackly's three regional sub-includes, popupgenie, surveysnap, chatnudge's two sub-includes, plus mailrelay-pro) — 11 DNS lookups total, over RFC 7208's 10-lookup cap, so SPF returns permerror on every message regardless of the real sending IP being authorized. Separately, the July 'credential rotation' changed the DKIM private key MailRelay Pro signs with, but the old public key is still published at vm1._domainkey.velvetmode.example, so every signature now fails verification (DKIM key mismatch) — this combination is exactly what's driving DMARC to fail 100% of mail (dkim=fail, spf=permerror) and what MailRelay Pro's amber warning is flagging. Finally, since this is bulk marketing mail with no List-Unsubscribe header at all, Gmail/Yahoo's bulk-sender rules are also working against you. None of this requires touching the DMARC policy itself (p=none is fine once authentication actually passes) or the message body (it isn't being altered in transit)."
+}

@@ -12,6 +12,12 @@
 import { mkdirSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
+
+try {
+  process.loadEnvFile(); // .env: ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN
+} catch {
+  // no .env — rely on the ambient environment
+}
 import { materializeCase } from './evidence.js';
 import { scoreRun, type CaseScore } from './scorer.js';
 import { loadZone } from '../lab/zone.js';

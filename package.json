@@ -1,0 +1,22 @@
+{
+  "name": "deliverability-doctor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agentic email deliverability diagnosis: correlates DNS, headers, and DMARC reports, then proves every root cause by experiment in an offline SMTP lab",
+  "type": "module",
+  "scripts": {
+    "lab:smoke": "tsx src/lab/smoke.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "fast-xml-parser": "^5.11.1",
+    "mailauth": "^5.0.2",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "fernwave.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example ~all"
+    ]
+  },
+  "_dmarc.fernwave.example": {
+    "TXT": [
+      "v=DMARC1; p=quarantine; rua=mailto:dmarc@fernwave.example"
+    ]
+  },
+  "bw1._domainkey.blastwave.example": {
+    "TXT": [
+      {
+        "$dkim": "keys/bw1.public.pem"
+      }
+    ]
+  }
+}

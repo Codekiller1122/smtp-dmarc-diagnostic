@@ -1,0 +1,30 @@
+Delivered-To: customer@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c12-agency-pileup-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)
+ client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=fail (bad signature) header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc;
+ spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)
+ smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=fail (p=NONE) header.from=velvetmode.example header.d=velvetmode.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=velvetmode.example;
+ h=Content-Type: MIME-Version: Message-ID: Date: Subject: To: From;
+ q=dns/txt; s=vm1; t=1786788000;
+ bh=Ggh23amNbQd674b2yVMO0Qa7pCjjIseO6dZEQPXGwqU=;
+ b=ScJZsCtcU/LukrBNIGM24gfXRspJ7ZFX+o//xLQXSyvV4I4YuJHZ9J7tLXXLzMXuMwb5rJd3u
+ ZpMIOfPXa1CjNm0PIH4t7XwMSaQq2yCkWRLff0vlu4OtZ1wRZe0zJtFfdm8iaIFIOyUuuC4nSXt
+ oQ7lR8aH8raEtfTj8ap5ZNGOHrda8fQvA5nUqnylIvL2TTReDBa3piHev/Kb16UTgDjsse8mm08
+ 346Nym9+mm+EJWyrrIDEEcJVLFoMLLizhWg1EHeJkvykKp8aBPa4z/NV1lhkGUq6mYe8ZBic/bE
+ 22QUlZ9KkO/Cp3GsRAqZdsNxKLmsSETrzTmh0YlvqPIQ==
+From: VelvetMode <style@velvetmode.example>
+To: customer@recipient-corp.example
+Subject: First look: the fall collection drops next week
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c12-agency-pileup.0001@velvetmode.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+The fall collection lands next Thursday.
+VIP early access opens 24 hours before.
+VelvetMode
+

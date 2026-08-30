@@ -1,0 +1,20 @@
+{
+  "mailFrom": "campaigns@luxe-interiors.example",
+  "from": "Luxe Interiors <inspiration@luxe-interiors.example>",
+  "to": "customer@recipient-corp.example",
+  "subject": "Fall lookbook: 12 rooms we can’t stop staring at",
+  "body": "The fall lookbook is here.\nTwelve rooms, endless ideas.\nTo stop receiving these emails, visit luxe-interiors.example/preferences.\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "luxe-interiors.example",
+      "selector": "li1",
+      "keyFile": "keys/li1.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<https://luxe-interiors.example/unsub>"
+  },
+  "bulk": true
+}

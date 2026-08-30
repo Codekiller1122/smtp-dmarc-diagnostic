@@ -1,0 +1,31 @@
+Delivered-To: customer@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c04-double-spf-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found
+ for luxe-interiors.example) client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK;
+ spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found for
+ luxe-interiors.example) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=luxe-interiors.example; h=List-Unsubscribe: Content-Type: MIME-Version:
+ Message-ID: Date: Subject: To: From; q=dns/txt; s=li1; t=1786788000;
+ bh=nwWX8hHDQiJVwULGU7XXmVAXNf9awxp8Symh+RJU3bw=;
+ b=RVAibcyKC2BI9hNz5nngu7mVLRBfihsmCf9G3SvSucdgo4USN+e6QFOQYOPI3MsZAsnk/WTh6
+ BCleuKbMAYrDHYCe+U0sVNVFcDAV3dyj5EBAsju5YAd8q6smMeF2BZIHKe1wDPXoCKpZFmr+uo/
+ wR7jG78I/2BgeHrAIVif0ax9Dinv50uRdcq7W0l+f/ejJGtMxUN4R7hYOWhdCKKrn3c3cRpmLo9
+ vWf/IjS7214+BNwNMuFoNtvjNzoNNpEA5193Tp1QzUz4+7ZM9L5baJiaOGihlOhfPF74gQ43Ml4
+ Ob5saYOMxHq/8i9+qQoZFmJXnPBKUPrNyGFJ6PHl6i7A==
+From: Luxe Interiors <inspiration@luxe-interiors.example>
+To: customer@recipient-corp.example
+Subject: Fall lookbook: 12 rooms we can’t stop staring at
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c04-double-spf.0001@luxe-interiors.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+List-Unsubscribe: <https://luxe-interiors.example/unsub>
+
+The fall lookbook is here.
+Twelve rooms, endless ideas.
+To stop receiving these emails, visit luxe-interiors.example/preferences.
+

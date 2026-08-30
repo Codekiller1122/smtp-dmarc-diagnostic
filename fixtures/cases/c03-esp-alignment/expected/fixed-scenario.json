@@ -1,0 +1,26 @@
+{
+  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+  "from": "NovaPay <notify@novapay.example>",
+  "to": "finance@recipient-corp.example",
+  "subject": "Payout of $12,840.00 initiated",
+  "body": "Hello,\nA payout of $12,840.00 was initiated to your account ending 4417.\nExpected arrival: 2 business days.\nNovaPay\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "novapay.example",
+      "selector": "np1",
+      "keyFile": "keys/np1.private.pem"
+    },
+    {
+      "domain": "mailrelay-pro.example",
+      "selector": "mrp2026",
+      "keyFile": "keys/mrp2026.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<mailto:unsub@novapay.example>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

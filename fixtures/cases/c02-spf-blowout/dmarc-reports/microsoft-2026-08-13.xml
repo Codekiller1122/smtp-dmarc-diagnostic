@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>Outlook.com</org_name>
+    <email>dmarcreport@microsoft.com</email>
+    <report_id>b6f2a1c9-4417-4e0e-9b1f-trailforge</report_id>
+    <date_range>
+      <begin>1786579200</begin>
+      <end>1786665600</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>trailforge.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>none</p>
+    <sp>none</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>198.51.100.10</source_ip>
+      <count>640</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>trailforge.example</header_from>
+    </identifiers>
+    <auth_results>
+      <spf>
+        <domain>trailforge.example</domain>
+        <scope>mfrom</scope>
+        <result>permerror</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

@@ -1,0 +1,21 @@
+{
+  "mailFrom": "updates@fernwave.example",
+  "from": "Fernwave <updates@fernwave.example>",
+  "to": "user@recipient-corp.example",
+  "subject": "New: shared dashboards for your whole team",
+  "body": "Shared dashboards just shipped.\nCreate one from any report and invite your team.\nThe Fernwave crew\n",
+  "ip": "198.51.100.77",
+  "helo": "mta.blastwave.example",
+  "dkim": [
+    {
+      "domain": "blastwave.example",
+      "selector": "bw1",
+      "keyFile": "keys/bw1.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<mailto:unsub@fernwave.example>, <https://fernwave.example/unsub>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

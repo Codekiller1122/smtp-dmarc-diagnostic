@@ -1,0 +1,21 @@
+{
+  "mailFrom": "schedule@sunset-yoga.example",
+  "from": "Sunset Yoga Collective <schedule@sunset-yoga.example>",
+  "to": "member@recipient-corp.example",
+  "subject": "This week at Sunset: sunrise flow is back 🌅",
+  "body": "Namaste!\nSunrise flow returns Tuesday 6:30am.\nFull schedule at sunset-yoga.example/schedule\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "sunset-yoga.example",
+      "selector": "sy1",
+      "keyFile": "keys/sy1.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<mailto:unsub@sunset-yoga.example>, <https://sunset-yoga.example/unsub>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

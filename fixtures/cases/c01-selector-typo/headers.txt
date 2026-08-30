@@ -1,0 +1,33 @@
+Delivered-To: customer@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c01-selector-typo-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=neutral (no key) header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi;
+ spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=fail (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=bloom-botanicals.example; h=List-Unsubscribe: Content-Type:
+ MIME-Version: Message-ID: Date: Subject: To: From; q=dns/txt; s=bb1;
+ t=1786788000; bh=ryKaUAmViv8sr4YR8wuGvA8/e1W5q449C2r4nQ6223c=;
+ b=fYTBDYzin+2ktYFqq7wM/BkVVBXsPsq+6D5brbMme/zC1/VwNoeT/mtS8l6rzpr7K6QZGTcoa
+ 6p1zgUbUuzMvvZA89NFBaZJsrE4jm+3qPigrKOTVSZ8Qz04jR+W9o3oavP5qgU+DFzJVNfcMafc
+ zajlJoQvpe9SwjYGU152xDy8jlDSToRtlBHoxSKeqKPjhZCTWA0M0AvyEozTxfUY5Q9EF7hSLWn
+ i0KeYm1smT2DBjZve0ZzX5Nw7whWb/NAoRTG/iP7+YHn3MSrOuWELWF2457MDpnPnZtO9DY5+qC
+ ghVlDJMIxVXB32U0pC9eeRhmxgGRnQbX4K/SROa545+g==
+From: Bloom Botanicals <hello@bloom-botanicals.example>
+To: customer@recipient-corp.example
+Subject: Your August plant-care guide 🌿
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c01-selector-typo.0001@bloom-botanicals.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+List-Unsubscribe: <mailto:unsub@bloom-botanicals.example>, <https://bloom-botanicals.example/unsub>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+Hi there!
+Here is your monthly plant-care guide.
+Happy growing,
+The Bloom team
+

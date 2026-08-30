@@ -1,0 +1,32 @@
+Delivered-To: user@recipient-corp.example
+Received: from mta.blastwave.example (mta.blastwave.example [198.51.100.77]) by mx.recipient-corp.example with ESMTPS id c10-esp-migration-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)
+ client-ip=198.51.100.77;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b="5Iv3V/PS";
+ spf=softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)
+ smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example;
+ dmarc=fail (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blastwave.example;
+ h=List-Unsubscribe: Content-Type: MIME-Version: Message-ID: Date: Subject:
+ To: From; q=dns/txt; s=bw1; t=1786788000;
+ bh=Pfc5UgczVoO78RS1nLhWfI2w+rQqV71RObdbeCLt63s=;
+ b=5Iv3V/PSG5mbXqS2z15bHHSv2fxYXV7fZGcsfRgEoleJk2xyUHCLIiDWEDMzRjFbrqzvbxhWI
+ S/k8jfQEiTsIfWy7gxAjjHbTo7kPEtdIxfYfPSG3MeLthTTjhgXZfv3u/crOv63fxE6pTgruVbT
+ jITNQNkVIRhU3JoSVAXbVASHblcSFrhyFn2g/gqPjrmWe7EmY0jgL63ZsI+7hOhOEBEeWJwJIRb
+ TbEfp6TpT9W5HUoLPJk87xwmQGh2Wdm0HZSIVlnm5Dsl4Wmno7cy4sf+SdMzy52wuqKSDyOJ6n1
+ m9ajoBFgM6QB4d6WoRibhPjiUGpzj8GIn9eyg3lfMGRA==
+From: Fernwave <updates@fernwave.example>
+To: user@recipient-corp.example
+Subject: New: shared dashboards for your whole team
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c10-esp-migration.0001@fernwave.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+List-Unsubscribe: <mailto:unsub@fernwave.example>, <https://fernwave.example/unsub>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+Shared dashboards just shipped.
+Create one from any report and invite your team.
+The Fernwave crew
+

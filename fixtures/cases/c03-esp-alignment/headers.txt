@@ -1,0 +1,33 @@
+Delivered-To: finance@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c03-esp-alignment-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=pass header.i=@mailrelay-pro.example header.s=mrp2026 header.a=rsa-sha256 header.b=Iq0mlHXO;
+ spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=fail (p=QUARANTINE) header.from=novapay.example header.d=novapay.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=mailrelay-pro.example; h=List-Unsubscribe: Content-Type: MIME-Version:
+ Message-ID: Date: Subject: To: From; q=dns/txt; s=mrp2026; t=1786788000;
+ bh=/hBabohoYgo4jFTZKLFSyQlywzBQWeQvNlXM2Ex1Z0s=;
+ b=Iq0mlHXOVEo8E0XO2nB/5Q6dENWmIZT5/FzLJtyhug0pvsvafCTJoQbGG0Tgk5iiIXw4jWn9F
+ /t3VjyucR8+wri51cdWSIp37GnYOyMUOBC4lfixoRc3g7eO/lwWLp4KExzofuWo8YNF+FYABIIA
+ UpLGQaBlQIpY2VIA41Pn5daDdqPrDloYd608wMU9O4pR75I5mJ0W+RN0y/2NAzNGqHTlGsPiTX8
+ Vcp9J1cBYASYYgE759i6jkRqkMsKfBNPMGGEqdJ412OPhkPIxbZjaqcBS2OOc2VidUVF64vOTvq
+ 8o0Wh/N0P7zHqgixB9w5A39GqZEw5J70q5qkX+a0XF6A==
+From: NovaPay <notify@novapay.example>
+To: finance@recipient-corp.example
+Subject: Payout of $12,840.00 initiated
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c03-esp-alignment.0001@novapay.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+List-Unsubscribe: <mailto:unsub@novapay.example>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+Hello,
+A payout of $12,840.00 was initiated to your account ending 4417.
+Expected arrival: 2 business days.
+NovaPay
+

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>google.com</org_name>
+    <email>noreply-dmarc-support@google.com</email>
+    <report_id>5568392017465829103</report_id>
+    <date_range>
+      <begin>1786665600</begin>
+      <end>1786752000</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>fernwave.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>quarantine</p>
+    <sp>quarantine</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>198.51.100.77</source_ip>
+      <count>9420</count>
+      <policy_evaluated>
+        <disposition>quarantine</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>fernwave.example</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>blastwave.example</domain>
+        <selector>bw1</selector>
+        <result>pass</result>
+      </dkim>
+      <spf>
+        <domain>fernwave.example</domain>
+        <scope>mfrom</scope>
+        <result>softfail</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

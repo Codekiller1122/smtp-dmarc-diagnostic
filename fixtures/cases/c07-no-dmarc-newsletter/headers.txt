@@ -1,0 +1,29 @@
+Delivered-To: member@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c07-no-dmarc-newsletter-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=DTLT2xiu;
+ spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender)
+ smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=none header.from=sunset-yoga.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sunset-yoga.example; h=Content-Type: MIME-Version: Message-ID: Date:
+ Subject: To: From; q=dns/txt; s=sy1; t=1786788000;
+ bh=dXDzEj8fdXNh8vGTf/wJDSJt2hotnHGXAliKGAblkM4=;
+ b=DTLT2xiutwG/IumGFQHM9gBnYlUZIrHW2zvt/QWw34YKQAalBN69pQe52/uGFodxzDaHK6ACx
+ 02dIo3bZGNCgRxyTPXSxL4eAulmJ4xORsCF3WgHgDhelmGe+1wQnhi9nsEYUWt5BDR3vcGG8L0+
+ UdWvwX+muP/c5dVN1eT026ljwN2UfTOefiv4AU+CukTCqjBAziOcBeyoZq/xDpY0+lyxi/lfBc+
+ pWgi321EcVbml2BFNZskotM1iTZR560hMK+OI/XXR98AVRLmkEfdcUynd/TJOpI6tbGuHt/pdU0
+ YCd6OgeiwgjuOaTzIeyW79c2FTBNoO2nY7HTVKmzSGjw==
+From: Sunset Yoga Collective <schedule@sunset-yoga.example>
+To: member@recipient-corp.example
+Subject: This week at Sunset: sunrise flow is back 🌅
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c07-no-dmarc-newsletter.0001@sunset-yoga.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Namaste!
+Sunrise flow returns Tuesday 6:30am.
+Full schedule at sunset-yoga.example/schedule
+

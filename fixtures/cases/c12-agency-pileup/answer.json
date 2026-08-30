@@ -1,0 +1,11 @@
+{
+  "caseId": "c12-agency-pileup",
+  "title": "Kitchen sink: SPF lookup blowout + stale DKIM key + no unsubscribe headers",
+  "defects": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "explanation": "Three independent defects compound: (1) five top-level includes plus six nested ones need 11 DNS lookups, so SPF permerrors; (2) the offboarding agency's July \"credential rotation\" regenerated the DKIM keypair in the ESP but never updated DNS, so signatures fail against the stale vm1 public key; (3) the rebuilt templates dropped the List-Unsubscribe headers entirely, violating bulk-sender requirements. Fix: flatten SPF below 10 lookups (dropping cancelled services), publish the current vm1 public key, and restore RFC 8058 unsubscribe headers.",
+  "greenConditions": {}
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>Yahoo</org_name>
+    <email>dmarchelp@yahooinc.com</email>
+    <report_id>1754935200.117745</report_id>
+    <date_range>
+      <begin>1786406400</begin>
+      <end>1786492800</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>meridian-bank.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>none</p>
+    <sp>none</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>192.0.2.66</source_ip>
+      <count>5112</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>meridian-bank.example</header_from>
+    </identifiers>
+    <auth_results>
+      <spf>
+        <domain>meridian-bank.example</domain>
+        <scope>mfrom</scope>
+        <result>fail</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

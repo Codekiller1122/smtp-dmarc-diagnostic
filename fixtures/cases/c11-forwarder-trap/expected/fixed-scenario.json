@@ -1,0 +1,17 @@
+{
+  "mailFrom": "receipts@papertrail-receipts.example",
+  "from": "Papertrail <receipts@papertrail-receipts.example>",
+  "to": "ap-manager@recipient-corp.example",
+  "subject": "Receipt bundle for week 33 — 47 documents processed",
+  "body": "Hi,\nYour weekly receipt bundle is ready: 47 documents processed, 3 need review.\nOpen your dashboard to approve.\nPapertrail\n",
+  "ip": "203.0.113.77",
+  "helo": "fwd1.alumnimail-forwarding.example",
+  "dkim": [
+    {
+      "domain": "papertrail-receipts.example",
+      "selector": "pt1",
+      "keyFile": "keys/pt1.private.pem"
+    }
+  ],
+  "bulk": false
+}

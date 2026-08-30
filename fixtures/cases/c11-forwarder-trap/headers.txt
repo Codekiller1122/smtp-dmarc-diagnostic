@@ -1,0 +1,31 @@
+Delivered-To: ap-manager@recipient-corp.example
+Received: from fwd1.alumnimail-forwarding.example (fwd1.alumnimail-forwarding.example [203.0.113.77]) by mx.recipient-corp.example with ESMTPS id c11-forwarder-trap-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted
+ sender) client-ip=203.0.113.77;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=pass header.i=@papertrail-receipts.example header.s=pt1 header.a=rsa-sha256 header.b=Jp4d5XB4;
+ spf=softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted sender)
+ smtp.mailfrom=receipts@papertrail-receipts.example smtp.helo=fwd1.alumnimail-forwarding.example;
+ dmarc=pass (p=QUARANTINE) header.from=papertrail-receipts.example header.d=papertrail-receipts.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=papertrail-receipts.example; h=Content-Type: MIME-Version: Message-ID:
+ Date: Subject: To: From; q=dns/txt; s=pt1; t=1786788000;
+ bh=VPSPDPfuTOexsXoArG3Ilw/hD5CBdMRilhlwNXRWAUI=;
+ b=Jp4d5XB4JTB1S1B/J6FSCRZwkI8CNzu4oeOKjxLLcN2ggsyHdO0b3MPC5NSHb5Ncj89TJvkPl
+ QAGLpkiNjS8RyR8SVbRcoJQS/3SWofOjkdzL0kKRAOjBD4JJCkrAuOg+x425ixBCLOk9drz+lTS
+ l7KqPLhjTfJVQF2XMz4PmVOwKKJNIjGUDVwYKfr3ohI35zaLe/PiPlZBKRuJl5I+Tnfyak4sHOe
+ NeCtPWkpqd0VC+6vQ/WN7PPZNewVZPcLd8C/mMV0XV6WFCYqVPufrsncqfQmFOPOtvUNYotbkLW
+ CilPGlePOluA4bGXlHRA1kzd8rma0vfUfkgFDA0aXfCA==
+From: Papertrail <receipts@papertrail-receipts.example>
+To: ap-manager@recipient-corp.example
+Subject: Receipt bundle for week 33 — 47 documents processed
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c11-forwarder-trap.0001@papertrail-receipts.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+Your weekly receipt bundle is ready: 47 documents processed, 3 need review.
+Open your dashboard to approve.
+Papertrail
+

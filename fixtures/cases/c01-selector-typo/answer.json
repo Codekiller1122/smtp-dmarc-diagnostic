@@ -1,0 +1,9 @@
+{
+  "caseId": "c01-selector-typo",
+  "title": "DKIM selector published under a typo’d name",
+  "defects": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "explanation": "Mail is signed with selector bb1, but the agency published the public key at bbl._domainkey (letter L). Receivers find no key at bb1, DKIM returns neutral (no key), and since SPF passes only for the ESP bounce domain (unaligned), DMARC fails and Gmail quarantines.",
+  "greenConditions": {}
+}

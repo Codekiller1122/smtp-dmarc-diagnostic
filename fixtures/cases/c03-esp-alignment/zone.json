@@ -1,0 +1,34 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "novapay.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example ~all"
+    ]
+  },
+  "_dmarc.novapay.example": {
+    "TXT": [
+      "v=DMARC1; p=quarantine; rua=mailto:dmarc-rua@novapay.example; ruf=mailto:dmarc-ruf@novapay.example"
+    ]
+  },
+  "mrp2026._domainkey.mailrelay-pro.example": {
+    "TXT": [
+      {
+        "$dkim": "keys/mrp2026.public.pem"
+      }
+    ]
+  }
+}

@@ -22,9 +22,9 @@ export function dkimTxtFromPublicKeyPem(pem: string, flags?: string): string {
   return `v=DKIM1; k=rsa;${flags ? ` ${flags};` : ''} p=${p}`;
 }
 
-export function loadZone(zonePath: string): ZoneFile {
+export function loadZone(zonePath: string, keyBaseDir?: string): ZoneFile {
   const raw = JSON.parse(readFileSync(zonePath, 'utf8')) as ZoneFile;
-  const baseDir = dirname(zonePath);
+  const baseDir = keyBaseDir ?? dirname(zonePath);
   const zone: ZoneFile = {};
   for (const [name, entry] of Object.entries(raw)) {
     const e: ZoneEntry = { ...entry };

@@ -1,0 +1,77 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "trailforge.example": {
+    "TXT": [
+      "v=spf1 include:_spf.helpdeskhq.example include:_spf.crmcloud.example include:_spf.billingbot.example include:_spf.mailrelay-pro.example ~all"
+    ]
+  },
+  "_dmarc.trailforge.example": {
+    "TXT": [
+      "v=DMARC1; p=none; rua=mailto:dmarc@trailforge.example"
+    ]
+  },
+  "_spf.helpdeskhq.example": {
+    "TXT": [
+      "v=spf1 include:us-east.helpdeskhq.example include:eu-west.helpdeskhq.example -all"
+    ]
+  },
+  "us-east.helpdeskhq.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.10 ip4:192.0.2.11 -all"
+    ]
+  },
+  "eu-west.helpdeskhq.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.20 -all"
+    ]
+  },
+  "_spf.crmcloud.example": {
+    "TXT": [
+      "v=spf1 include:pool-a.crmcloud.example include:pool-b.crmcloud.example include:pool-c.crmcloud.example -all"
+    ]
+  },
+  "pool-a.crmcloud.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.30 -all"
+    ]
+  },
+  "pool-b.crmcloud.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.31 -all"
+    ]
+  },
+  "pool-c.crmcloud.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.32 -all"
+    ]
+  },
+  "_spf.billingbot.example": {
+    "TXT": [
+      "v=spf1 include:tx.billingbot.example include:mkt.billingbot.example -all"
+    ]
+  },
+  "tx.billingbot.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.40 -all"
+    ]
+  },
+  "mkt.billingbot.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.41 -all"
+    ]
+  }
+}

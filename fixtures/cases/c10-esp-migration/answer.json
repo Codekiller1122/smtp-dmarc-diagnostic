@@ -1,0 +1,10 @@
+{
+  "caseId": "c10-esp-migration",
+  "title": "ESP migration: SPF still authorizes only the old provider, DKIM unaligned",
+  "defects": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "explanation": "Nothing was removed — but nothing was added either. The SPF record still authorizes only the OLD provider (MailRelay Pro), so sends from Blastwave's IPs softfail SPF. Meanwhile Blastwave's default \"domain verification\" signs with d=blastwave.example, which does not align with fernwave.example. With neither mechanism aligned-passing, DMARC p=quarantine fails. Fix: add Blastwave to SPF and sign with an aligned fernwave.example DKIM key.",
+  "greenConditions": {}
+}

@@ -1,0 +1,34 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "papertrail-receipts.example": {
+    "TXT": [
+      "v=spf1 ip4:203.0.113.55 ~all"
+    ]
+  },
+  "_dmarc.papertrail-receipts.example": {
+    "TXT": [
+      "v=DMARC1; p=quarantine; rua=mailto:dmarc@papertrail-receipts.example"
+    ]
+  },
+  "pt1._domainkey.papertrail-receipts.example": {
+    "TXT": [
+      {
+        "$dkim": "keys/pt1.public.pem"
+      }
+    ]
+  }
+}

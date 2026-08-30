@@ -1,0 +1,11 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "title": "Authentication healthy, but p=none leaves active spoofing unpunished",
+  "defects": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "explanation": "Authentication for legitimate mail is flawless — the defect is the policy. The aggregate reports show ~30k messages/day from unknown sources (192.0.2.66, 192.0.2.109) failing both SPF and DKIM while spoofing the exact From domain, yet every row shows disposition=none because p=none tells receivers to deliver anyway. Fix: move DMARC to an enforcing policy (p=quarantine, then p=reject) so spoofed mail is actually quarantined.",
+  "greenConditions": {
+    "dmarcPolicyAtLeast": "quarantine"
+  }
+}

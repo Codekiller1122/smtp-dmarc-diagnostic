@@ -1,0 +1,21 @@
+{
+  "mailFrom": "style@velvetmode.example",
+  "from": "VelvetMode <style@velvetmode.example>",
+  "to": "customer@recipient-corp.example",
+  "subject": "First look: the fall collection drops next week",
+  "body": "The fall collection lands next Thursday.\nVIP early access opens 24 hours before.\nVelvetMode\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "velvetmode.example",
+      "selector": "vm1",
+      "keyFile": "keys/vm1-new.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<mailto:unsub@velvetmode.example>, <https://velvetmode.example/unsub>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

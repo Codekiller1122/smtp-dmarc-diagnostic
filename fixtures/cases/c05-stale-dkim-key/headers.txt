@@ -1,0 +1,31 @@
+Delivered-To: reader@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c05-stale-dkim-key-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=fail (bad signature) header.i=@pixelpress.example header.s=px2 header.a=rsa-sha256 header.b=GJlDXddc;
+ spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=fail (p=QUARANTINE) header.from=pixelpress.example header.d=pixelpress.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pixelpress.example;
+ h=List-Unsubscribe: Content-Type: MIME-Version: Message-ID: Date: Subject:
+ To: From; q=dns/txt; s=px2; t=1786788000;
+ bh=cr/H64UN3Y3PkR3Em4bKIGEszbzElTDBhdNCGX+rcAI=;
+ b=GJlDXddcQuFNxY9Axo86zvTVDXM3+FWRU3fuXELLf52k83S8trPoX+S0FE4pp8jhfzwcfPgtR
+ qaoO/6c4MrQ0LO3mvI5fMdvYKvJbbvhIGRezzR9ndUCKrUqFUKP38v8QEgfhr8S2Ct1a+BL7dFJ
+ G4WI18mwLG9xuphtTOSHG2ZvzNIBml208s9/LaupV7YGmSolMeCk4YMxBmQeWLYgS+jPctO7KWC
+ VdLbR58aXRn79YfRdS8DVRD/FqJzWTbwJJbn9JkNxtu4D0kGjusb78e7WK+x9sF7Oja42mo6d1P
+ hHgUsgCL1+IeSV7n9+GSlzZNZ5Lz9Pc3GoctJjYuVX3A==
+From: PixelPress Weekly <jonah@pixelpress.example>
+To: reader@recipient-corp.example
+Subject: PixelPress #214 — the tiny engine that could
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c05-stale-dkim-key.0001@pixelpress.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+List-Unsubscribe: <mailto:unsub@pixelpress.example>, <https://pixelpress.example/unsub>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+This week: a 400-line game engine, two postmortems, and a rant about save files.
+Read online at pixelpress.example/214
+

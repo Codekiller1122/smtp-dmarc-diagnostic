@@ -1,0 +1,17 @@
+{
+  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+  "from": "Clarity Legal LLP <intake@claritylegal.example>",
+  "to": "prospect@recipient-corp.example",
+  "subject": "Your intake paperwork — Clarity Legal",
+  "body": "Dear prospective client,\nPlease find your intake checklist at the secure portal.\nWe look forward to working with you.\nClarity Legal LLP\n\n-- \nCONFIDENTIALITY NOTICE: This message may contain privileged attorney-client communications. If received in error, delete immediately.\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "claritylegal.example",
+      "selector": "cl1",
+      "keyFile": "keys/cl1.private.pem"
+    }
+  ],
+  "bulk": false
+}

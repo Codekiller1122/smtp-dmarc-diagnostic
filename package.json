@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "lab:smoke": "tsx src/lab/smoke.ts",
+    "build:cases": "tsx src/fixtures/build-cases.ts",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

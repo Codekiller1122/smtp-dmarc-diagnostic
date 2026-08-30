@@ -1,0 +1,14 @@
+{
+  "mailFrom": "orders@trailforge.example",
+  "from": "TrailForge Orders <orders@trailforge.example>",
+  "to": "customer@recipient-corp.example",
+  "subject": "Your TrailForge order #48122 has shipped",
+  "body": "Hi,\nYour order #48122 is on its way.\nTrack it any time from your account.\nTrailForge\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "extraHeaders": {
+    "List-Unsubscribe": "<https://trailforge.example/unsub>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

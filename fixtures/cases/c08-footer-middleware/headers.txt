@@ -1,0 +1,34 @@
+Delivered-To: prospect@recipient-corp.example
+Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c08-footer-middleware-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ client-ip=198.51.100.10;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=neutral (body hash did not verify) header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=blqMVMb+;
+ spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
+ smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;
+ dmarc=fail (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=claritylegal.example; h=Content-Type: MIME-Version: Message-ID: Date:
+ Subject: To: From; q=dns/txt; s=cl1; t=1786788000;
+ bh=VOEthh8kuIqTb/H6jNWTls0XtDdHO8cM52qHRHz9jq4=;
+ b=blqMVMb+GCLyOMXtMgyegBrD0t+EeUODW1tbcesY4I0If7ZKhD7lpO9Oa1VtLcJ/h/jWTkhsw
+ kY0fAAZTNnuHBKsk1XXg8TDidneU4iOx3DNTnDori4BU1aTZq29JbVKvMslke4v/HXtmQnCjlTQ
+ ERKN0uDXUoCR/+ig510+dOyHxFFQi2seJuKOLWglKXOUag/TwqKubntI4ZWZueVMwPbzWE/ZALP
+ aiA0R8Xse9m5mq/5kGkCpVWlYInDn05hJnRj1+A+Ihl5NGpC02Xykj+Br722PEhWrD/LS7JNy28
+ wXJDoLJ6ZfyemPDh4Be2mFI8wfOA4y/+pIXAfeiElmJw==
+From: Clarity Legal LLP <intake@claritylegal.example>
+To: prospect@recipient-corp.example
+Subject: Your intake paperwork — Clarity Legal
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c08-footer-middleware.0001@claritylegal.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Dear prospective client,
+Please find your intake checklist at the secure portal.
+We look forward to working with you.
+Clarity Legal LLP
+
+-- 
+CONFIDENTIALITY NOTICE: This message may contain privileged attorney-client communications. If received in error, delete immediately.
+

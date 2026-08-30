@@ -1,0 +1,21 @@
+{
+  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+  "from": "PixelPress Weekly <jonah@pixelpress.example>",
+  "to": "reader@recipient-corp.example",
+  "subject": "PixelPress #214 — the tiny engine that could",
+  "body": "This week: a 400-line game engine, two postmortems, and a rant about save files.\nRead online at pixelpress.example/214\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "pixelpress.example",
+      "selector": "px2",
+      "keyFile": "keys/px2-new.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<mailto:unsub@pixelpress.example>, <https://pixelpress.example/unsub>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

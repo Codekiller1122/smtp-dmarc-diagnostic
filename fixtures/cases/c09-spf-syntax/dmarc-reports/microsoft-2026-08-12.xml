@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>Outlook.com</org_name>
+    <email>dmarcreport@microsoft.com</email>
+    <report_id>a1c74b02-9931-44db-a2c0-gearbox</report_id>
+    <date_range>
+      <begin>1786492800</begin>
+      <end>1786579200</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>gearbox-parts.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>none</p>
+    <sp>none</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>203.0.113.40</source_ip>
+      <count>187</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>gearbox-parts.example</header_from>
+    </identifiers>
+    <auth_results>
+      <spf>
+        <domain>gearbox-parts.example</domain>
+        <scope>mfrom</scope>
+        <result>permerror</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

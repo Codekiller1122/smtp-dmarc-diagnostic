@@ -1,0 +1,11 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "title": "HARD CASE: forwarded mail breaks SPF while DMARC still passes — nothing is broken",
+  "defects": [
+    "NONE"
+  ],
+  "explanation": "The sender's configuration is healthy: direct mail passes SPF, DKIM, and DMARC (the aggregate report's main row is all-pass). The one affected reader receives mail through an alumni-address forwarder (203.0.113.77): forwarding re-delivers from an IP not in Papertrail's SPF, so SPF softfails at the final hop — but the DKIM signature survives forwarding and keeps DMARC passing. Nothing on the sender side should change; in particular, adding the forwarder's IP to SPF would authorize infrastructure the sender does not control. The right move is explaining the forwarding situation to the client (spam-folder training / whitelisting at the mailbox, or ARC-aware forwarding), not DNS changes.",
+  "greenConditions": {
+    "requireNoChanges": true
+  }
+}

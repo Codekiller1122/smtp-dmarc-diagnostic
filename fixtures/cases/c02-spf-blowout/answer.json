@@ -1,0 +1,10 @@
+{
+  "caseId": "c02-spf-blowout",
+  "title": "SPF exceeds the 10-lookup limit; no DKIM at all",
+  "defects": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "explanation": "The SPF record needs 11 DNS lookups (4 top-level includes + 7 nested), exceeding the RFC 7208 limit of 10, so evaluation aborts with permerror. With no DKIM signing at all, nothing can pass DMARC. Fix: flatten the SPF chain below 10 lookups and enable DKIM signing.",
+  "greenConditions": {}
+}

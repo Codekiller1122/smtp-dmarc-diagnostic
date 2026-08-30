@@ -1,0 +1,21 @@
+{
+  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+  "from": "Bloom Botanicals <hello@bloom-botanicals.example>",
+  "to": "customer@recipient-corp.example",
+  "subject": "Your August plant-care guide 🌿",
+  "body": "Hi there!\nHere is your monthly plant-care guide.\nHappy growing,\nThe Bloom team\n",
+  "ip": "198.51.100.10",
+  "helo": "mta1.mailrelay-pro.example",
+  "dkim": [
+    {
+      "domain": "bloom-botanicals.example",
+      "selector": "bb1",
+      "keyFile": "keys/bb1.private.pem"
+    }
+  ],
+  "extraHeaders": {
+    "List-Unsubscribe": "<mailto:unsub@bloom-botanicals.example>, <https://bloom-botanicals.example/unsub>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  },
+  "bulk": true
+}

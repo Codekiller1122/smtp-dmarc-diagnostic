@@ -1,0 +1,9 @@
+{
+  "caseId": "c08-footer-middleware",
+  "title": "Compliance footer appended after DKIM signing breaks the body hash",
+  "defects": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "explanation": "The gateway appliance appends the confidentiality footer AFTER the ESP has DKIM-signed the message, so the body hash no longer verifies (dkim=neutral, \"body hash did not verify\"). SPF passes only for the ESP bounce domain (unaligned), so DMARC p=quarantine fails. The DNS records are all correct — the defect is in the sending pipeline order. Fix: inject the disclaimer before signing (or have the gateway re-sign).",
+  "greenConditions": {}
+}

@@ -1,0 +1,39 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "luxe-interiors.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all"
+    ]
+  },
+  "_spf.surveysnap.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.60 -all"
+    ]
+  },
+  "_dmarc.luxe-interiors.example": {
+    "TXT": [
+      "v=DMARC1; p=none; rua=mailto:dmarc@luxe-interiors.example"
+    ]
+  },
+  "li1._domainkey.luxe-interiors.example": {
+    "TXT": [
+      {
+        "$dkim": "keys/li1.public.pem"
+      }
+    ]
+  }
+}

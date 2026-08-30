@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>google.com</org_name>
+    <email>noreply-dmarc-support@google.com</email>
+    <report_id>6650912837465019283</report_id>
+    <date_range>
+      <begin>1786320000</begin>
+      <end>1786406400</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>luxe-interiors.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>none</p>
+    <sp>none</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>198.51.100.10</source_ip>
+      <count>17250</count>
+      <policy_evaluated>
+        <disposition>none</disposition>
+        <dkim>pass</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>luxe-interiors.example</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>luxe-interiors.example</domain>
+        <selector>li1</selector>
+        <result>pass</result>
+      </dkim>
+      <spf>
+        <domain>luxe-interiors.example</domain>
+        <scope>mfrom</scope>
+        <result>permerror</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

@@ -1,0 +1,10 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "title": "No DMARC record and no unsubscribe headers on a bulk sender",
+  "defects": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "explanation": "SPF and DKIM both pass and align — the 2021 setup was fine for 2021. But the Google/Yahoo bulk-sender requirements (enforced from February 2024 onward) additionally require a DMARC record (at least p=none) and one-click unsubscribe headers for bulk senders. This domain publishes no _dmarc record and the mail carries no List-Unsubscribe headers at all. Fix: publish a DMARC record and add RFC 8058 unsubscribe headers.",
+  "greenConditions": {}
+}

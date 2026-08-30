@@ -1,0 +1,10 @@
+{
+  "caseId": "c04-double-spf",
+  "title": "Two SPF records at the apex; one-click unsubscribe missing",
+  "defects": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "explanation": "SurveySnap's onboarding added a second v=spf1 record instead of merging into the existing one — multiple SPF records are a permanent error under RFC 7208 §4.5, so SPF now returns permerror for all mail. DKIM still aligns, keeping DMARC green, but the permerror plus the missing RFC 8058 one-click unsubscribe (legal moved unsubscribe into footer text) degrade bulk-sender compliance at Gmail. Fix: merge into a single SPF record and restore List-Unsubscribe-Post.",
+  "greenConditions": {}
+}

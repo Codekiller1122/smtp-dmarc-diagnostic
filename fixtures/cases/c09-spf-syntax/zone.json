@@ -1,0 +1,32 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "gearbox-parts.example": {
+    "TXT": [
+      "v=spf1 ipv4:203.0.113.40 include:_spf.backupmailer.example ~all"
+    ]
+  },
+  "_spf.backupmailer.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.80 -all"
+    ]
+  },
+  "_dmarc.gearbox-parts.example": {
+    "TXT": [
+      "v=DMARC1; p=none; rua=mailto:ray@gearbox-parts.example"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "title": "DKIM key rotated in the pipeline but DNS still serves the old key",
+  "defects": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "explanation": "The pipeline signs with the rotated (new) px2 private key, but DNS still serves the pre-rotation public key: signatures verify as dkim=fail (bad signature) even though the record looks structurally perfect. SPF passes only for the ESP bounce domain (unaligned), so DMARC p=quarantine fails. Fix: publish the public key matching the new signing key at px2._domainkey.",
+  "greenConditions": {}
+}

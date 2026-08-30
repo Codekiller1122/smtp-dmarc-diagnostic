@@ -1,0 +1,10 @@
+{
+  "mailFrom": "receipts@gearbox-parts.example",
+  "from": "Gearbox Parts <receipts@gearbox-parts.example>",
+  "to": "customer@recipient-corp.example",
+  "subject": "Receipt for order GBP-20481",
+  "body": "Thanks for your order!\nOrder GBP-20481: brake pads (front), qty 1 — $64.90.\nGearbox Parts\n",
+  "ip": "203.0.113.40",
+  "helo": "mail.gearbox-parts.example",
+  "bulk": false
+}

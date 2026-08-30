@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>google.com</org_name>
+    <email>noreply-dmarc-support@google.com</email>
+    <report_id>7192083746510298345</report_id>
+    <date_range>
+      <begin>1786579200</begin>
+      <end>1786665600</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>claritylegal.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>quarantine</p>
+    <sp>quarantine</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>198.51.100.10</source_ip>
+      <count>412</count>
+      <policy_evaluated>
+        <disposition>quarantine</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>claritylegal.example</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>claritylegal.example</domain>
+        <selector>cl1</selector>
+        <result>fail</result>
+      </dkim>
+      <spf>
+        <domain>bounce.mailrelay-pro.example</domain>
+        <scope>mfrom</scope>
+        <result>pass</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

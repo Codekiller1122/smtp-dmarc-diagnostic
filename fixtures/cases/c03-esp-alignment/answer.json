@@ -1,0 +1,10 @@
+{
+  "caseId": "c03-esp-alignment",
+  "title": "ESP default identities: SPF and DKIM both pass but neither aligns",
+  "defects": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "explanation": "The ESP's default setup authenticates as itself: SPF passes for bounce.mailrelay-pro.example and DKIM passes for d=mailrelay-pro.example. Neither identity aligns with the From domain novapay.example, so DMARC (p=quarantine) fails despite the \"all green\" ESP dashboard. Fix: sign with an aligned DKIM key (d=novapay.example) — and ideally use a custom aligned return-path.",
+  "greenConditions": {}
+}

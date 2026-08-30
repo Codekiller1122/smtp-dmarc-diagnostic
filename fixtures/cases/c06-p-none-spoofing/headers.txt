@@ -1,0 +1,29 @@
+Delivered-To: customer@recipient-corp.example
+Received: from mail.meridian-bank.example (mail.meridian-bank.example [203.0.113.20]) by mx.recipient-corp.example with ESMTPS id c06-p-none-spoofing-0001; Sat, 15 Aug 2026 10:00:00 GMT
+Received-SPF: pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)
+ client-ip=203.0.113.20;
+Authentication-Results: mx.recipient-corp.example;
+ dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv;
+ spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)
+ smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example;
+ dmarc=pass (p=NONE) header.from=meridian-bank.example header.d=meridian-bank.example
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=meridian-bank.example; h=Content-Type: MIME-Version: Message-ID: Date:
+ Subject: To: From; q=dns/txt; s=mb1; t=1786788000;
+ bh=VDlMOeoibaTCnGY6nSHVyiQeMmipSAqqMveDUiw2VlY=;
+ b=xufrCmrvO1ahosn6w6+Oe6hO8J/QQ4HIaxrm8Q1TnNaE+gL7dRIYF55qPzd+o/RcgD6KylqXA
+ APK9GBtPSHXFW5KXF6KSa0psLAguSEDbZ0tff0LzFleH0FNqDjUj+HtJ8YRYxHbPIMv2s/95WFs
+ FnuR3bT8xDNIR3Yd+sdpNYz9gdQP+ttSrHIwi9ByNfw0FikJhY06PP3ITYjHIzmCvSgjh7bVtKx
+ eh2ltFr57sa1ZcbmAWQaXAmlOOUt4HbdCXeNunpUgAtbVcZKgKo52qTV1Di2hIbzGZrfBw2ah8k
+ ReGDfoOuEqkV8Fb83IlbbhV7uWZ+TpTdMWJyAXbrx3zg==
+From: Meridian Bank <notifications@meridian-bank.example>
+To: customer@recipient-corp.example
+Subject: Your August statement is ready
+Date: Sat, 15 Aug 2026 10:00:00 GMT
+Message-ID: <c06-p-none-spoofing.0001@meridian-bank.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your statement for August 2026 is now available in online banking.
+Meridian Bank will never ask for your password by email.
+

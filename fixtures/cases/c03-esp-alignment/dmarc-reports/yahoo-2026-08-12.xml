@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feedback>
+  <report_metadata>
+    <org_name>Yahoo</org_name>
+    <email>dmarchelp@yahooinc.com</email>
+    <report_id>1755021600.982134</report_id>
+    <date_range>
+      <begin>1786492800</begin>
+      <end>1786579200</end>
+    </date_range>
+  </report_metadata>
+  <policy_published>
+    <domain>novapay.example</domain>
+    <adkim>r</adkim>
+    <aspf>r</aspf>
+    <p>quarantine</p>
+    <sp>quarantine</sp>
+    <pct>100</pct>
+  </policy_published>
+  <record>
+    <row>
+      <source_ip>198.51.100.10</source_ip>
+      <count>8115</count>
+      <policy_evaluated>
+        <disposition>quarantine</disposition>
+        <dkim>fail</dkim>
+        <spf>fail</spf>
+      </policy_evaluated>
+    </row>
+    <identifiers>
+      <header_from>novapay.example</header_from>
+    </identifiers>
+    <auth_results>
+      <dkim>
+        <domain>mailrelay-pro.example</domain>
+        <selector>mrp2026</selector>
+        <result>pass</result>
+      </dkim>
+      <spf>
+        <domain>bounce.mailrelay-pro.example</domain>
+        <scope>mfrom</scope>
+        <result>pass</result>
+      </spf>
+    </auth_results>
+  </record>
+</feedback>

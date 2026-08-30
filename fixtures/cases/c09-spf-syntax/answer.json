@@ -1,0 +1,10 @@
+{
+  "caseId": "c09-spf-syntax",
+  "title": "Malformed SPF record turns every evaluation into permerror",
+  "defects": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "explanation": "The retyped SPF record reads \"ipv4:203.0.113.40\" — but the RFC 7208 mechanism is named \"ip4\", not \"ipv4\". An unknown mechanism name is a syntax error, so evaluation aborts with permerror for every message. With no DKIM signing configured either, nothing can authenticate. Fix: correct the mechanism name to ip4 (and enable DKIM signing as a resilience layer).",
+  "greenConditions": {}
+}

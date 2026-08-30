@@ -1,0 +1,17 @@
+{
+  "mailFrom": "notifications@meridian-bank.example",
+  "from": "Meridian Bank <notifications@meridian-bank.example>",
+  "to": "customer@recipient-corp.example",
+  "subject": "Your August statement is ready",
+  "body": "Your statement for August 2026 is now available in online banking.\nMeridian Bank will never ask for your password by email.\n",
+  "ip": "203.0.113.20",
+  "helo": "mail.meridian-bank.example",
+  "dkim": [
+    {
+      "domain": "meridian-bank.example",
+      "selector": "mb1",
+      "keyFile": "keys/mb1.private.pem"
+    }
+  ],
+  "bulk": false
+}

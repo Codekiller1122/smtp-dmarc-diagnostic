@@ -1,0 +1,84 @@
+{
+  "bounce.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 include:_spf.mailrelay-pro.example -all"
+    ]
+  },
+  "_spf.mailrelay-pro.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 -all"
+    ]
+  },
+  "_spf.blastwave.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.77 -all"
+    ]
+  },
+  "velvetmode.example": {
+    "TXT": [
+      "v=spf1 ip4:198.51.100.10 include:_spf.surveysnap.example ~all"
+    ]
+  },
+  "_spf.adtrackly.example": {
+    "TXT": [
+      "v=spf1 include:na.adtrackly.example include:eu.adtrackly.example include:ap.adtrackly.example -all"
+    ]
+  },
+  "na.adtrackly.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.90 -all"
+    ]
+  },
+  "eu.adtrackly.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.91 -all"
+    ]
+  },
+  "ap.adtrackly.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.94 -all"
+    ]
+  },
+  "_spf.popupgenie.example": {
+    "TXT": [
+      "v=spf1 include:send.popupgenie.example -all"
+    ]
+  },
+  "send.popupgenie.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.92 -all"
+    ]
+  },
+  "_spf.surveysnap.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.60 -all"
+    ]
+  },
+  "_spf.chatnudge.example": {
+    "TXT": [
+      "v=spf1 include:mail.chatnudge.example include:backup.chatnudge.example -all"
+    ]
+  },
+  "mail.chatnudge.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.93 -all"
+    ]
+  },
+  "backup.chatnudge.example": {
+    "TXT": [
+      "v=spf1 ip4:192.0.2.95 -all"
+    ]
+  },
+  "_dmarc.velvetmode.example": {
+    "TXT": [
+      "v=DMARC1; p=none; rua=mailto:dmarc@velvetmode.example"
+    ]
+  },
+  "vm1._domainkey.velvetmode.example": {
+    "TXT": [
+      {
+        "$dkim": "keys/vm1-new.public.pem"
+      }
+    ]
+  }
+}

@@ -20,7 +20,7 @@ export interface CheckSuiteOptions {
  * DMARC against the zone), then apply provider bulk-sender rules and zone lints.
  */
 export async function runCheckSuite(caseDir: string, opts: CheckSuiteOptions = {}): Promise<CheckSuiteResult> {
-  const zone = loadZone(resolvePath(caseDir, opts.zoneFile ?? 'zone.json'));
+  const zone = loadZone(resolvePath(caseDir, opts.zoneFile ?? 'zone.json'), caseDir);
   const scenario = loadScenario(caseDir, opts.scenarioFile ?? 'scenario.json');
   const resolver = createResolver(zone);
 

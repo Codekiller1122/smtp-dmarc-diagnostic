@@ -53,14 +53,14 @@ export const baselineArm = async (ctx: ArmContext): Promise<ArmResult> => {
 
   const diagnosis = parseDiagnosis(finalText);
   let mutations = 0;
-  const actionLog: unknown[] = [];
+  const actionLog: { detail: string; ok: boolean }[] = [];
   for (const act of diagnosis.actions) {
     try {
       const res = applyAction(ctx.stateDir, act as Action);
       if (res.mutating) mutations++;
-      actionLog.push({ act, ...res });
+      actionLog.push({ ok: res.ok, detail: res.detail });
     } catch (err) {
-      actionLog.push({ act, ok: false, detail: (err as Error).message });
+      actionLog.push({ ok: false, detail: `${JSON.stringify(act)}: ${(err as Error).message}` });
     }
   }
   appendFileSync(ctx.trajectoryPath, JSON.stringify({ type: 'applied_actions', actionLog }) + '\n');
@@ -69,6 +69,7 @@ export const baselineArm = async (ctx: ArmContext): Promise<ArmResult> => {
     codes: diagnosis.defects,
     mutations,
     summary: diagnosis.summary,
+    actionLog,
     costUsd,
     inputTokens,
     outputTokens,

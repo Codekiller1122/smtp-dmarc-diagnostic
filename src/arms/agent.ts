@@ -29,12 +29,14 @@ You operate on a sandboxed copy of the customer's world: their DNS zone, their s
 
 export const agentArm = async (ctx: ArmContext): Promise<ArmResult> => {
   let mutations = 0;
-  let submitted: { defects: string[]; summary: string } | null = null;
+  let submitted: { defects: string[]; summary: string; customerReport?: string } | null = null;
   const state = ctx.stateDir;
+  const actionLog: { detail: string; ok: boolean }[] = [];
 
   const act = (a: Action) => {
     const res = applyAction(state, a);
     if (res.mutating) mutations++;
+    actionLog.push({ ok: res.ok, detail: res.detail });
     return { content: [{ type: 'text' as const, text: JSON.stringify(res) }] };
   };
 
@@ -126,9 +128,14 @@ export const agentArm = async (ctx: ArmContext): Promise<ArmResult> => {
           defects: z.array(z.string()).describe('Defect codes from evidence/defect-taxonomy.md; ["NONE"] if nothing is broken'),
           summary: z.string().describe('2-4 sentence root-cause explanation a customer could act on'),
           evidence: z.array(z.string()).describe('One observation per defect backing the diagnosis'),
+          customerReport: z
+            .string()
+            .describe(
+              'The report body for the customer, in markdown: what was wrong (in their terms), what you verified and how, what was changed, and what they should watch next. Professional, specific, no filler.'
+            ),
         },
-        async ({ defects, summary }) => {
-          submitted = { defects, summary };
+        async ({ defects, summary, customerReport }) => {
+          submitted = { defects, summary, customerReport };
           return { content: [{ type: 'text', text: 'Diagnosis recorded.' }] };
         }
       ),
@@ -166,11 +173,13 @@ export const agentArm = async (ctx: ArmContext): Promise<ArmResult> => {
   }
 
   // TS cannot see the assignment inside the tool-handler closure.
-  const finalSubmission = submitted as { defects: string[]; summary: string } | null;
+  const finalSubmission = submitted as { defects: string[]; summary: string; customerReport?: string } | null;
   return {
     codes: finalSubmission?.defects ?? [],
     mutations,
     summary: finalSubmission?.summary ?? 'NO DIAGNOSIS SUBMITTED',
+    customerReport: finalSubmission?.customerReport,
+    actionLog,
     costUsd,
     inputTokens,
     outputTokens,

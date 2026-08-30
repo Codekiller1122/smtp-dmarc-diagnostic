@@ -21,6 +21,8 @@ try {
 import { materializeCase } from './evidence.js';
 import { scoreRun, type CaseScore } from './scorer.js';
 import { loadZone } from '../lab/zone.js';
+import { runCheckSuite } from '../lab/check-suite.js';
+import { writeReport } from './report.js';
 
 export interface ArmContext {
   caseId: string;
@@ -36,6 +38,8 @@ export interface ArmResult {
   codes: string[];
   mutations: number;
   summary: string;
+  actionLog?: { detail: string; ok: boolean }[];
+  customerReport?: string;
   costUsd?: number;
   inputTokens?: number;
   outputTokens?: number;
@@ -114,6 +118,8 @@ for (const caseId of caseIds) {
       trajectoryPath: join(workDir, 'trajectory.jsonl'),
     };
 
+    const before = await runCheckSuite(ctx.stateDir, { caseId });
+
     const started = Date.now();
     let result: ArmResult;
     try {
@@ -124,6 +130,20 @@ for (const caseId of caseIds) {
     const wallMs = Date.now() - started;
 
     const score = await scoreRun(caseDir, ctx.stateDir, result.codes, result.mutations);
+    try {
+      await writeReport(workDir, {
+        caseId,
+        arm: armName,
+        model,
+        summary: result.summary,
+        customerReport: result.customerReport,
+        defects: result.codes,
+        actionLog: result.actionLog ?? [],
+        before,
+      });
+    } catch (err) {
+      console.warn(`report generation failed for ${caseId} t${trial}: ${(err as Error).message}`);
+    }
     const record = { ...score, trial, costUsd: result.costUsd, wallMs, turns: result.turns };
     scores.push(record);
     writeFileSync(

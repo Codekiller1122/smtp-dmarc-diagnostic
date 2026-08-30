@@ -1,0 +1,100 @@
+# Deliverability Doctor
+
+**An agent that diagnoses why your email lands in spam — and proves every diagnosis by experiment.**
+
+Given a customer's complaint ("our newsletters started going to junk"), their DNS
+zone, a message sample, and their DMARC aggregate reports, Deliverability Doctor
+forms hypotheses, **verifies each one by sending real mail through a sandboxed
+SMTP lab and reading the authentication verdicts back**, applies typed fixes, and
+re-sends until every check is green — or determines, with evidence, that nothing
+is broken at all. The output is a diagnosis report a consultant would sign.
+
+## Who has this problem?
+
+Indie SaaS founders, small e-commerce shops, and one-person IT teams whose mail
+suddenly lands in spam. Since Google's and Yahoo's bulk-sender requirements began
+enforcement (Feb 2024, tightening through 2025-2026), a sender must keep SPF,
+DKIM, DMARC, alignment, and unsubscribe headers simultaneously correct — and
+when something breaks, the evidence is scattered across three artifacts that
+don't explain each other:
+
+- **DNS records** — where the misconfiguration usually lives,
+- **received message headers** — where the verdicts appear (`Authentication-Results`),
+- **DMARC aggregate reports** — raw XML "built for machines", arriving daily.
+
+## What bottleneck makes it worth solving?
+
+Correlating those three sources across provider-specific rules is forensic work.
+The existing tool market splits into record checkers (MXToolbox — one source at
+a time), placement testers (GlockApps — tells you *where*, not *why*), DMARC
+dashboards (dmarcian — visibility, not diagnosis), and AI assistants that draft
+a fix but never test it. What closes tickets is what a human deliverability
+consultant does: cross-source diagnosis, then a **verified** repair. That
+correlate-experiment-verify loop is the bottleneck — and it is exactly the shape
+of work an agent with tools can do.
+
+## How the agent works
+
+```
+             ┌──────────────────────── evidence ────────────────────────┐
+  ticket.md  │  dns-zone.json  pipeline.json  headers.txt  dmarc/*.xml  │
+             └──────────────────────────┬───────────────────────────────┘
+                                        ▼
+                              ┌──────────────────┐
+              ┌──────────────►│      agent       │◄─────────────┐
+              │               └────────┬─────────┘              │
+     observations                      │ typed remediation      │ verdicts
+              │                        ▼ actions                │
+   ┌──────────┴─────────┐    ┌──────────────────┐    ┌──────────┴─────────┐
+   │ dns_query          │    │ set_txt          │    │ send_test_mail     │
+   │ (live zone state)  │    │ enable_dkim_...  │    │ → real SPF/DKIM/   │
+   │                    │    │ add_headers ...  │    │   DMARC verdicts   │
+   └────────────────────┘    │ no_changes       │    │ run_check_suite    │
+                             └──────────────────┘    └────────────────────┘
+                                   sandboxed copy of the customer's world
+```
+
+The lab is **fully offline**: a fixture-DNS resolver plus
+[`mailauth`](https://github.com/postalsys/mailauth) (the Node standard for mail
+authentication) computes genuine RFC 7208/6376/7489 verdicts — including the
+SPF 10-lookup permerror and DKIM body-hash failures — against the case's zone.
+No real domains, no live DNS, no credentials.
+
+### Design choices, mapped to what they buy (Agent Solution & Engineering)
+
+| Mechanism | Why it earns its place |
+|---|---|
+| **Experiment tools** (`send_test_mail`, `dns_query`, `run_check_suite`) | The agent verifies hypotheses instead of pattern-matching symptoms; fixes are confirmed by re-sending, not asserted. |
+| **Typed remediation vocabulary** (7 actions, shared with the baseline) | Every state change is auditable and sandbox-contained; `Write`/`Edit`/`Bash` are disabled, so the trajectory IS the audit log. |
+| **Structured submission** (`submit_diagnosis`) | Machine-scoreable output with per-defect evidence; no answer parsing, no LLM judging. |
+| **Restraint as a feature** (`no_changes`) | The hard case rewards an agent that can say "nothing is broken" — unnecessary changes to a healthy config score as failures. |
+| **Human-in-the-loop by construction** | Everything runs in a sandboxed copy; the report states that a human reviews it before anything touches production. |
+
+## How it's evaluated
+
+12 synthetic cases (`fixtures/cases/`), each authored as code with an answer key
+and a **reference fix that provably reaches all-green** — the case builder
+validates both directions on every rebuild. Defects span the real taxonomy:
+lookup-limit blowouts, selector typos, stale rotated keys, ESP alignment
+defaults, post-signing footer middleware, malformed records, missing bulk-sender
+headers, a p=none domain under active spoofing, and one trap case where the
+right answer is `NONE` (forwarding breaks SPF while DMARC still passes).
+
+- **Primary metric:** micro-F1 over defect codes vs. the answer key — deterministic, no LLM judging.
+- **Secondary:** resolution rate — after the arm's actions, does the full check suite pass (with case-specific conditions, e.g. "no changes" on the trap case)?
+- **Baseline:** the same model, same evidence, same action vocabulary, same scorer — but one direct prompt, no tools, no iteration. The "paste it all into an AI chat" workflow.
+- **k=3 trials per arm**; paired per-case comparison; the eval harness itself is validated by an `oracle` arm that replays reference answers and must score 12/12.
+
+**Results:** _pending — filled from `runs/` summaries._
+
+## Ground-rules compliance
+
+Everything is synthetic (`.example` domains, generated keys, authored reports);
+consequential actions exist only inside the per-run sandbox; the deliverable
+report requires human review before real-world application; no credentials in
+the repo (auth via gitignored `.env`).
+
+## Run it
+
+See [REPRODUCE.md](REPRODUCE.md). Improvement history with evidence:
+[CHANGELOG.md](CHANGELOG.md).

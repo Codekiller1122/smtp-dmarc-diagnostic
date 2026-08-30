@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Action } from '../eval/actions.js';
 
@@ -29,15 +29,20 @@ Report your result as a JSON object with exactly these fields:
 /** Concatenates the evidence pack the customer handed over. */
 export function buildEvidenceBundle(evidenceDir: string): string {
   const read = (f: string) => readFileSync(join(evidenceDir, f), 'utf8');
+  const has = (f: string) => existsSync(join(evidenceDir, f));
   const reportFiles = readdirSync(join(evidenceDir, 'dmarc-reports'));
   const reports = reportFiles.length
     ? reportFiles.map(f => `--- dmarc-reports/${f} ---\n${read(join('dmarc-reports', f))}`).join('\n')
     : '(the customer has no DMARC aggregate reports to provide)';
   return [
     `=== TICKET (the customer's complaint) ===\n${read('ticket.md')}`,
-    `=== DNS ZONE EXPORT (dns-zone.json) ===\n${read('dns-zone.json')}`,
+    `=== DNS ZONE EXPORT (dns-zone.json) ===\n${
+      has('dns-zone.json') ? read('dns-zone.json') : '(not provided — the customer could not produce a zone export)'
+    }`,
     `=== SENDING PIPELINE CONFIG (pipeline.json — as the ESP dashboard shows it; DKIM entries expose the current public key) ===\n${read('pipeline.json')}`,
-    `=== A MESSAGE AS RECEIVED (headers.txt — "show original" from a recipient mailbox) ===\n${read('headers.txt')}`,
+    `=== A MESSAGE AS RECEIVED (headers.txt — full source from a recipient mailbox) ===\n${
+      has('headers.txt') ? read('headers.txt') : '(not provided — the customer could not obtain a received copy)'
+    }`,
     `=== DMARC AGGREGATE REPORTS ===\n${reports}`,
     `=== DEFECT TAXONOMY (diagnose using these codes) ===\n${read('defect-taxonomy.md')}`,
   ].join('\n\n');

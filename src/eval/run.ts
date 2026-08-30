@@ -18,7 +18,7 @@ try {
 } catch {
   // no .env — rely on the ambient environment
 }
-import { materializeCase } from './evidence.js';
+import { materializeCase, type EvidenceMode } from './evidence.js';
 import { scoreRun, type CaseScore } from './scorer.js';
 import { loadZone } from '../lab/zone.js';
 import { runCheckSuite } from '../lab/check-suite.js';
@@ -55,6 +55,7 @@ const { values: args } = parseArgs({
     trials: { type: 'string', default: '1' },
     'run-id': { type: 'string' },
     model: { type: 'string', default: 'claude-sonnet-5' },
+    evidence: { type: 'string', default: 'full' },
   },
 });
 
@@ -106,7 +107,7 @@ for (const caseId of caseIds) {
     const workDir = join(runDir, caseId, `t${trial}`);
     rmSync(workDir, { recursive: true, force: true });
     mkdirSync(workDir, { recursive: true });
-    materializeCase(caseDir, workDir, TAXONOMY);
+    materializeCase(caseDir, workDir, TAXONOMY, args.evidence as EvidenceMode);
 
     const ctx: ArmContext = {
       caseId,
@@ -173,6 +174,7 @@ const summary = {
   arm: armName,
   model,
   trials,
+  evidence: args.evidence,
   cases: caseIds,
   microPrecision: precision,
   microRecall: recall,

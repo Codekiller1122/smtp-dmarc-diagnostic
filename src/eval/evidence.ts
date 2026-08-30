@@ -3,15 +3,28 @@ import { join } from 'node:path';
 import { loadZone } from '../lab/zone.js';
 import { dkimTxtFromPublicKeyPem } from '../lab/zone.js';
 
+export type EvidenceMode = 'full' | 'sparse';
+
 /**
  * Materializes one case into a working directory:
  *   working/evidence/  — what the customer could actually hand over
- *                        (ticket, rendered DNS zone, pipeline view with public
- *                        keys, received sample, DMARC XMLs, defect taxonomy)
  *   working/state/     — the live lab state the tools/actions operate on
  * answer.json and expected/ are withheld — no arm ever sees them.
+ *
+ * Evidence modes:
+ *   full   — ticket, rendered DNS zone export, pipeline view, received message
+ *            sample, DMARC XMLs, taxonomy (the well-prepared customer)
+ *   sparse — ticket, pipeline view, DMARC XMLs, taxonomy only (the typical
+ *            customer: no clean zone export, no recipient-side capture; DNS is
+ *            still publicly queryable in the world — but only by an arm that
+ *            can act)
  */
-export function materializeCase(caseDir: string, workDir: string, taxonomyPath: string): void {
+export function materializeCase(
+  caseDir: string,
+  workDir: string,
+  taxonomyPath: string,
+  mode: EvidenceMode = 'full'
+): void {
   const evidenceDir = join(workDir, 'evidence');
   const stateDir = join(workDir, 'state');
   mkdirSync(join(evidenceDir, 'dmarc-reports'), { recursive: true });
@@ -25,12 +38,14 @@ export function materializeCase(caseDir: string, workDir: string, taxonomyPath: 
 
   // --- evidence ---
   cpSync(join(caseDir, 'ticket.md'), join(evidenceDir, 'ticket.md'));
-  cpSync(join(caseDir, 'headers.txt'), join(evidenceDir, 'headers.txt'));
   for (const f of readdirSync(join(caseDir, 'dmarc-reports'))) {
     cpSync(join(caseDir, 'dmarc-reports', f), join(evidenceDir, 'dmarc-reports', f));
   }
   cpSync(taxonomyPath, join(evidenceDir, 'defect-taxonomy.md'));
-  writeFileSync(join(evidenceDir, 'dns-zone.json'), JSON.stringify(rendered, null, 2) + '\n');
+  if (mode === 'full') {
+    cpSync(join(caseDir, 'headers.txt'), join(evidenceDir, 'headers.txt'));
+    writeFileSync(join(evidenceDir, 'dns-zone.json'), JSON.stringify(rendered, null, 2) + '\n');
+  }
 
   // Pipeline view: the sending configuration as the customer's ESP dashboard
   // shows it — signing entries expose the PUBLIC key (never the private one).

@@ -1,4 +1,5 @@
 * text=auto eol=lf
 *.pem text eol=lf
+headers.txt -text
 *.png binary
 *.mp4 binary

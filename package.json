@@ -11,6 +11,7 @@
   },
   "license": "MIT",
   "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.251",
     "fast-xml-parser": "^5.11.1",
     "mailauth": "^5.0.2",
     "zod": "^4.5.4"

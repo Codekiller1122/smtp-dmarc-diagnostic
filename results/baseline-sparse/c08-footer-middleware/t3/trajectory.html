@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c08-footer-middleware\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DKIM_BODY_MODIFIED"],
+  "summary": "The disclaimer footer is being appended by the IT vendor's gateway appliance *after* the ESP applies the DKIM signature, so the message body no longer matches the signed body hash and DKIM verification fails (confirmed by the DMARC aggregate report showing dkim=fail for selector cl1/domain claritylegal.example). Because the envelope-from (bounce.mailrelay-pro.example) is the normal unaligned ESP bounce domain and the DKIM signature is otherwise aligned-by-design (d=claritylegal.example), DMARC as a whole fails and Gmail/Outlook apply the published p=quarantine policy — landing intake mail in spam. This is purely a signing-order problem, not an SPF/DMARC record configuration issue; once the footer insertion happens before signing, DKIM will pass, DMARC will align, and delivery should recover.",
+  "actions": [
+    {"action": "remove_post_sign_append"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0187 · input tokens: 2 · output tokens: 1408 · duration: 18s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "gateway reconfigured: footer now added before DKIM signing (folded into signed body)"
+  }
+]</pre></div>

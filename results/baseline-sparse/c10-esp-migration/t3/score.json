@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.0301786,
+  "wallMs": 29405,
+  "turns": 1,
+  "armSummary": "Blastwave's sending IP (198.51.100.77) is not authorized by fernwave.example's SPF record — the old MailRelay include survived the migration, but no include/ip4 mechanism for Blastwave was ever added, so SPF returns softfail. Separately, DKIM is passing but signs as d=blastwave.example (the ESP's own domain) instead of fernwave.example, so it never achieves DMARC alignment with the From header. With both identifiers unaligned/failing, DMARC evaluates to fail and Outlook/Google apply the published p=quarantine policy, explaining the junking and the unverified-sender icon in Gmail. Domain 'verification' and 'DKIM active' in Blastwave's dashboard only confirm the key is published and passing DKIM in isolation — they say nothing about SPF authorization or DMARC alignment."
+}

@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.015675599999999998,
+  "wallMs": 16268,
+  "turns": 1,
+  "armSummary": "The gateway appliance appends the attorney-client disclaimer to the message body AFTER DKIM signing occurs, so the body no longer matches the signed body hash and DKIM verification fails at receiving mailboxes (confirmed by Google's aggregate report showing dkim=fail for selector cl1). Because DKIM fails, DMARC has no aligned identifier to pass on (the envelope-from/return-path uses the ESP's unaligned bounce domain, as is normal), so DMARC evaluates to fail and the p=quarantine policy sends intake mail to spam. This is purely a sequencing issue introduced by the disclaimer rollout — SPF and DMARC policy publication are fine and DKIM signing itself is otherwise healthy."
+}

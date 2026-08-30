@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.013417200000000002,
+  "wallMs": 14070,
+  "turns": 1,
+  "armSummary": "The DMARC aggregate report shows DKIM failing for selector px2 with reason 'fail' (not 'no key'), meaning the public key published in DNS no longer matches the private key MailRelay Pro is now signing with — a classic stale record left over after the key rotation. SPF still passes via the ESP's bounce domain, but since that identity isn't aligned with pixelpress.example, DMARC has nothing else to pass on and the report correctly evaluates to quarantine, which is why Gmail and Fastmail are dropping every issue into spam. This isn't a Gmail policy change; it's the DNS TXT record at px2._domainkey.pixelpress.example holding the old public key. Once the correct current public key is published at that selector, DKIM will verify, DMARC will align via DKIM, and deliverability should recover within a few days as reputation rebuilds."
+}

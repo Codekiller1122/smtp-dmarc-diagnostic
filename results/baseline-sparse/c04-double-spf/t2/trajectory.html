@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c04-double-spf\t2\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_MULTIPLE_RECORDS", "ONE_CLICK_UNSUB_MISSING"],
+  "summary": "The SurveySnap onboarding had Tomás's team publish a second `v=spf1` TXT record at the domain apex instead of merging it into the existing SPF record; Gmail sees two SPF records, returns `permerror` on SPF (confirmed in the DMARC aggregate report), and only DKIM alignment is currently saving DMARC — a fragile state that erodes sender trust and drives the rate-limiting/Promotions placement. Separately, at 120k sends/week this is a Google/Yahoo 'bulk sender' and, while a List-Unsubscribe header is present, it has no RFC 8058 one-click support (`List-Unsubscribe-Post`), which alone triggers stricter filtering under the 2024 bulk-sender rules — the footer-only visible unsubscribe link is a legal/UX issue, not the deliverability defect. DKIM itself is fine (pipeline key matches the DNS-published key and the aggregate report shows `dkim=pass`), so the designer's DKIM test was a red herring — the real DNS problem is the duplicate SPF record, not DKIM.",
+  "actions": [
+    {"action":"set_txt","name":"luxe-interiors.example","values":["v=spf1 include:_spf.mailrelay-pro.example ~all"]},
+    {"action":"add_message_headers","headers":{"List-Unsubscribe-Post":"List-Unsubscribe=One-Click"}}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0623 · input tokens: 2 · output tokens: 5763 · duration: 64s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at luxe-interiors.example set to [\"v=spf1 include:_spf.mailrelay-pro.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe-Post"
+  }
+]</pre></div>

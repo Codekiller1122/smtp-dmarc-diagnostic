@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "DKIM_MISSING"
+  ],
+  "tp": 1,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.045252799999999996,
+  "wallMs": 46348,
+  "turns": 1,
+  "armSummary": "The DNS 'cleanup' left two v=spf1 TXT records published at the domain apex (a common side-effect of 'consolidating' records without deleting the old one) — RFc7208 requires exactly one SPF record per name, so any receiver doing an SPF check gets a permerror regardless of the mechanisms inside, which is exactly the '550 SPF check failed - permanent error' bounce and the spf=permerror seen in the Microsoft DMARC report. Separately, the sending pipeline is not DKIM-signing at all (dkim: [] in the pipeline config), so once SPF fails there is no DKIM fallback to pass DMARC alignment, causing Outlook/Gmail to junk or reject the mail even though the domain's own DMARC policy is only p=none. Both issues need fixing: remove the duplicate SPF record so a single valid record is published, and turn on DKIM signing for the sending domain."
+}

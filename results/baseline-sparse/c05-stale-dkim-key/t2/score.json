@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0137972,
+  "wallMs": 13616,
+  "turns": 1,
+  "armSummary": "The DKIM signature is failing verification because the public key published in DNS at px2._domainkey.pixelpress.example is stale — it doesn't match the new private key MailRelay Pro started signing with after the post-audit key rotation. Since DKIM fails, and the envelope-from (bounce.mailrelay-pro.example) is never aligned with your From domain, DMARC has nothing to pass on, so Google and Fastmail apply your p=quarantine policy to every message. This is a classic 'forgot to re-publish after rotation' issue, not a Gmail policy change — your list-unsubscribe headers and DMARC policy are otherwise fine."
+}

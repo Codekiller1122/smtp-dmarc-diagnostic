@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.044542000000000005,
+  "wallMs": 28428,
+  "turns": 1,
+  "armSummary": "Blastwave's outbound IP (198.51.100.77) was never added to fernwave.example's SPF record, so SPF returns softfail for the new sending source even though the old MailRelay include is intact. More importantly, Blastwave signs DKIM as d=blastwave.example (its own sending domain) rather than d=fernwave.example, so even though the DKIM signature itself verifies, it doesn't align with the From: header domain. With neither SPF nor DKIM aligned, DMARC evaluates to fail and the p=quarantine policy sends everything to Outlook junk/Gmail low-trust handling. Fixing either identity to align would restore a DMARC pass, but both should be corrected for resilience."
+}

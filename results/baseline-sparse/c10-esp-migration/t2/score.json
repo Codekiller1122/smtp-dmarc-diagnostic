@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0306936,
+  "wallMs": 29353,
+  "turns": 1,
+  "armSummary": "The DMARC reports show DKIM passing but signed as d=blastwave.example — the ESP's own domain, not fernwave.example — so DKIM never aligns with the From header under Blastwave. SPF is evaluated for the aligned mfrom domain (fernwave.example) but returns softfail because the SPF record still only authorizes the old MailRelay Pro infrastructure and was never updated to authorize Blastwave's sending hosts (198.51.100.77 / their include). With both identifiers unaligned/failing, DMARC quarantines the mail at Outlook and starves it of Gmail's authenticated-sender trust indicators. Fixing either alone stops quarantine, but both should be corrected for resilience."
+}

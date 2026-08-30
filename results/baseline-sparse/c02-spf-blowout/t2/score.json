@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.031687799999999995,
+  "wallMs": 32737,
+  "turns": 1,
+  "armSummary": "Every time a new vendor (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro) was bolted on, its 'include' was appended to the SPF TXT record without ever removing stale entries or checking the total lookup budget — this pushed the record past the RFC 7208 10-lookup ceiling, so Microsoft's resolvers now return SPF permerror (confirmed in the DMARC aggregate report) and treat SPF as failed. Because DKIM was never enabled on MailRelay Pro (pipeline shows dkim: []), there is no second authentication mechanism to keep DMARC passing, so with SPF broken every message fails DMARC outright and lands in junk. Fixing this requires both flattening/consolidating the SPF record to stay under 10 lookups and turning on DKIM signing so mail has an aligned, working authentication path even if SPF has issues in the future."
+}

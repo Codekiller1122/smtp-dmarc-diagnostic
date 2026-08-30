@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c09-spf-syntax\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_SYNTAX_ERROR", "DKIM_MISSING"],
+  "summary": "The DNS 'cleanup' broke the SPF TXT record — retyping mechanisms and 'fixing' spacing almost certainly introduced a malformed term (e.g., a missing space or garbled token), which makes SPF evaluate to permerror instead of pass; that's exactly the '550 SPF check failed - permanent error' bounce and the spf=permerror seen in the Outlook DMARC report. Independently, the sending pipeline has never DKIM-signed outgoing mail (dkim: [] in the pipeline config), so there is no fallback authentication method — once SPF broke, DMARC had nothing else to align on and every message now fails DMARC (dkim=fail, spf=fail) and lands in junk or bounces. Fix the SPF record's syntax and turn on DKIM signing so mail authenticates even if SPF has a future hiccup.",
+  "actions": [
+    {"action": "set_txt", "name": "gearbox-parts.example", "values": ["v=spf1 ip4:203.0.113.40 include:_spf.backup-mailer.example ~all"]},
+    {"action": "enable_dkim_signing", "domain": "gearbox-parts.example", "selector": "default"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0478 · input tokens: 2 · output tokens: 4378 · duration: 47s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at gearbox-parts.example set to [\"v=spf1 ip4:203.0.113.40 include:_spf.backup-mailer.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=gearbox-parts.example s=default; public key published at default._domainkey.gearbox-parts.example"
+  }
+]</pre></div>

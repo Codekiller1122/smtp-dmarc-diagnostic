@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.014367200000000002,
+  "wallMs": 13836,
+  "turns": 1,
+  "armSummary": "Your own SPF and DKIM are configured correctly and pass alignment (source_ip 203.0.113.20, selector mb1) — that part of your IT provider's assessment is right. But the DMARC aggregate reports show tens of thousands of messages from unrelated IPs (192.0.2.66, 192.0.2.109) using your exact From domain that fail both SPF and DKIM, i.e. genuine spoofing. Because your published policy is `p=none`, DMARC evaluation results in `disposition=none` for every one of those failing messages, so receiving mailboxes deliver the phishing straight to customers instead of quarantining or rejecting it. The fix is not to SPF/DKIM harder — it's to move your DMARC policy from monitoring-only to enforcement."
+}

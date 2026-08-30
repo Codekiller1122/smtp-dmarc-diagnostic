@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 1,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.035827000000000005,
+  "wallMs": 37046,
+  "turns": 1,
+  "armSummary": "The Gmail deferrals and Promotions/Spam placement are driven by SPF failing with permerror (the DMARC aggregate report shows spf=permerror for 100% of volume), almost certainly because the SurveySnap onboarding TXT record pushed the domain's SPF chain over the 10-DNS-lookup limit (RFC 7208 §4.6.4). DKIM is signing and aligning correctly, so DMARC itself still passes today, but the broken SPF record is a red flag to Gmail's reputation systems and leaves you one DKIM hiccup away from full DMARC failure. Separately, your bulk mail carries a List-Unsubscribe header but no List-Unsubscribe-Post header, so it doesn't meet Gmail/Yahoo's one-click unsubscribe requirement — this independently hurts inbox placement for high-volume senders like you (~120k/week)."
+}

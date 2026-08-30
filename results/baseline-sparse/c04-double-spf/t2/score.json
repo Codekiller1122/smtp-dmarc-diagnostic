@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.062262,
+  "wallMs": 64950,
+  "turns": 1,
+  "armSummary": "The SurveySnap onboarding had Tomás's team publish a second `v=spf1` TXT record at the domain apex instead of merging it into the existing SPF record; Gmail sees two SPF records, returns `permerror` on SPF (confirmed in the DMARC aggregate report), and only DKIM alignment is currently saving DMARC — a fragile state that erodes sender trust and drives the rate-limiting/Promotions placement. Separately, at 120k sends/week this is a Google/Yahoo 'bulk sender' and, while a List-Unsubscribe header is present, it has no RFC 8058 one-click support (`List-Unsubscribe-Post`), which alone triggers stricter filtering under the 2024 bulk-sender rules — the footer-only visible unsubscribe link is a legal/UX issue, not the deliverability defect. DKIM itself is fine (pipeline key matches the DNS-published key and the aggregate report shows `dkim=pass`), so the designer's DKIM test was a red herring — the real DNS problem is the duplicate SPF record, not DKIM."
+}

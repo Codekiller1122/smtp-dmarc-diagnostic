@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 1,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0.5,
+  "recall": 0.5,
+  "f1": 0.5,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.055043,
+  "wallMs": 40780,
+  "turns": 1,
+  "armSummary": "The DMARC aggregate report shows SPF returning permerror on 100% of Gmail-delivered volume — a classic signature of the SPF record exceeding the RFC 7208 10-lookup limit, which lines up with the new DNS record SurveySnap had you add during onboarding (likely another 'include:'). DKIM is still passing and aligned, so DMARC itself isn't failing outright, but the broken SPF plus Gmail's bulk-sender rules are hurting reputation. Separately, your pipeline does send a List-Unsubscribe header, but it has no List-Unsubscribe-Post (RFC 8058 one-click) companion — Gmail requires true one-click unsubscribe for senders at your volume, and non-compliance directly triggers the 'temporarily rate limited due to sender reputation' deferrals and Promotions/Spam foldering you're seeing. The MailRelay DKIM selftest passing is unrelated to either issue since it only checks the signature in isolation, not SPF or bulk-sender header compliance."
+}

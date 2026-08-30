@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.056996,
+  "wallMs": 39022,
+  "turns": 1,
+  "armSummary": "Two years of agency churn left behind a bloated SPF record — enough stacked includes from current and cancelled vendors that it now exceeds the 10-lookup limit, producing a permanent SPF permerror at Gmail and Yahoo regardless of who actually sends. Separately, the July 'credential rotation' appears to have generated a new DKIM signing key without republishing the matching public key in DNS, so every message now fails DKIM ('bad signature') even though the signing identity (vm1._domainkey.velvetmode.example) is correctly aligned with your From domain. With both SPF and DKIM broken, DMARC has nothing to pass on, which is exactly what MailRelay Pro's 'authentication degraded' warning and the inbox placement collapse reflect. On top of that, your bulk campaign mail carries no List-Unsubscribe header at all, violating Gmail/Yahoo's bulk-sender requirements and adding further placement risk right before launch."
+}

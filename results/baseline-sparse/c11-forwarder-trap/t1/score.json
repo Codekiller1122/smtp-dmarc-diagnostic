@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 0,
+  "fp": 1,
+  "fn": 1,
+  "precision": 0,
+  "recall": 0,
+  "f1": 0,
+  "resolved": false,
+  "resolutionDetail": "made 1 change(s) where the correct resolution is no changes",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.092328,
+  "wallMs": 85265,
+  "turns": 1,
+  "armSummary": "Your own DMARC aggregate data shows the mail server currently used by the dashboard pipeline (203.0.113.77 — the exact IP in your sending config) fails SPF (softfail), while your legacy sending IP (203.0.113.55) passes; this means your SPF record was never updated to authorize the newer production sending infrastructure. Because DKIM still passes and is aligned, DMARC technically passes overall so bulk deliverability looks fine on your dashboard — but any mailbox provider or forwarding hop that weighs the SPF check (as her alumni-forwarding path does) will show an unverified-sender warning for that portion of traffic. The AP manager's personal-mailbox complaint is amplified by her using a forwarded alumni address (which independently breaks SPF alignment through no fault of yours), but the underlying, fixable problem is that your own SPF record doesn't cover the IP you're actually sending receipts from today."
+}

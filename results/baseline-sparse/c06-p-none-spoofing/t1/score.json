@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.038736,
+  "wallMs": 19295,
+  "turns": 1,
+  "armSummary": "The bank's own authentication is genuinely healthy: mail from 203.0.113.20 passes both SPF and DKIM in alignment with the From domain, exactly as their IT provider found. The problem is that the published DMARC policy is p=none, so when other IPs (192.0.2.66, 192.0.2.109) send mail spoofing 'meridian-bank.example' in the From header and fail both SPF and DKIM, receiving mailboxes (Google, Yahoo) are still told to take no action — disposition=none — and the phishing lands in customer inboxes despite failing every check. Moving from p=none to p=quarantine/p=reject is what actually blocks the spoofed traffic the aggregate reports already show at high volume (tens of thousands of messages failing alignment)."
+}

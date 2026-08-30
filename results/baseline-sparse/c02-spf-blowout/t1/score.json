@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.037745,
+  "wallMs": 25167,
+  "turns": 1,
+  "armSummary": "The SPF record has accumulated an `include:` mechanism from every vendor added over two years (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro) without ever removing unused ones, pushing the total DNS lookup count past RFC 7208's 10-lookup ceiling — this is exactly why Microsoft reports `spf=permerror` (a PermError is treated as a hard fail, not neutral) and why the message went to junk. Because DKIM was never turned on for the sending pipeline, there is no second authentication path to fall back on, so DMARC has nothing to pass on and the mail is completely unauthenticated at Microsoft even though `p=none` means it isn't outright rejected yet. Fix requires flattening/pruning the SPF record to only the services that actually send as trailforge.example, and finally enabling DKIM signing on the MailRelay Pro pipeline."
+}

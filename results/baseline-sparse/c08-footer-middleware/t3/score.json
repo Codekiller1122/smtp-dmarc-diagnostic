@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.018710599999999997,
+  "wallMs": 19488,
+  "turns": 1,
+  "armSummary": "The disclaimer footer is being appended by the IT vendor's gateway appliance *after* the ESP applies the DKIM signature, so the message body no longer matches the signed body hash and DKIM verification fails (confirmed by the DMARC aggregate report showing dkim=fail for selector cl1/domain claritylegal.example). Because the envelope-from (bounce.mailrelay-pro.example) is the normal unaligned ESP bounce domain and the DKIM signature is otherwise aligned-by-design (d=claritylegal.example), DMARC as a whole fails and Gmail/Outlook apply the published p=quarantine policy — landing intake mail in spam. This is purely a signing-order problem, not an SPF/DMARC record configuration issue; once the footer insertion happens before signing, DKIM will pass, DMARC will align, and delivery should recover."
+}

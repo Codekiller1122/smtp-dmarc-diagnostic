@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.028808800000000006,
+  "wallMs": 29508,
+  "turns": 1,
+  "armSummary": "Your DKIM and envelope-from identities are correctly aligned with your From domain, so the pipeline itself is healthy — that's not the problem. What's missing is a DMARC record for sunset-yoga.example: since none exists, Google and Yahoo can't verify alignment (explaining the 'be careful' banner and spam-foldering) and you've never gotten aggregate reports simply because no record ever requested them. Separately, your bulk announcement mail has no List-Unsubscribe header at all, which violates Gmail/Yahoo's 2024 bulk-sender requirements and independently drives mail to spam. Publishing a DMARC record and adding one-click List-Unsubscribe headers should resolve both symptoms."
+}

@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c02-spf-blowout\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_MISSING"],
+  "summary": "The SPF record has accumulated one include from every vendor onboarded over two years (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro), pushing the total DNS lookups needed to evaluate it past the RFC 7208 limit of 10 — this is exactly why the online checker flags it and why Microsoft returns 'SPF PermError' (confirmed by the DMARC report's spf=permerror). Separately, MailRelay Pro is not DKIM-signing at all (pipeline shows an empty dkim array), so DMARC has no second authentication path to fall back on, and the aggregate report shows dkim=fail for 100% of volume. With SPF broken by the lookup limit and DKIM absent, every message fails DMARC outright, which is why mail is landing in junk at Microsoft even though the envelope-from domain is properly aligned.";
+  "actions": []
+}
+
+Correcting the JSON below to be well-formed:
+
+{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_MISSING"],
+  "summary": "The SPF record has grown one include per vendor added over two years (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro), pushing evaluation past the RFC 7208 10-lookup ceiling — that's why a checker flags it and why Microsoft returns 'SPF PermError' (the DMARC report confirms spf=permerror on 100% of volume). Compounding this, MailRelay Pro is not DKIM-signing outbound mail at all (the pipeline's dkim key list is empty), so there is no second authentication path for DMARC to rely on — the same report shows dkim=fail across the board. Because the envelope-from is already aligned with the From domain, once SPF is trimmed back under the lookup limit and DKIM signing is turned on, DMARC will pass again and mail should stop being junked at Microsoft.",
+  "actions": [
+    {"action":"set_txt","name":"trailforge.example","values":["v=spf1 include:mailrelay-pro.example ~all"]},
+    {"action":"enable_dkim_signing","domain":"trailforge.example","selector":"mrp1"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0265 · input tokens: 2 · output tokens: 2237 · duration: 26s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[]</pre></div>

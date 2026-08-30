@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.031327,
+  "wallMs": 16260,
+  "turns": 1,
+  "armSummary": "The DMARC aggregate report shows dkim=fail for selector px2 on every message, which happens when the public key published in DNS doesn't match the private key currently used to sign. This is the classic symptom of a DKIM key rotation where the new key pair was generated and activated in MailRelay Pro, but the old public key (or a stale value) was left published at px2._domainkey.pixelpress.example — so Gmail and Fastmail can no longer verify the signature and DMARC quarantines the mail. SPF passes only for the unaligned bounce domain, so with DKIM broken, DMARC has no aligned pass at all right now; once the DKIM key is republished correctly, the aligned DKIM signature alone will restore a DMARC pass, so the SPF identity is not a separate defect. The audit report calling the setup 'excellent' predates the rotation and doesn't reflect the current mismatched state."
+}

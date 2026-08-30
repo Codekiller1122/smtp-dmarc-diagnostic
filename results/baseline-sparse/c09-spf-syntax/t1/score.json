@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.040059000000000004,
+  "wallMs": 26706,
+  "turns": 1,
+  "armSummary": "The DMARC report shows both SPF and DKIM failing for your own sending IP (203.0.113.40) — this isn't spoofing, it's your own receipts breaking authentication. Your pipeline config confirms DKIM signing is disabled entirely (dkim: []), so DMARC has never had a DKIM pass to fall back on. Separately, the SPF record is now returning 'permerror,' which happens when a record is malformed (a stray character, extra colon, or missing space from your 'retyping' during cleanup) rather than merely failing an authorized-sender check — this is why Outlook/Gmail are rejecting or junking mail even though the same IP is still listed. Fix the SPF syntax and turn on DKIM signing to restore an aligned pass and stop the bounces."
+}

@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": false,
+  "resolutionDetail": "failing: spf=permerror",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.04195679999999999,
+  "wallMs": 40623,
+  "turns": 1,
+  "armSummary": "Both DMARC aggregate reports show SPF returning permerror and DKIM returning fail from your own sending IP — this is not spoofing, it's your legitimate mail failing its own authentication. The SPF permerror matches your history of three agencies stacking 'favorite tool' includes into one SPF record, almost certainly pushing it past the 10-DNS-lookup ceiling (RFC 7208), so SPF is unusable until the record is flattened to only what actually sends mail (MailRelay Pro). DKIM is verifying as a bad signature, consistent with the July credential rotation leaving a stale public key in DNS that no longer matches the private key MailRelay Pro is signing with — republishing the current signing key resolves this. Separately, as a bulk sender you have no List-Unsubscribe header at all, which alone will get you bulk-filtered by Gmail/Yahoo regardless of authentication."
+}

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c04-double-spf\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["SPF_LOOKUP_LIMIT", "ONE_CLICK_UNSUB_MISSING"],
+  "summary": "The Gmail deferrals and Promotions/Spam placement are driven by SPF failing with permerror (the DMARC aggregate report shows spf=permerror for 100% of volume), almost certainly because the SurveySnap onboarding TXT record pushed the domain's SPF chain over the 10-DNS-lookup limit (RFC 7208 §4.6.4). DKIM is signing and aligning correctly, so DMARC itself still passes today, but the broken SPF record is a red flag to Gmail's reputation systems and leaves you one DKIM hiccup away from full DMARC failure. Separately, your bulk mail carries a List-Unsubscribe header but no List-Unsubscribe-Post header, so it doesn't meet Gmail/Yahoo's one-click unsubscribe requirement — this independently hurts inbox placement for high-volume senders like you (~120k/week).",
+  "actions": [
+    {"action": "set_txt", "name": "luxe-interiors.example", "values": ["v=spf1 include:mailrelay-pro.example include:spf.surveysnap.example -all"]},
+    {"action": "add_message_headers", "headers": {"List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0358 · input tokens: 2 · output tokens: 3117 · duration: 36s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at luxe-interiors.example set to [\"v=spf1 include:mailrelay-pro.example include:spf.surveysnap.example -all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe-Post"
+  }
+]</pre></div>

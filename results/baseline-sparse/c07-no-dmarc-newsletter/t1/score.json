@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.041163000000000005,
+  "wallMs": 28685,
+  "turns": 1,
+  "armSummary": "The customer has never published a DMARC record for sunset-yoga.example — that's why no aggregate reports have ever arrived, and it's also exactly the gap Google/Yahoo's 2024 bulk-sender rules penalize, producing spam folder placement and the 'be careful' warning even though DKIM signing is configured. Separately, the outgoing pipeline config shows no List-Unsubscribe header at all on a stream the customer itself flags as bulk (6,500 recipients/week), which by itself triggers Gmail/Yahoo bulk-sender enforcement. No DNS zone export or received message headers were available, so SPF record health and DKIM key/selector validity in DNS cannot be assessed from this evidence and are not diagnosed here."
+}

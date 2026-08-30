@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.047817799999999994,
+  "wallMs": 48845,
+  "turns": 1,
+  "armSummary": "The DNS 'cleanup' broke the SPF TXT record — retyping mechanisms and 'fixing' spacing almost certainly introduced a malformed term (e.g., a missing space or garbled token), which makes SPF evaluate to permerror instead of pass; that's exactly the '550 SPF check failed - permanent error' bounce and the spf=permerror seen in the Outlook DMARC report. Independently, the sending pipeline has never DKIM-signed outgoing mail (dkim: [] in the pipeline config), so there is no fallback authentication method — once SPF broke, DMARC had nothing else to align on and every message now fails DMARC (dkim=fail, spf=fail) and lands in junk or bounces. Fix the SPF record's syntax and turn on DKIM signing so mail authenticates even if SPF has a future hiccup."
+}

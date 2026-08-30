@@ -1,0 +1,22 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [],
+  "tp": 0,
+  "fp": 0,
+  "fn": 2,
+  "precision": 0,
+  "recall": 0,
+  "f1": 0,
+  "resolved": false,
+  "resolutionDetail": "failing: dmarc=fail, spf=permerror, AUTH_ALIGNED_PASS",
+  "mutations": 0,
+  "trial": 3,
+  "costUsd": 0.026517799999999998,
+  "wallMs": 27395,
+  "turns": 1,
+  "armSummary": "UNPARSEABLE RESPONSE"
+}

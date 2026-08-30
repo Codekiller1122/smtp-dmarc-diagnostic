@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.022403000000000003,
+  "wallMs": 21742,
+  "turns": 1,
+  "armSummary": "Gmail is authenticating your mail against the DMARC policy and failing both checks: SPF passes only for the ESP's own bounce domain (bounce.mailrelay-pro.example), which is never aligned with your From domain, and DKIM comes back 'neutral' because the agency's DNS change did not actually publish a usable TXT record at bb1._domainkey.bloom-botanicals.example — the selector the ESP is signing with has no key visible in DNS. Since DKIM is your aligned-by-design authentication path, this single missing/incorrect DNS record is the root cause of DMARC failing and mail being quarantined into spam. Once the correct public key is published at that selector, DKIM will align and pass, resolving the DMARC failure regardless of the bounce-domain SPF situation."
+}

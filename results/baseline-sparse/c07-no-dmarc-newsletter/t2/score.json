@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.029033800000000002,
+  "wallMs": 28683,
+  "turns": 1,
+  "armSummary": "The customer has no DMARC record at all — confirmed by the fact that they've never received aggregate reports, which only arrive when a rua= tag exists in a published DMARC policy. This means Gmail/Yahoo cannot verify alignment for a domain sending 6,500 msgs/week, triggering the 'be careful' banner and spam foldering under their 2024 bulk-sender rules. Separately, the pipeline sends no List-Unsubscribe header at all, which by itself violates the same Gmail/Yahoo bulk-sender requirements and compounds the spam placement. Both are configuration gaps unrelated to any DNS change the customer might have made — they simply never met the new 2024 requirements, which is why nothing 'broke' on their end but enforcement caught up in February."
+}

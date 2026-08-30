@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 3,
+  "costUsd": 0.0457416,
+  "wallMs": 51572,
+  "turns": 1,
+  "armSummary": "The sending pipeline is properly configured: DKIM signs correctly with a key that matches what's published in DNS, and the DMARC aggregate report confirms that even for the small slice of mail (IP 203.0.113.77) that shows an SPF softfail, DKIM still passes and is aligned, so DMARC evaluates to a pass with disposition 'none' — the domain is not being flagged by DMARC policy. This 42-message SPF-softfail bucket matches exactly the scenario described: the AP manager's mail is being relayed through her employer's old alumni-association forwarding server before reaching her personal mailbox, which naturally breaks SPF (the forwarding IP isn't in Papertrail's SPF record) but leaves the DKIM signature and body intact, so DMARC still passes. The 'could not be verified' banner she's seeing is a known artifact of mailbox providers being unable to fully trust a forwarding hop lacking ARC sealing, not a defect in Papertrail's authentication setup — no other client is affected because no other client is forwarding through that legacy relay."
+}

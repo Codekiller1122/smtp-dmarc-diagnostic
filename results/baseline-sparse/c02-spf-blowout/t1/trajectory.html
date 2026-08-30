@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c02-spf-blowout\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_MISSING"],
+  "summary": "The SPF record has accumulated an `include:` mechanism from every vendor added over two years (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro) without ever removing unused ones, pushing the total DNS lookup count past RFC 7208's 10-lookup ceiling — this is exactly why Microsoft reports `spf=permerror` (a PermError is treated as a hard fail, not neutral) and why the message went to junk. Because DKIM was never turned on for the sending pipeline, there is no second authentication path to fall back on, so DMARC has nothing to pass on and the mail is completely unauthenticated at Microsoft even though `p=none` means it isn't outright rejected yet. Fix requires flattening/pruning the SPF record to only the services that actually send as trailforge.example, and finally enabling DKIM signing on the MailRelay Pro pipeline.",
+  "actions": [
+    {"action":"set_txt","name":"trailforge.example","values":["v=spf1 include:spf.mailrelay-pro.example -all"]},
+    {"action":"enable_dkim_signing","domain":"trailforge.example","selector":"mailrelay"}
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0377 · input tokens: 2 · output tokens: 1994 · duration: 24s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at trailforge.example set to [\"v=spf1 include:spf.mailrelay-pro.example -all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=trailforge.example s=mailrelay; public key published at mailrelay._domainkey.trailforge.example"
+  }
+]</pre></div>

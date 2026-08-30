@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.036624,
+  "wallMs": 21850,
+  "turns": 1,
+  "armSummary": "MailRelay is signing outbound mail with selector bb1 for bloom-botanicals.example, but Google's DMARC report shows dkim=neutral (no key) for that exact domain/selector — meaning the TXT record at bb1._domainkey.bloom-botanicals.example was never correctly published (or was published under the wrong name) when the agency added it Friday. Because DKIM can't verify, and the envelope-from (bounce.mailrelay-pro.example) is never in alignment with the From domain, DMARC fails and Gmail quarantines the mail per the p=quarantine policy. Publishing the exact public key MailRelay is currently signing with at the bb1 selector will restore an aligned DKIM pass and fix the spam placement; no other part of the pipeline (SPF, DMARC policy, unsubscribe headers) shows a defect."
+}

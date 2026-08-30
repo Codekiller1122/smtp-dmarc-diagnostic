@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.029683,
+  "wallMs": 28625,
+  "turns": 1,
+  "armSummary": "Gmail's DMARC report shows DKIM verifying as 'neutral' (no key found) for selector bb1 on bloom-botanicals.example, meaning the DNS TXT record the agency believes it published either isn't at the right name, has a syntax issue, or was never actually created — the ESP is signing correctly, but DNS lookups for the public key fail. Because your envelope sender uses MailRelay's own bounce domain (unaligned for DMARC by design, as is normal for ESPs), DKIM alignment is your only path to a DMARC pass, and with DKIM failing, DMARC evaluates to fail and your p=quarantine policy sends every campaign straight to spam. Republishing the exact public key the ESP is currently signing with at bb1._domainkey.bloom-botanicals.example will restore an aligned DKIM pass and resolve delivery to the inbox."
+}

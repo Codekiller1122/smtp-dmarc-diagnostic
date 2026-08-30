@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c12-agency-pileup\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_KEY_MISMATCH", "LIST_UNSUB_MISSING"],
+  "summary": "Both Google and Yahoo report DKIM 'fail' and SPF 'permerror' for mail sent from your own MailRelay Pro IP with your own selector (vm1) — this is genuine mail, not spoofing, being rejected by your own broken authentication. SPF is permerror because years of agency-added includes (for services you've since cancelled) have pushed the record past the 10-DNS-lookup limit, so it can never evaluate. DKIM is failing because the credential rotation your last agency performed in July likely regenerated the signing key without republishing the matching public key at vm1._domainkey.velvetmode.example, so DNS still holds the old key. Because your envelope MAIL FROM and DKIM d= are both already the aligned velvetmode.example domain, fixing these two authentication mechanisms will restore DMARC alignment and pull mail out of spam — but you're also missing List-Unsubscribe headers entirely, which Gmail/Yahoo require for bulk senders and can independently cause folder placement/blocking.",
+  "actions": [
+    {"action":"set_txt","name":"velvetmode.example","values":["v=spf1 include:_spf.mailrelay-pro.example ~all"]},
+    {"action":"publish_pipeline_dkim_key","domain":"velvetmode.example","selector":"vm1"},
+    {"action":"add_message_headers","headers":{"List-Unsubscribe":"&lt;mailto:unsubscribe@velvetmode.example&gt;, &lt;https://velvetmode.example/unsubscribe&gt;","List-Unsubscribe-Post":"List-Unsubscribe=One-Click"}}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0440 · input tokens: 2 · output tokens: 3881 · duration: 42s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at velvetmode.example set to [\"v=spf1 include:_spf.mailrelay-pro.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "published the pipeline's current public key at vm1._domainkey.velvetmode.example"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post"
+  }
+]</pre></div>

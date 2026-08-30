@@ -1,0 +1,25 @@
+{
+  "caseId": "c03-esp-alignment",
+  "gold": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0253026,
+  "wallMs": 25050,
+  "turns": 1,
+  "armSummary": "Both SPF and DKIM are technically passing (as MailRelay's dashboard reports), but neither identifier is aligned with the From: domain novapay.example — SPF's Return-Path is bounces@bounce.mailrelay-pro.example and the DKIM signature is d=mailrelay-pro.example, both belonging to the ESP rather than NovaPay. Since DMARC (aspf=r, adkim=r, p=quarantine) requires strict alignment and neither mechanism aligns, Google and Yahoo correctly report DMARC fail and quarantine the mail even though the underlying SPF/DKIM checks pass. The fix is to make at least one authenticated identity align with novapay.example, ideally both, by using a NovaPay-owned bounce subdomain and DKIM-signing as novapay.example instead of the ESP's own domain."
+}

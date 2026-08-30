@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-sparse\c03-esp-alignment\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DMARC_ALIGNMENT_SPF", "DMARC_ALIGNMENT_DKIM"],
+  "summary": "SPF and DKIM are indeed passing, but neither identity is aligned with the visible From domain (novapay.example): the envelope sender is bounces@bounce.mailrelay-pro.example and the DKIM signature is d=mailrelay-pro.example, so DMARC's alignment check fails even though the underlying SPF/DKIM checks pass — this is exactly what the Google/Yahoo aggregate reports show (dkim=pass/spf=pass at policy_evaluated but header_from mismatched, disposition=quarantine). Because both authentication identities are unaligned by MailRelay's default configuration, DMARC has no passing identity to rely on and the DMARC policy (p=quarantine) is being enforced. Fix requires making at least one identity align with novapay.example: use a custom/branded MAIL FROM subdomain of novapay.example with proper SPF, and/or have MailRelay DKIM-sign as d=novapay.example.",
+  "actions": [
+    {"action": "set_mail_from", "address": "bounces@notify.novapay.example"},
+    {"action": "set_txt", "name": "notify.novapay.example", "values": ["v=spf1 ip4:198.51.100.10 -all"]},
+    {"action": "enable_dkim_signing", "domain": "novapay.example", "selector": "mrp2026"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0252 · input tokens: 2 · output tokens: 1993 · duration: 25s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "envelope MAIL FROM set to bounces@notify.novapay.example"
+  },
+  {
+    "ok": true,
+    "detail": "TXT at notify.novapay.example set to [\"v=spf1 ip4:198.51.100.10 -all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=novapay.example s=mrp2026; public key published at mrp2026._domainkey.novapay.example"
+  }
+]</pre></div>

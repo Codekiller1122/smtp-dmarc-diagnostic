@@ -21,9 +21,10 @@ year, Gmail members say everything from us goes to spam; a few say they see a
 
 We set all this up in 2021 and haven't touched DNS since — it worked for years,
 which is why I'm confused. A friend who "does IT" said something about Google
-changing rules for bulk senders but couldn't tell me what specifically we're
-missing. Attached the DNS export, one of our announcement emails as a member
-received it, and a report XML that arrived at our postmaster address.
+changing rules for bulk senders and asked to see our "DMARC weekly reports" —
+we've never received anything like that, so I have nothing to show him.
+Attached the DNS export and one of our announcement emails as a member
+received it.
 `,
     zone: {
       ...espZone,
@@ -41,33 +42,10 @@ received it, and a report XML that arrived at our postmaster address.
       dkim: [{ domain: 'sunset-yoga.example', selector: 'sy1', keyFile: keyFile('sy1') }],
       bulk: true,
     },
-    dmarcReports: [
-      {
-        filename: 'google-2026-08-08.xml',
-        org: 'google.com',
-        email: 'noreply-dmarc-support@google.com',
-        reportId: '2210394857612093847',
-        domain: 'sunset-yoga.example',
-        p: 'none',
-        beginIso: AUG(8),
-        endIso: AUG(9),
-        rows: [
-          {
-            sourceIp: ESP1_IP,
-            count: 6180,
-            disposition: 'none',
-            dkim: 'pass',
-            spf: 'pass',
-            headerFrom: 'sunset-yoga.example',
-            authDkim: [{ domain: 'sunset-yoga.example', selector: 'sy1', result: 'pass' }],
-            authSpf: [{ domain: 'sunset-yoga.example', result: 'pass' }],
-          },
-        ],
-      },
-    ],
+    dmarcReports: [],
     defects: ['DMARC_MISSING', 'LIST_UNSUB_MISSING'],
     explanation:
-      'SPF and DKIM both pass and align — the 2021 setup was fine for 2021. But the Google/Yahoo bulk-sender requirements (enforced from February 2024 onward) additionally require a DMARC record (at least p=none) and one-click unsubscribe headers for bulk senders. This domain publishes no _dmarc record and the mail carries no List-Unsubscribe headers at all. Fix: publish a DMARC record and add RFC 8058 unsubscribe headers.',
+      'SPF and DKIM both pass and align — the 2021 setup was fine for 2021. But the Google/Yahoo bulk-sender requirements (enforced from February 2024 onward) additionally require a DMARC record (at least p=none) and one-click unsubscribe headers for bulk senders. This domain publishes no _dmarc record (which is also why the sender has never received a single aggregate report — there is no rua address for receivers to send them to) and the mail carries no List-Unsubscribe headers at all. Fix: publish a DMARC record and add RFC 8058 unsubscribe headers.',
     fixedZone: {
       ...espZone,
       'sunset-yoga.example': { TXT: ['v=spf1 include:_spf.mailrelay-pro.example ~all'] },

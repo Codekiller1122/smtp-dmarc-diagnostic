@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { generateKeyPairSync } from 'node:crypto';
 import { join } from 'node:path';
 import { runCheckSuite } from '../lab/check-suite.js';
@@ -203,6 +203,7 @@ function dmarcPolicyOf(zone: ZoneFile, fromDomain: string): string | null {
 
 export async function buildCase(rootDir: string, spec: CaseSpec): Promise<string[]> {
   const caseDir = join(rootDir, spec.id);
+  rmSync(join(caseDir, 'dmarc-reports'), { recursive: true, force: true });
   mkdirSync(join(caseDir, 'dmarc-reports'), { recursive: true });
   mkdirSync(join(caseDir, 'expected'), { recursive: true });
   ensureKeys(caseDir, spec.keys);

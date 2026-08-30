@@ -102,10 +102,32 @@ value). Two systematic issues, both mine:
 N, the first eval run's job is to debug the eval; treating my own answer keys
 as infallible would have shipped a rigged-looking comparison.
 
-## 5. Baseline v2 — the pre-registered comparison target
+## 5. Baseline v2 results — and one more fixture impossibility
 
-**Evidence:** `runs/baseline-v2/summary.json` — _results recorded verbatim when
-the run lands._
+**Evidence:** `runs/baseline-v2/summary.json` — micro-P **1.000**, micro-R
+0.850, **micro-F1 0.919**, resolution 89% (32/36), $1.43, ~33s/run. The
+taxonomy fix eliminated over-flagging entirely (precision 0.862 → 1.000).
+Remaining failures: partial recall on two multi-defect cases, one empty
+response (c06 t1 — second unparseable one-shot in 72 trials), and a consistent
+3/3 miss of `DMARC_MISSING` on c07.
+
+**What the c07 transcripts exposed:** my fixture, not the model. c07 shipped a
+DMARC aggregate report for a domain that publishes NO DMARC record — impossible
+(reports are mailed to the record's `rua=` address; no record, no reports) —
+and the report's `policy_published` block actively told both arms a `p=none`
+record existed. The baseline believed my forged evidence over the zone file.
+In reality the ABSENCE of aggregate reports is the telltale.
+
+**Decision:** removed c07's report (the ticket now says they've never received
+one); case builder now cleans stale report files. Re-ran the full baseline a
+final time as `baseline-v3` — the canonical pre-registered target — still
+before the agent's first full run (only three single-case machinery probes had
+executed: `runs/agent-probe*`, scoring 3/3 perfect).
+
+## 6. Baseline v3 — canonical pre-registered comparison target
+
+**Evidence:** `runs/baseline-v3/summary.json` — _recorded verbatim when the run
+lands._
 
 ---
 

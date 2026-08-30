@@ -29,9 +29,10 @@ Report your result as a JSON object with exactly these fields:
 /** Concatenates the evidence pack the customer handed over. */
 export function buildEvidenceBundle(evidenceDir: string): string {
   const read = (f: string) => readFileSync(join(evidenceDir, f), 'utf8');
-  const reports = readdirSync(join(evidenceDir, 'dmarc-reports'))
-    .map(f => `--- dmarc-reports/${f} ---\n${read(join('dmarc-reports', f))}`)
-    .join('\n');
+  const reportFiles = readdirSync(join(evidenceDir, 'dmarc-reports'));
+  const reports = reportFiles.length
+    ? reportFiles.map(f => `--- dmarc-reports/${f} ---\n${read(join('dmarc-reports', f))}`).join('\n')
+    : '(the customer has no DMARC aggregate reports to provide)';
   return [
     `=== TICKET (the customer's complaint) ===\n${read('ticket.md')}`,
     `=== DNS ZONE EXPORT (dns-zone.json) ===\n${read('dns-zone.json')}`,

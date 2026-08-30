@@ -1,12 +1,5 @@
 Delivered-To: customer@recipient-corp.example
 Received: from mail.gearbox-parts.example (mail.gearbox-parts.example [203.0.113.40]) by mx.recipient-corp.example with ESMTPS id c09-spf-syntax-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4)
- client-ip=203.0.113.40;
-Authentication-Results: mx.recipient-corp.example;
- dkim=none (message not signed);
- spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4)
- smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example;
- dmarc=fail (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example
 From: Gearbox Parts <receipts@gearbox-parts.example>
 To: customer@recipient-corp.example
 Subject: Receipt for order GBP-20481

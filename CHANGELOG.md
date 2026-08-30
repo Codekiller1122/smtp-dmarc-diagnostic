@@ -67,10 +67,45 @@ target is fixed in git history and cannot drift to flatter the agent. (The
 agent arm's initial scaffold was committed alongside, but never executed or
 tuned before these numbers landed.)
 
-**Evidence:** `runs/baseline-prereg/summary.json` — _results pending, will be
-recorded here verbatim._
+**Evidence:** `runs/baseline-prereg/summary.json` — micro-P 0.862, micro-R
+0.933, **micro-F1 0.896**, resolution 94% (34/36 trials), $1.35 total, ~33s/run.
+Notable: c12 trial 1 returned an unparseable response (F1 0, unresolved) — the
+one-shot pattern has no retry path; 35/36 parse reliability is itself a finding.
 
-**Decision:** _pending._
+**Decision:** superseded by entry 4 — reading the failure transcripts exposed
+two defects in the TASK SPEC, not the model.
+
+## 4. The first baseline run was diagnosing my eval, not just the cases
+
+**What/why:** Read all 36 baseline transcripts (scores are never taken at face
+value). Two systematic issues, both mine:
+
+1. **Taxonomy ambiguity.** The baseline "over-flagged" `DMARC_ALIGNMENT_SPF` on
+   c01/c05/c08 in 9/9 trials — but that was a *defensible literal reading* of my
+   taxonomy: SPF genuinely doesn't align in those cases (normal ESP
+   bounce-domain pattern); it just isn't load-bearing once the real defect is
+   fixed. Penalizing a correct reading of an ambiguous spec is a grader bug.
+   Fixed by making the alignment codes explicitly load-bearing-only, for both
+   arms.
+2. **Evidence leakage.** `headers.txt` included the receiving MTA's
+   `Authentication-Results` — the diagnosis pre-computed. Unrealistic for the
+   target user (spam-folder victims get no bounces and no receiving-side
+   verdicts) and it nullified measurement-as-a-skill. Removed; the sample is now
+   the raw signed message plus delivery trace, which a customer can actually
+   produce.
+
+**Evidence:** commit history (this commit); superseded run preserved intact at
+`runs/baseline-prereg/`.
+
+**Decision:** re-froze the task spec and re-ran the baseline from scratch as
+`baseline-v2` — still before the agent's first execution. Lesson: with a small
+N, the first eval run's job is to debug the eval; treating my own answer keys
+as infallible would have shipped a rigged-looking comparison.
+
+## 5. Baseline v2 — the pre-registered comparison target
+
+**Evidence:** `runs/baseline-v2/summary.json` — _results recorded verbatim when
+the run lands._
 
 ---
 

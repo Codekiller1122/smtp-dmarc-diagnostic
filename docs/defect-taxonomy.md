@@ -15,8 +15,8 @@ explanation, the correct diagnosis is the single code `NONE`.
 | `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
 | `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
 | `DMARC_MISSING` | No DMARC record is published for the From domain. |
-| `DMARC_ALIGNMENT_SPF` | SPF passes only for an unaligned domain (e.g. the ESP's bounce domain), contributing nothing to DMARC. |
-| `DMARC_ALIGNMENT_DKIM` | DKIM passes only for an unaligned signing domain (e.g. the ESP's domain), contributing nothing to DMARC. |
+| `DMARC_ALIGNMENT_SPF` | SPF passes only for an unaligned domain (e.g. the ESP's bounce domain) AND this gap is load-bearing: no aligned mechanism passes (or would pass once the other reported defects are fixed), so the misalignment itself keeps DMARC failing. Do NOT report for the normal ESP bounce-domain pattern when an aligned DKIM signature passes or will pass after the reported fixes. |
+| `DMARC_ALIGNMENT_DKIM` | DKIM passes only for an unaligned signing domain (e.g. the ESP's domain) AND this gap is load-bearing for DMARC (see above). Do NOT report unaligned-but-passing DKIM as a defect when another aligned mechanism carries DMARC. |
 | `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
 | `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
 | `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |

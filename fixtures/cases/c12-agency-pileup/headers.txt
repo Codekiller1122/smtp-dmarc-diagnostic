@@ -1,12 +1,5 @@
 Delivered-To: customer@recipient-corp.example
 Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c12-agency-pileup-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)
- client-ip=198.51.100.10;
-Authentication-Results: mx.recipient-corp.example;
- dkim=fail (bad signature) header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc;
- spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)
- smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example;
- dmarc=fail (p=NONE) header.from=velvetmode.example header.d=velvetmode.example
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=velvetmode.example;
  h=Content-Type: MIME-Version: Message-ID: Date: Subject: To: From;
  q=dns/txt; s=vm1; t=1786788000;

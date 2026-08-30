@@ -1,12 +1,5 @@
 Delivered-To: customer@recipient-corp.example
 Received: from mail.meridian-bank.example (mail.meridian-bank.example [203.0.113.20]) by mx.recipient-corp.example with ESMTPS id c06-p-none-spoofing-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)
- client-ip=203.0.113.20;
-Authentication-Results: mx.recipient-corp.example;
- dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv;
- spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)
- smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example;
- dmarc=pass (p=NONE) header.from=meridian-bank.example header.d=meridian-bank.example
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=meridian-bank.example; h=Content-Type: MIME-Version: Message-ID: Date:
  Subject: To: From; q=dns/txt; s=mb1; t=1786788000;

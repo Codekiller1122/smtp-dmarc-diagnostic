@@ -1,12 +1,5 @@
 Delivered-To: customer@recipient-corp.example
 Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c02-spf-blowout-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests)
- client-ip=198.51.100.10;
-Authentication-Results: mx.recipient-corp.example;
- dkim=none (message not signed);
- spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of orders@trailforge.example: Too many DNS requests)
- smtp.mailfrom=orders@trailforge.example smtp.helo=mta1.mailrelay-pro.example;
- dmarc=fail (p=NONE) header.from=trailforge.example header.d=trailforge.example
 From: TrailForge Orders <orders@trailforge.example>
 To: customer@recipient-corp.example
 Subject: Your TrailForge order #48122 has shipped

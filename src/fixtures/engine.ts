@@ -173,15 +173,23 @@ function ensureKeys(caseDir: string, names: string[]): void {
   }
 }
 
-/** Renders the "show original" capture a user would paste from their mailbox. */
+/**
+ * Renders the raw-message capture a customer can realistically produce: the
+ * delivery trace and full source, WITHOUT the receiving MTA's
+ * Authentication-Results. Spam-folder victims have no receiving-side verdicts
+ * (nothing bounces) — computing verdicts is the diagnostician's job, which is
+ * exactly the skill under evaluation.
+ */
 async function renderReceivedSample(caseDir: string, spec: CaseSpec): Promise<string> {
   const zone = loadZone(join(caseDir, 'zone.json'));
   const scenario = loadScenario(caseDir);
   const resolver = createResolver(zone);
   const message = await composeMessage(scenario, spec.id);
-  const verdict = await authenticateMessage(message, scenario, resolver);
+  // Compose+authenticate is still exercised here so fixture generation fails
+  // loudly if a case's pipeline is inconsistent.
+  await authenticateMessage(message, scenario, resolver);
   const received = `Received: from ${scenario.helo} (${scenario.helo} [${scenario.ip}]) by ${LAB_MTA} with ESMTPS id ${spec.id}-0001; ${LAB_DATE.toUTCString()}`;
-  return [`Delivered-To: ${scenario.to}`, received, verdict.authenticationResults.trim(), message].join('\n') + '\n';
+  return [`Delivered-To: ${scenario.to}`, received, message].join('\n') + '\n';
 }
 
 const POLICY_RANK: Record<string, number> = { none: 0, quarantine: 1, reject: 2 };

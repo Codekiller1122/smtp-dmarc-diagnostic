@@ -1,12 +1,5 @@
 Delivered-To: user@recipient-corp.example
 Received: from mta.blastwave.example (mta.blastwave.example [198.51.100.77]) by mx.recipient-corp.example with ESMTPS id c10-esp-migration-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)
- client-ip=198.51.100.77;
-Authentication-Results: mx.recipient-corp.example;
- dkim=pass header.i=@blastwave.example header.s=bw1 header.a=rsa-sha256 header.b="5Iv3V/PS";
- spf=softfail (mx.recipient-corp.example: domain of transitioning updates@fernwave.example does not designate 198.51.100.77 as permitted sender)
- smtp.mailfrom=updates@fernwave.example smtp.helo=mta.blastwave.example;
- dmarc=fail (p=QUARANTINE) header.from=fernwave.example header.d=fernwave.example
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blastwave.example;
  h=List-Unsubscribe: Content-Type: MIME-Version: Message-ID: Date: Subject:
  To: From; q=dns/txt; s=bw1; t=1786788000;

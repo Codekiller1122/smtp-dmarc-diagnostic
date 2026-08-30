@@ -1,12 +1,5 @@
 Delivered-To: customer@recipient-corp.example
 Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c04-double-spf-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found
- for luxe-interiors.example) client-ip=198.51.100.10;
-Authentication-Results: mx.recipient-corp.example;
- dkim=pass header.i=@luxe-interiors.example header.s=li1 header.a=rsa-sha256 header.b=RVAibcyK;
- spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of campaigns@luxe-interiors.example: multiple SPF records found for
- luxe-interiors.example) smtp.mailfrom=campaigns@luxe-interiors.example smtp.helo=mta1.mailrelay-pro.example;
- dmarc=pass (p=NONE) header.from=luxe-interiors.example header.d=luxe-interiors.example
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=luxe-interiors.example; h=List-Unsubscribe: Content-Type: MIME-Version:
  Message-ID: Date: Subject: To: From; q=dns/txt; s=li1; t=1786788000;

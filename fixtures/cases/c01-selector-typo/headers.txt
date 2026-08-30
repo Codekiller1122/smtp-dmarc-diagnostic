@@ -1,12 +1,5 @@
 Delivered-To: customer@recipient-corp.example
 Received: from mta1.mailrelay-pro.example (mta1.mailrelay-pro.example [198.51.100.10]) by mx.recipient-corp.example with ESMTPS id c01-selector-typo-0001; Sat, 15 Aug 2026 10:00:00 GMT
-Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
- client-ip=198.51.100.10;
-Authentication-Results: mx.recipient-corp.example;
- dkim=neutral (no key) header.i=@bloom-botanicals.example header.s=bb1 header.a=rsa-sha256 header.b=fYTBDYzi;
- spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)
- smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;
- dmarc=fail (p=QUARANTINE) header.from=bloom-botanicals.example header.d=bloom-botanicals.example
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=bloom-botanicals.example; h=List-Unsubscribe: Content-Type:
  MIME-Version: Message-ID: Date: Subject: To: From; q=dns/txt; s=bb1;

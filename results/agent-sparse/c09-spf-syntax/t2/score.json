@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.8466965999999998,
+  "wallMs": 328026,
+  "turns": 48,
+  "armSummary": "The SPF record had a typo in it somewhere."
+}

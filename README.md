@@ -85,7 +85,54 @@ right answer is `NONE` (forwarding breaks SPF while DMARC still passes).
 - **Baseline:** the same model, same evidence, same action vocabulary, same scorer — but one direct prompt, no tools, no iteration. The "paste it all into an AI chat" workflow.
 - **k=3 trials per arm**; paired per-case comparison; the eval harness itself is validated by an `oracle` arm that replays reference answers and must score 12/12.
 
-**Results:** _pending — filled from `runs/` summaries._
+### Results (canonical runs in `results/`, 3 trials per case, claude-sonnet-5)
+
+Two evidence tiers, same cases, same answer keys, same scorer:
+
+| | Baseline (one prompt) | Agent | Change |
+|---|---|---|---|
+| **Full evidence** — diagnosis micro-F1 | 1.000 | 1.000 | tie at ceiling |
+| **Full evidence** — verified resolution | 97% (one zero-action output) | **100%** | +3pp |
+| **Sparse evidence** — diagnosis micro-F1 | 0.915 | **0.992** | +0.076 |
+| **Sparse evidence** — verified resolution | **69%** (25/36) | **100%** (36/36) | **+31pp** |
+| Sparse trap case (healthy config) | fooled once (modified it) | 3/3 correct `NONE`, zero changes | — |
+| Cost per case | ~$0.035 | ~$0.21–0.25 | ~6× |
+| Wall time per case | ~31s | ~94–103s | ~3× |
+
+Per-case paired flip tables: [docs/comparison-full.md](docs/comparison-full.md) ·
+[docs/comparison-sparse.md](docs/comparison-sparse.md). On the sparse tier,
+**six cases flip fail→pass and none flip down**.
+
+The two tiers tell one story. Given complete, clean evidence, a frontier-model
+one-shot *reads* as well as the agent — we measured our own baseline to a
+perfect diagnosis score (after fixing three spec bugs our eval-driven loop
+caught; see the [changelog](CHANGELOG.md)). Strip the evidence to what a real
+customer can produce, and the baseline keeps *sounding* right (F1 0.915) while
+its unverified fixes stop working (69%) and it once "repaired" a healthy
+system. The agent holds diagnosis at 0.992 and fixes 36/36 — because it can
+acquire what it wasn't given (query DNS, send test mail, read verdicts) and
+never reports a fix it hasn't watched turn green.
+
+### Main failure mode observed
+
+Under-reporting coexisting defects on multi-defect cases: one sparse-tier trial
+(c10 t3) reported the SPF defect but missed the co-occurring unaligned-DKIM
+defect (still fixed everything — the completeness rule usually, not always,
+catches it). The baseline's characteristic failure is different in kind:
+**plausible advice that nothing checks** — zero-action outputs, invented fix
+values, and one confident repair of a system that wasn't broken.
+
+### Hot take
+
+**The baseline you should fear most is the one your own eval improvements keep
+making stronger.** Three of our "agent iterations" turned out to be eval-spec
+repairs — and every one of them raised the *baseline's* score (0.896 → 1.000),
+because both arms were correctly lawyering ambiguities we had written. Tool
+agents don't beat frontier models at reading; they beat them at **acting under
+missing information**. If your users hand you complete, pre-verified evidence,
+you don't need an agent — you need a prompt. Design agents (and their evals)
+for the evidence people actually have, and treat *plausible-but-unchecked
+advice* — not hallucination — as the failure mode to engineer against.
 
 ## Ground-rules compliance
 

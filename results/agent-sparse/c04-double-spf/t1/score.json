@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.174489,
+  "wallMs": 73732,
+  "turns": 17,
+  "armSummary": "Gmail's deferrals and spam placement were caused by two independent, coexisting defects: SurveySnap's onboarding published a second `v=spf1` TXT record at luxe-interiors.example instead of being merged into the existing one, which made SPF evaluate to permerror on every send; and legal's footer-only unsubscribe change left the List-Unsubscribe header present but without the RFC 8058 `List-Unsubscribe-Post` one-click header that Google/Yahoo require from bulk senders. DKIM was healthy throughout (aligned pass), which is why DMARC still passed overall — but the SPF break and missing one-click header are exactly the kind of signals that trigger Gmail's \"temporarily rate limited due to sender reputation\" deferrals and Promotions/spam foldering for bulk mail."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.17926740000000002,
+  "wallMs": 68846,
+  "turns": 20,
+  "armSummary": "SurveySnap's onboarding published a second standalone `v=spf1` TXT record at luxe-interiors.example instead of being merged into the existing one, so any receiver evaluating SPF sees two records and returns permerror (RFC 7208 §4.5) — this is what Gmail reports as \"temporarily rate limited due to sender reputation\" and is pushing mail to Promotions/Spam, even though the MailRelay-side DKIM signature (which the designer's DKIM-only test checked) was fine all along. Separately, legal's footer-only unsubscribe change left the List-Unsubscribe header itself in place but dropped RFC 8058 one-click support (no List-Unsubscribe-Post), which fails Google/Yahoo's bulk-sender requirement at ~120k sends/week. Both are now fixed and verified green."
+}

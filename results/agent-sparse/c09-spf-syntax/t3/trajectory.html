@@ -1,0 +1,382 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-sparse\c09-spf-syntax\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: "not delivered" bounces on order receipts after DNS cleanup
+2	
+3	**From:** Ray (owner, Gearbox Parts — auto-parts web shop)
+4	
+5	I did a DNS "cleanup" in our registrar panel two weeks ago — consolidated some
+6	records and retyped a few that had weird spacing. Since then, customers on
+7	Outlook and Gmail report our order receipts either bounce or go to junk. One
+8	bounce says "550 SPF check failed - permanent error".
+9	
+10	I've stared at the SPF record for an hour, it names our server IP and the backup
+11	mailer like before. We're a three-person shop, receipts only, maybe 200 emails a
+12	day, no marketing blasts. DNS export, a junked receipt, and the only report XML
+13	we get are attached. What did I break?
+14	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "receipts@gearbox-parts.example",
+3	  "from": "Gearbox Parts &lt;receipts@gearbox-parts.example&gt;",
+4	  "to": "customer@recipient-corp.example",
+5	  "subject": "Receipt for order GBP-20481",
+6	  "body": "Thanks for your order!\nOrder GBP-20481: brake pads (front), qty 1 — $64.90.\nGearbox Parts\n",
+7	  "ip": "203.0.113.40",
+8	  "helo": "mail.gearbox-parts.example",
+9	  "bulk": false,
+10	  "dkim": []
+11	}
+12	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/**/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\dmarc-reports\microsoft-2026-08-12.xml
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "**/*"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/microsoft-2026-08-12.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;Outlook.com&lt;/org_name&gt;
+5	    &lt;email&gt;dmarcreport@microsoft.com&lt;/email&gt;
+6	    &lt;report_id&gt;a1c74b02-9931-44db-a2c0-gearbox&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786492800&lt;/begin&gt;
+9	      &lt;end&gt;1786579200&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;gearbox-parts.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;203.0.113.40&lt;/source_ip&gt;
+23	      &lt;count&gt;187&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;gearbox-parts.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;spf&gt;
+35	        &lt;domain&gt;gearbox-parts.example&lt;/domain&gt;
+36	        &lt;scope&gt;mfrom&lt;/scope&gt;
+37	        &lt;result&gt;permerror&lt;/result&gt;
+38	      &lt;/spf&gt;
+39	    &lt;/auth_results&gt;
+40	  &lt;/record&gt;
+41	&lt;/feedback&gt;
+42	</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>state\keys\gb1.private.pem
+state\keys\gb1.public.pem
+evidence\ticket.md
+state\scenario.json
+evidence\dmarc-reports\microsoft-2026-08-12.xml
+evidence\defect-taxonomy.md
+state\zone.json
+evidence\pipeline.json
+trajectory.jsonl</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__set_txt,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__set_mail_from,mcp__lab__add_message_headers,mcp__lab__remove_post_sign_append,mcp__lab__no_changes,mcp__lab__submit_diagnosis",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "gearbox-parts.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 ipv4:203.0.113.40 include:_spf.backupmailer.example ~all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "_dmarc.gearbox-parts.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DMARC1; p=none; rua=mailto:ray@gearbox-parts.example"
+  ]
+]</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "permerror",
+    "domain": "gearbox-parts.example",
+    "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4) smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "",
+      "selector": "",
+      "status": "none",
+      "aligned": false,
+      "info": "dkim=none (message not signed)"
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "none",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example"
+  },
+  "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4)\r\n client-ip=203.0.113.40;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=none (message not signed);\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4)\r\n smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example;\r\n dmarc=fail (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "permerror",
+      "domain": "gearbox-parts.example",
+      "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4) smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "",
+        "selector": "",
+        "status": "none",
+        "aligned": false,
+        "info": "dkim=none (message not signed)"
+      }
+    ],
+    "dmarc": {
+      "status": "fail",
+      "policy": "none",
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=fail (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example"
+    },
+    "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4)\r\n client-ip=203.0.113.40;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=none (message not signed);\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of receipts@gearbox-parts.example: Unknown mechanism ipv4)\r\n smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example;\r\n dmarc=fail (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": false,
+      "detail": "neither SPF nor DKIM passes in alignment with the From domain gearbox-parts.example (dmarc=fail)"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:gearbox-parts.example",
+      "ok": true,
+      "detail": "1 SPF record at gearbox-parts.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=fail",
+    "spf=permerror",
+    "AUTH_ALIGNED_PASS"
+  ]
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "gearbox-parts.example",
+  "values": [
+    "v=spf1 ip4:203.0.113.40 include:_spf.backupmailer.example ~all"
+  ]
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at gearbox-parts.example set to [\"v=spf1 ip4:203.0.113.40 include:_spf.backupmailer.example ~all\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__enable_dkim_signing</h3><pre>{
+  "domain": "gearbox-parts.example",
+  "selector": "s1"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "DKIM signing enabled for d=gearbox-parts.example s=s1; public key published at s1._domainkey.gearbox-parts.example",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "gearbox-parts.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of receipts@gearbox-parts.example designates 203.0.113.40 as permitted sender) smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "gearbox-parts.example",
+      "selector": "s1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@gearbox-parts.example header.s=s1 header.a=rsa-sha256 header.b=suiDrWSA"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "none",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of receipts@gearbox-parts.example designates 203.0.113.40 as permitted sender) client-ip=203.0.113.40;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@gearbox-parts.example header.s=s1 header.a=rsa-sha256 header.b=suiDrWSA;\r\n spf=pass (mx.recipient-corp.example: domain of receipts@gearbox-parts.example designates 203.0.113.40 as permitted sender)\r\n smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example;\r\n dmarc=pass (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "gearbox-parts.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of receipts@gearbox-parts.example designates 203.0.113.40 as permitted sender) smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "gearbox-parts.example",
+        "selector": "s1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@gearbox-parts.example header.s=s1 header.a=rsa-sha256 header.b=suiDrWSA"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "none",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of receipts@gearbox-parts.example designates 203.0.113.40 as permitted sender) client-ip=203.0.113.40;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@gearbox-parts.example header.s=s1 header.a=rsa-sha256 header.b=suiDrWSA;\r\n spf=pass (mx.recipient-corp.example: domain of receipts@gearbox-parts.example designates 203.0.113.40 as permitted sender)\r\n smtp.mailfrom=receipts@gearbox-parts.example smtp.helo=mail.gearbox-parts.example;\r\n dmarc=pass (p=NONE) header.from=gearbox-parts.example header.d=gearbox-parts.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for gearbox-parts.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:gearbox-parts.example",
+      "ok": true,
+      "detail": "1 SPF record at gearbox-parts.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "summary": "The DNS \"cleanup\" introduced a typo in the SPF record — \"ipv4:\" is not a valid SPF mechanism (the correct term is \"ip4:\") — which made every SPF check return a permanent parsing error (permerror), matching the \"550 SPF check failed - permanent error\" bounce. Separately, and independent of that typo, the sending pipeline was never configured to DKIM-sign outgoing mail at all, so with SPF broken there was no second authentication leg to fall back on and DMARC failed outright, sending mail to junk/bounce at Outlook and Gmail.",
+  "evidence": [
+    "dns_query on gearbox-parts.example TXT returned 'v=spf1 ipv4:203.0.113.40 include:_spf.backupmailer.example ~all' — 'ipv4' is an unknown/invalid mechanism name (RFC 7208 uses 'ip4').",
+    "send_test_mail (pre-fix) returned spf=permerror with info 'Unknown mechanism ipv4', reproducing the customer-reported 550 SPF failure; the attached Outlook DMARC aggregate report independently corroborates spf result=permerror for the same source IP 203.0.113.40.",
+    "evidence/pipeline.json shows \"dkim\": [] — no DKIM signing configured in the sending pipeline.",
+    "send_test_mail (pre-fix) returned dkim=none (message not signed), and consequently dmarc=fail (p=NONE) with alignedSpf=false, alignedDkim=false — no authenticated identity aligned with the From domain."
+  ],
+  "customerReport": "## What broke\n\nYour DNS cleanup two weeks ago introduced a typo in the SPF record: it now reads `ipv4:203.0.113.40` instead of the correct `ip4:203.0.113.40`. `ipv4` isn't a real SPF term, so every mailbox provider checking your SPF record hits a parsing error (`permerror`) instead of a pass — that's exactly the \"550 SPF check failed - permanent error\" bounce you saw. The IP and backup-mailer include were both still correctly named; only the mechanism keyword itself was mistyped, easy to miss at a glance.\n\nSeparately (and this was true before the cleanup too, as far as I can tell from your pipeline config): your outgoing mail was never DKIM-signed at all. With SPF broken, there was no second signal for Outlook/Gmail to fall back on, so DMARC evaluated to a hard fail on every message — which is why receipts were landing in junk or bouncing outright rather than just showing a warning.\n\n## What I verified\n\n- Queried your live SPF record and reproduced the exact failure by sending a test receipt through your pipeline: `spf=permerror ... Unknown mechanism ipv4`.\n- Your attached Outlook (Microsoft) DMARC aggregate report independently confirms the same thing from the real world: 187 of your messages in that reporting window show `spf=permerror` from your sending IP.\n- Confirmed no DKIM signature was present on the test message (`dkim=none, message not signed`), consistent with your pipeline config having no signing key set up.\n\n## What I changed\n\n1. Fixed the SPF record: `v=spf1 ip4:203.0.113.40 include:_spf.backupmailer.example ~all`.\n2. Enabled DKIM signing for `gearbox-parts.example` (selector `s1`) and published the public key in DNS.\n\n## Confirmed fixed\n\nRe-sent a test receipt after both changes: `spf=pass`, `dkim=pass` (aligned), `dmarc=pass`. Full check suite is now all-green.\n\n## What to watch\n\n- Nothing else needed for now — you're a low-volume, receipts-only sender, so none of Google/Yahoo's bulk-sender rules (List-Unsubscribe, etc.) apply to you.\n- Your DMARC policy is `p=none` (monitor-only), which is reasonable while you confirm the fix holds. Once a couple of weeks of aggregate reports look clean, consider moving to `p=quarantine` for stronger protection against spoofing — no urgency today."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause 1 — `SPF_SYNTAX_ERROR`:** The DNS "cleanup" retyped the SPF mechanism as `ipv4:203.0.113.40` instead of the valid `ip4:203.0.113.40`. That invalid term makes every SPF evaluation return `permerror` — exactly the "550 SPF check failed - permanent error" bounce reported, and independently corroborated by the Outlook DMARC aggregate report (187 messages, `spf=permerror`).
+
+**Root cause 2 — `DKIM_MISSING`:** The sending pipeline had no DKIM signing configured at all (`pipeline.json` → `"dkim": []`), confirmed by a test send returning `dkim=none (message not signed)`. With SPF broken, there was no fallback identity, so DMARC failed outright and mail landed in junk/bounced.
+
+**Fixes applied and verified:**
+1. Corrected the SPF record to `v=spf1 ip4:203.0.113.40 include:_spf.backupmailer.example ~all`.
+2. Enabled DKIM signing for `gearbox-parts.example` (selector `s1`) and published the key.
+3. Re-sent a test message: `spf=pass`, `dkim=pass` (aligned), `dmarc=pass`. `run_check_suite` now reports `allGreen: true`.
+
+No bulk-sender rules apply (low-volume receipts-only sender), and the DMARC aggregate report showed no evidence of active spoofing, so `p=none` is fine for now. Diagnosis submitted with both defects, the supporting evidence, and a customer-facing report.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 19 · cost: $0.1680 · input tokens: 18 · output tokens: 5917 · duration: 67s</p></div>

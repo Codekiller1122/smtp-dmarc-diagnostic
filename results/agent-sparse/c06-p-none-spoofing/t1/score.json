@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.6117732000000001,
+  "wallMs": 266475,
+  "turns": 36,
+  "armSummary": "SPF/DKIM/DMARC were already correctly configured for legitimate mail. The phishing reaching customers is unauthenticated mail forging the exact From address; DMARC was published as p=none (monitor only), so receivers delivered the forged mail instead of blocking it."
+}

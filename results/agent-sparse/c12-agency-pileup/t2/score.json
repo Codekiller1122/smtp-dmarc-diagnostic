@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.22509999999999997,
+  "wallMs": 100056,
+  "turns": 24,
+  "armSummary": "VelvetMode's mail was failing DMARC because of two independent authentication breaks plus a bulk-sender compliance gap: the SPF record had accumulated five agency includes that, once nested lookups were counted, totaled 11 DNS lookups (over RFC 7208's 10-lookup ceiling), so SPF returned permerror on every message; the DKIM selector \"vm1\" had a public key in DNS that no longer matched the private key the pipeline actually signs with (a leftover from the July credential rotation), so DKIM returned fail (bad signature); and outgoing mail carried no List-Unsubscribe header at all, which fails Gmail/Yahoo's bulk-sender requirement independent of authentication. All three combined to put nearly all mail in spam and trip MailRelay Pro's \"authentication degraded\" warning."
+}

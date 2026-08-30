@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.1746008,
+  "wallMs": 63777,
+  "turns": 18,
+  "armSummary": "Bloom Botanicals' newsletter mail was correctly signed by MailRelay Pro with selector \"bb1\", but the DKIM public key for that selector was never actually published in DNS — the agency's record never made it live, so bb1._domainkey.bloom-botanicals.example did not resolve. That made DKIM verify as \"neutral (no key)\", which in turn failed DMARC (since the envelope-from/SPF identity is the ESP's own unaligned bounce domain), pushing every campaign into quarantine/spam. Publishing the actual public key MailRelay signs with fixed both DKIM and DMARC."
+}

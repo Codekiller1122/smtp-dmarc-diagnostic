@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.1620164,
+  "wallMs": 59803,
+  "turns": 19,
+  "armSummary": "Meridian Bank's own sending pipeline authenticates correctly — SPF, DKIM, and DMARC all pass and are aligned for the legitimate 203.0.113.20 sender — so the IT provider was not wrong about that narrow check. The actual gap is that the published DMARC record used p=none, which only monitors and never instructs receivers to block failing mail; the DMARC aggregate reports show two unrelated IPs (192.0.2.66, 192.0.2.109) sending exact-domain mail as meridian-bank.example that fails both SPF and DKIM, and because policy was p=none every receiver delivered it anyway (disposition=none). That is the phishing customers forwarded in. Strengthening the policy to enforce is the fix, not touching SPF/DKIM which were already healthy."
+}

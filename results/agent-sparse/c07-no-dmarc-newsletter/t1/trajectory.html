@@ -1,0 +1,366 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-sparse\c07-no-dmarc-newsletter\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: class announcements stopped reaching Gmail members in February
+2	
+3	**From:** Amara (owner, Sunset Yoga Collective)
+4	
+5	We email class schedules and retreat announcements to about 6,500 members every
+6	week from our own domain through MailRelay Pro. Since some point in February this
+7	year, Gmail members say everything from us goes to spam; a few say they see a
+8	"be careful with this message" banner. Yahoo members too, more recently.
+9	
+10	We set all this up in 2021 and haven't touched DNS since — it worked for years,
+11	which is why I'm confused. A friend who "does IT" said something about Google
+12	changing rules for bulk senders and asked to see our "DMARC weekly reports" —
+13	we've never received anything like that, so I have nothing to show him.
+14	Attached the DNS export and one of our announcement emails as a member
+15	received it.
+16	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "schedule@sunset-yoga.example",
+3	  "from": "Sunset Yoga Collective &lt;schedule@sunset-yoga.example&gt;",
+4	  "to": "member@recipient-corp.example",
+5	  "subject": "This week at Sunset: sunrise flow is back 🌅",
+6	  "body": "Namaste!\nSunrise flow returns Tuesday 6:30am.\nFull schedule at sunset-yoga.example/schedule\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "sunset-yoga.example",
+12	      "selector": "sy1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm4dZoLkUbtUSBO3vgU8AcLVLVHZNgx5cfVozLxdMl7iIt3gzY8D2YBEyDp0ZXgD2hjr8EP5fEtZTML0V2pLensNWn0ZsVXp39BFSY3rUfFnP+uaUCZVrxE4dRUJBqbzi79ld4YYoU3LTufSLUJBhCes8B1vyP9KHzaT5EsReyP5TRhLPUZei90SDH+sN5Z5p9b/CGeTsQ+aXGhMcrH1eSFaW0jEmo36t1AgINfA3f/YapuqirwluRgaoQgbZxyFLLMLon4csB4wtInAhqUqznj2ztV/IMA3IiVAY2CvOY0Gb5/hfPb6TeHtTK0haoJImOPJv4NvV+s6EhCIAUy+9eQIDAQAB"
+14	    }
+15	  ],
+16	  "bulk": true
+17	}
+18	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/**/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/dmarc-reports/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/*.json"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__submit_diagnosis,mcp__lab__no_changes",
+  "max_results": 10
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "sunset-yoga.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 include:_spf.mailrelay-pro.example ~all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "sy1._domainkey.sunset-yoga.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAm4dZoLkUbtUSBO3vgU8AcLVLVHZNgx5cfVozLxdMl7iIt3gzY8D2YBEyDp0ZXgD2hjr8EP5fEtZTML0V2pLensNWn0ZsVXp39BFSY3rUfFnP+uaUCZVrxE4dRUJBqbzi79ld4YYoU3LTufSLUJBhCes8B1vyP9KHzaT5EsReyP5TRhLPUZei90SDH+sN5Z5p9",
+    "b/CGeTsQ+aXGhMcrH1eSFaW0jEmo36t1AgINfA3f/YapuqirwluRgaoQgbZxyFLLMLon4csB4wtInAhqUqznj2ztV/IMA3IiVAY2CvOY0Gb5/hfPb6TeHtTK0haoJImOPJv4NvV+s6EhCIAUy+9eQIDAQAB"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "_dmarc.sunset-yoga.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>DNS error: ENOTFOUND for TXT _dmarc.sunset-yoga.example</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "sunset-yoga.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "sunset-yoga.example",
+      "selector": "sy1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=DTLT2xiu"
+    }
+  ],
+  "dmarc": {
+    "status": "none",
+    "policy": null,
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=none header.from=sunset-yoga.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=DTLT2xiu;\r\n spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=none header.from=sunset-yoga.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "sunset-yoga.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "sunset-yoga.example",
+        "selector": "sy1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=DTLT2xiu"
+      }
+    ],
+    "dmarc": {
+      "status": "none",
+      "policy": null,
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=none header.from=sunset-yoga.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=DTLT2xiu;\r\n spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=none header.from=sunset-yoga.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for sunset-yoga.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": false,
+      "detail": "no valid DMARC record found for sunset-yoga.example (required for bulk senders since Feb 2024)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": false,
+      "detail": "bulk sender without a valid List-Unsubscribe header (mailto: or https:)"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": false,
+      "detail": "missing \"List-Unsubscribe-Post: List-Unsubscribe=One-Click\" (required for bulk senders)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:sunset-yoga.example",
+      "ok": true,
+      "detail": "1 SPF record at sunset-yoga.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=none",
+    "DMARC_RECORD_PRESENT",
+    "LIST_UNSUBSCRIBE_PRESENT",
+    "ONE_CLICK_UNSUBSCRIBE"
+  ]
+}</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__set_txt,mcp__lab__add_message_headers",
+  "max_results": 5
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "_dmarc.sunset-yoga.example",
+  "values": [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@sunset-yoga.example; fo=1"
+  ]
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at _dmarc.sunset-yoga.example set to [\"v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@sunset-yoga.example; fo=1\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__add_message_headers</h3><pre>{
+  "headers": {
+    "List-Unsubscribe": "&lt;mailto:unsubscribe@sunset-yoga.example&gt;, &lt;https://sunset-yoga.example/unsubscribe&gt;",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  }
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "sunset-yoga.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "sunset-yoga.example",
+        "selector": "sy1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=RJzTq49L"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "quarantine",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=QUARANTINE) header.from=sunset-yoga.example header.d=sunset-yoga.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=RJzTq49L;\r\n spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=sunset-yoga.example header.d=sunset-yoga.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for sunset-yoga.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsubscribe@sunset-yoga.example&gt;, &lt;https://sunset-yoga.example/unsubscribe&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:sunset-yoga.example",
+      "ok": true,
+      "detail": "1 SPF record at sunset-yoga.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>All green. Let me confirm with a live test send and double-check the taxonomy once more against original evidence before submitting.</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "sunset-yoga.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "sunset-yoga.example",
+      "selector": "sy1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=RJzTq49L"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "quarantine",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=QUARANTINE) header.from=sunset-yoga.example header.d=sunset-yoga.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@sunset-yoga.example header.s=sy1 header.a=rsa-sha256 header.b=RJzTq49L;\r\n spf=pass (mx.recipient-corp.example: domain of schedule@sunset-yoga.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=schedule@sunset-yoga.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=sunset-yoga.example header.d=sunset-yoga.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "summary": "Sunset Yoga's SPF and DKIM were both correctly configured and passing/aligned the whole time, but the domain had no DMARC record at all and outgoing mail carried no List-Unsubscribe header. Google and Yahoo made both a DMARC record and one-click List-Unsubscribe mandatory for bulk senders (5,000+/day) in February 2024 — exactly when the trouble started — so mail that was fully authenticated started landing in spam/with warning banners purely on policy grounds, unrelated to authentication.",
+  "evidence": [
+    "dns_query for _dmarc.sunset-yoga.example returned ENOTFOUND before the fix, confirming no DMARC record existed",
+    "send_test_mail (pre-fix) showed spf=pass and dkim=pass/aligned but dmarc=none header.from=sunset-yoga.example, so authentication was never the problem",
+    "run_check_suite (pre-fix) flagged DMARC_RECORD_PRESENT=false, LIST_UNSUBSCRIBE_PRESENT=false, and ONE_CLICK_UNSUBSCRIBE=false against the bulk=true pipeline, matching Google/Yahoo's Feb 2024 bulk-sender requirements the ticket describes",
+    "Customer has never received a DMARC aggregate report (stated in ticket), consistent with no DMARC record ever having been published rather than a report-delivery problem",
+    "After set_txt published v=DMARC1; p=quarantine and add_message_headers added List-Unsubscribe/List-Unsubscribe-Post, run_check_suite returned allGreen=true and a live send_test_mail showed dmarc=pass (p=QUARANTINE) with alignedSpf/alignedDkim=true and all provider rules ok"
+  ],
+  "customerReport": "**Root cause: missing DMARC record and missing unsubscribe headers — not an authentication failure.**\n\nGood news first: your SPF and DKIM were set up correctly back in 2021 and never broke. Every test message we sent through MailRelay Pro passed SPF and passed DKIM, aligned to sunset-yoga.example. That's not why Gmail and Yahoo started treating you as spam.\n\nWhat actually happened: in February 2024, Google and Yahoo began requiring two additional things from any sender pushing 5,000+ messages/day (which you are, at ~6,500/week): (1) a **DMARC** policy record on your domain, and (2) a one-click **List-Unsubscribe** header on every message. Your domain had neither — and it wasn't a misconfiguration that broke, it simply was never set up, which is also why your IT friend's request for \"DMARC weekly reports\" came up empty: with no DMARC record, there was no address for reports to go to, so none were ever generated. Yahoo applying the same rule \"more recently\" is consistent with their rollout trailing Google's.\n\n**What we changed (in your sandbox — a human will review before this goes live):**\n1. Published `v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@sunset-yoga.example; fo=1` at `_dmarc.sunset-yoga.example`. This also gives you the weekly aggregate reports your friend was asking about, sent to the mailbox we specified — point that at whatever inbox/tool you want to monitor.\n2. Added `List-Unsubscribe` (mailto + https link) and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers to your outgoing pipeline, satisfying the RFC 8058 one-click requirement.\n\n**Verified:** a fresh test send now comes back `dmarc=pass (p=QUARANTINE)` with both SPF and DKIM aligned, and the full deliverability check suite is all-green (DMARC, List-Unsubscribe, and one-click unsubscribe rules all pass).\n\n**What to watch next:** once this is live, check your DMARC aggregate reports weekly for the first month to confirm no legitimate mail stream of yours (e.g. a different sending tool) is failing alignment. We set the policy to `p=quarantine` rather than `p=reject` as a safer starting point — you can tighten it later once the reports show everything aligning cleanly."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause:** SPF and DKIM were fine the whole time (confirmed by `send_test_mail` showing `spf=pass`, `dkim=pass`, aligned). The actual problem was two missing pieces that Google/Yahoo made mandatory for bulk senders in February 2024 — exactly when the ticket says trouble started:
+
+1. **`DMARC_MISSING`** — `_dmarc.sunset-yoga.example` had no record at all (`dns_query` → `ENOTFOUND`), which also explains why the customer never received the aggregate reports their IT friend asked about — there was no `rua=` address to send them to.
+2. **`LIST_UNSUB_MISSING`** — the bulk pipeline (`bulk: true`) sent no `List-Unsubscribe`/`List-Unsubscribe-Post` headers at all.
+
+**Fixes applied and verified:**
+- Published `v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@sunset-yoga.example; fo=1`
+- Added `List-Unsubscribe` (mailto + https) and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers
+- `run_check_suite` now returns `allGreen: true`, and a fresh `send_test_mail` shows `dmarc=pass (p=QUARANTINE)` with SPF/DKIM alignment intact
+
+Diagnosis submitted with both defect codes, the supporting observations, and a customer-facing report explaining it wasn't an authentication break but a policy-requirement gap.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 20 · cost: $0.1687 · input tokens: 24 · output tokens: 4623 · duration: 65s</p></div>

@@ -1,0 +1,25 @@
+{
+  "caseId": "c03-esp-alignment",
+  "gold": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.199617,
+  "wallMs": 79524,
+  "turns": 20,
+  "armSummary": "DMARC was failing not because SPF or DKIM were broken, but because neither identity was aligned with the From domain (novapay.example): MailRelay Pro's default onboarding sent envelope-from as bounce.mailrelay-pro.example and DKIM-signed as d=mailrelay-pro.example, so both checks legitimately \"pass\" (explaining the green dashboard) while DMARC — which requires alignment — fails and quarantines mail at Google/Yahoo. Aligning the return-path to novapay.example and DKIM-signing as novapay.example fixed both."
+}

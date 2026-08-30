@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.1674018,
+  "wallMs": 80275,
+  "turns": 17,
+  "armSummary": "The DKIM keypair rotation in MailRelay Pro two weeks ago updated the signing key the pipeline uses, but the old public key stayed published at px2._domainkey.pixelpress.example — a classic stale-record-after-rotation. Gmail/Fastmail could no longer verify the signature, DMARC had no aligned pass (SPF is unaligned by design via the ESP bounce domain), so p=quarantine sent every issue to spam. Publishing the current pipeline key at that selector restored DKIM and DMARC pass."
+}

@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.15037160000000002,
+  "wallMs": 58252,
+  "turns": 16,
+  "armSummary": "The DKIM key rotation in MailRelay Pro updated the private (signing) key but the public key published at px2._domainkey.pixelpress.example was never updated to match, so every message signed with the new key failed DKIM verification (\"bad signature\") the moment the rotation went live. Because the envelope sender uses MailRelay's own bounce domain (unaligned with pixelpress.example), DKIM was the only mechanism that could produce an aligned DMARC pass — with DKIM broken, DMARC failed for 100% of mail and Gmail/Fastmail quarantined it per your p=quarantine policy."
+}

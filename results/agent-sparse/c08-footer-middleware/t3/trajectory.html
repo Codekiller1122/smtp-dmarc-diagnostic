@@ -1,0 +1,325 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-sparse\c08-footer-middleware\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "bounces@bounce.mailrelay-pro.example",
+3	  "from": "Clarity Legal LLP &lt;intake@claritylegal.example&gt;",
+4	  "to": "prospect@recipient-corp.example",
+5	  "subject": "Your intake paperwork — Clarity Legal",
+6	  "body": "Dear prospective client,\nPlease find your intake checklist at the secure portal.\nWe look forward to working with you.\nClarity Legal LLP\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "claritylegal.example",
+12	      "selector": "cl1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9N4U8taCdhk0XQrLkjjQiYJ+ti6pMX62eyOB7LO1hhhNKrhRyCLOX2sfLLDCz5tI9Nlbb5Mfktb1LGy2Ou3qh4dHTpyQI43v7M10W2yFnCVx33+wCLQMwGzh9hPjhoP+845oijcRZ/DL88grLdDfnaoEGcBlaclLYelouitS/5aHIVbTZQUACTIZyhEBQ5b9dlQ2ZkWl079C1Kkze/0hIV5r/IEQ9FL7l4Ryd3Dfhtlv5c9N15uf/i/3wMdkkFV1o5c6M9q7H4U1bTLS9qZrtvcgMmZOSxabk9ulD5wzGpJ5MUUiL+q16twuzJDCo6lbhizXTl26Q0aDnPN+JvAefwIDAQAB"
+14	    }
+15	  ],
+16	  "bodyAppendAfterSigning": "\n-- \nCONFIDENTIALITY NOTICE: This message may contain privileged attorney-client communications. If received in error, delete immediately.\n",
+17	  "bulk": false
+18	}
+19	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: client intake emails flagged since the new disclaimer rollout
+2	
+3	**From:** Whitney (practice manager, Clarity Legal LLP)
+4	
+5	Our client intake confirmations started going to spam at Gmail and Outlook
+6	recipients roughly three weeks ago. The only change I can connect to that window
+7	is that our managed-IT vendor enabled a firm-wide email disclaimer ("attorney-
+8	client privilege" footer) through a gateway appliance, per a bar-compliance
+9	requirement. They swear the appliance is "transparent to email authentication".
+10	
+11	Partners are furious because prospective clients say they never received intake
+12	paperwork. Our domain has SPF, DKIM and DMARC set up by the same vendor last year
+13	and their monthly report says all three are "configured". Attached: DNS export,
+14	sending configuration summary, one flagged message as received, and the current
+15	aggregate report.
+16	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/**"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-13.xml
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/google-2026-08-13.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;7192083746510298345&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786579200&lt;/begin&gt;
+9	      &lt;end&gt;1786665600&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;claritylegal.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;412&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;quarantine&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;claritylegal.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;claritylegal.example&lt;/domain&gt;
+36	        &lt;selector&gt;cl1&lt;/selector&gt;
+37	        &lt;result&gt;fail&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;bounce.mailrelay-pro.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;pass&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__submit_diagnosis,mcp__lab__no_changes,mcp__lab__set_txt,mcp__lab__set_mail_from,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__remove_post_sign_append,mcp__lab__add_message_headers",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "claritylegal.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 include:_spf.mailrelay-pro.example ~all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "cl1._domainkey.claritylegal.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9N4U8taCdhk0XQrLkjjQiYJ+ti6pMX62eyOB7LO1hhhNKrhRyCLOX2sfLLDCz5tI9Nlbb5Mfktb1LGy2Ou3qh4dHTpyQI43v7M10W2yFnCVx33+wCLQMwGzh9hPjhoP+845oijcRZ/DL88grLdDfnaoEGcBlaclLYelouitS/5aHIVbTZQUACTIZyhEBQ5b9d",
+    "lQ2ZkWl079C1Kkze/0hIV5r/IEQ9FL7l4Ryd3Dfhtlv5c9N15uf/i/3wMdkkFV1o5c6M9q7H4U1bTLS9qZrtvcgMmZOSxabk9ulD5wzGpJ5MUUiL+q16twuzJDCo6lbhizXTl26Q0aDnPN+JvAefwIDAQAB"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "_dmarc.claritylegal.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@claritylegal.example"
+  ]
+]</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "bounce.mailrelay-pro.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "claritylegal.example",
+      "selector": "cl1",
+      "status": "neutral",
+      "aligned": true,
+      "info": "dkim=neutral (body hash did not verify) header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=blqMVMb+"
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=neutral (body hash did not verify) header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=blqMVMb+;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__remove_post_sign_append</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "gateway reconfigured: footer now added before DKIM signing (folded into signed body)",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "bounce.mailrelay-pro.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "claritylegal.example",
+      "selector": "cl1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=WhzasYU7"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=WhzasYU7;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example\r\n"
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>DKIM now passes and DMARC passes via aligned DKIM. Let's run the full check suite to confirm nothing else is outstanding.</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "bounce.mailrelay-pro.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "claritylegal.example",
+        "selector": "cl1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=WhzasYU7"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@claritylegal.example header.s=cl1 header.a=rsa-sha256 header.b=WhzasYU7;\r\n spf=pass (mx.recipient-corp.example: domain of bounces@bounce.mailrelay-pro.example designates 198.51.100.10 as permitted sender)\r\n smtp.mailfrom=bounces@bounce.mailrelay-pro.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=QUARANTINE) header.from=claritylegal.example header.d=claritylegal.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for claritylegal.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:claritylegal.example",
+      "ok": true,
+      "detail": "1 SPF record at claritylegal.example"
+    },
+    {
+      "rule": "SPF_SINGLE_RECORD:bounce.mailrelay-pro.example",
+      "ok": true,
+      "detail": "1 SPF record at bounce.mailrelay-pro.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "summary": "The IT vendor's new disclaimer gateway appends the confidentiality footer AFTER DKIM signing, which invalidates the DKIM body hash on every outgoing message. Because the envelope sender (bounce.mailrelay-pro.example) is not aligned with the From domain (claritylegal.example) by design, DKIM was the only mechanism that could produce an aligned DMARC pass — with DKIM broken, every message fails DMARC and gets quarantined (spam) at Gmail/Outlook per your p=quarantine policy. SPF and the DMARC record itself were correctly configured throughout.",
+  "evidence": [
+    "send_test_mail (pre-fix) returned dkim=neutral (body hash did not verify) header.i=@claritylegal.example header.s=cl1, with dmarc=fail (p=QUARANTINE) despite spf=pass on the unaligned bounce.mailrelay-pro.example mfrom domain — matching pipeline.json's bodyAppendAfterSigning field and the DNS-published key (cl1._domainkey.claritylegal.example) matching the pipeline's currentPublicKeyTxt, ruling out a key/selector mismatch.",
+    "DMARC aggregate report google-2026-08-13.xml shows the only reporting source IP (198.51.100.10, the legitimate sender) recording dkim=fail / spf=pass(unaligned) / disposition=quarantine for 412 messages during the incident window, confirming this is systemic to the firm's own legitimate mail rather than third-party spoofing."
+  ],
+  "customerReport": "## What was wrong\n\nYour vendor's new disclaimer appliance inserts the \"attorney-client privilege\" footer into the message body **after** DKIM signing happens. DKIM signatures cover the message body at the time of signing — appending anything afterward, even one line of legal boilerplate, breaks the signature. The appliance is *not* actually transparent to authentication, despite what the vendor said.\n\nYour SPF and DMARC records were both configured correctly and never needed to change. But your envelope/return-path domain (bounce.mailrelay-pro.example, from your outbound relay) doesn't match claritylegal.example, so SPF alone can never produce a DMARC-aligned pass for your domain — DKIM was the only mechanism carrying alignment. Once the footer broke DKIM, every message failed DMARC outright and was quarantined (spam) under your own p=quarantine policy at Gmail and Outlook, exactly matching the \"intake emails going to spam\" symptom and the timing of the disclaimer rollout three weeks ago.\n\n## What I verified\n\n1. Sent a test message through your current pipeline: DKIM came back `neutral (body hash did not verify)` and DMARC came back `fail`, reproducing the reported symptom.\n2. Confirmed the DNS-published DKIM key for selector `cl1` matches the private key your pipeline signs with — ruling out a stale/rotated key or missing selector as the cause.\n3. Cross-checked against your DMARC aggregate report: the only source IP reporting is your own legitimate sender (198.51.100.10), with 412 messages recorded as dkim=fail during the incident window — confirming this is your own mail failing, not spoofed traffic.\n\n## What was changed\n\nReconfigured the gateway so the disclaimer footer is now added **before** DKIM signing, so it's included in what gets signed. Re-sent a test message afterward: DKIM now passes, DMARC now passes (aligned via DKIM), and the full deliverability check suite is all-green.\n\n## What to watch next\n\n- Ask your monthly report from any DMARC file to confirm dkim=pass / disposition=none returns to 100% within the next report cycle.\n- If the vendor ever adds another gateway-side modification (tracking pixels, link rewriting, additional footers), make sure it's applied pre-signing too — anything inserted after your pipeline signs will reproduce this exact failure.\n- Your current sending volume/pattern is not \"bulk\" by Gmail/Yahoo's definition, so List-Unsubscribe headers aren't required today — worth revisiting only if intake volume grows substantially."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause: `DKIM_BODY_MODIFIED`.** The IT vendor's new disclaimer gateway appends the confidentiality footer *after* DKIM signing, which breaks the body hash on every outbound message. Since your envelope sender (`bounce.mailrelay-pro.example`) doesn't align with your From domain by design, DKIM was your only path to a DMARC-aligned pass — so breaking DKIM broke DMARC entirely, and your own `p=quarantine` policy sent everything to spam at Gmail/Outlook.
+
+**Verified by experiment:**
+- `send_test_mail` reproduced it exactly: `dkim=neutral (body hash did not verify)`, `dmarc=fail`
+- Confirmed the DNS key matched the pipeline's signing key (ruled out key rotation/selector issues)
+- DMARC aggregate report showed only your legitimate sending IP failing (412 msgs, dkim=fail/quarantine) — not third-party spoofing
+
+**Fixed:** Reconfigured the gateway to append the footer *before* signing. Re-tested: DKIM now passes, DMARC passes (aligned via DKIM), and `run_check_suite` is all-green.
+
+No other defects found — SPF, the DMARC record, and DKIM key/selector setup were all correctly configured. Since intake confirmations aren't bulk mail, List-Unsubscribe requirements don't apply here.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 16 · cost: $0.1657 · input tokens: 20 · output tokens: 5276 · duration: 65s</p></div>

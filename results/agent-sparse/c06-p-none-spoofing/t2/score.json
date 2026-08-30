@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.1491136,
+  "wallMs": 66681,
+  "turns": 19,
+  "armSummary": "Meridian Bank's SPF/DKIM/DMARC configuration for legitimate mail was already correct and aligned — the IT provider's tests were right. The actual gap was policy: the published DMARC record was p=none, so when criminals sent mail forging the exact From address that failed both SPF and DKIM, receiving mailboxes still delivered it (disposition=none) instead of blocking it. Raising the policy to p=reject closes that gap without affecting legitimate mail, which continues to pass DMARC on an aligned DKIM signature and aligned SPF."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.24007660000000003,
+  "wallMs": 103265,
+  "turns": 29,
+  "armSummary": "TrailForge's SPF record chained four vendor includes (HelpdeskHQ, CRMCloud, BillingBot, MailRelay Pro), each of which itself nested further includes, totaling 11 DNS lookups — over RFC 7208's 10-lookup cap — so every receiver evaluating it got a hard `permerror` regardless of which vendor actually sent the mail. Separately, the pipeline has never DKIM-signed outgoing mail, so with SPF broken there was no authentication mechanism left to align DMARC, which is why Microsoft junked order confirmations. DMARC itself (p=none) and List-Unsubscribe/one-click headers were already configured correctly."
+}

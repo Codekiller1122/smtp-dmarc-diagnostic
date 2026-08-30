@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.22349300000000005,
+  "wallMs": 125540,
+  "turns": 27,
+  "armSummary": "Every vendor's SPF include was individually reasonable, but stacked together the record required 11 DNS lookups to evaluate (RFC 7208 caps this at 10), so Microsoft's resolver aborted with SPF permerror — exactly the bounce Marcus saw. Separately, TrailForge has never DKIM-signed its mail, so once SPF broke there was no second authentication leg to fall back on, and DMARC failed outright, sending order confirmations to junk (or bouncing)."
+}

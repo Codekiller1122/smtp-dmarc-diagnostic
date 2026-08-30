@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.2192348,
+  "wallMs": 94298,
+  "turns": 29,
+  "armSummary": "TrailForge's SPF record had accumulated 11 DNS lookups (4 vendor includes, two of which nest 2-3 sub-includes each) against RFC 7208's 10-lookup ceiling, so every receiver's SPF evaluation aborted with permerror — this is why Microsoft's checker lit up red and why the bounce said \"SPF PermError,\" regardless of which vendor actually sent the mail. Separately, the pipeline was never DKIM-signing outbound mail at all, so there was no second authentication leg to fall back on, and DMARC failed outright (p=none meant it was only logged, not enforced, so it still delivered but to junk)."
+}

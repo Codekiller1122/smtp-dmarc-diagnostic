@@ -1,0 +1,471 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-sparse\c06-p-none-spoofing\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: customers receiving convincing phishing "from us"
+2	
+3	**From:** Elena (security officer, Meridian Bank)
+4	
+5	Three customers this week forwarded us phishing emails that show our exact domain
+6	in the From line — not look-alikes, literally notifications@meridian-bank.example
+7	— asking them to "verify" their cards. Our IT provider checked our SPF and DKIM
+8	and both pass on every test they ran; they say our email authentication is
+9	configured correctly and the phishing "must be spoofed elsewhere".
+10	
+11	Compliance wants an answer this week. I've attached our DNS export, a sample of
+12	our own legitimate notification as received, and the last two DMARC aggregate
+13	reports, which honestly I don't know how to read. If our authentication is
+14	"correct", why does any of this reach customers at all?
+15	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "notifications@meridian-bank.example",
+3	  "from": "Meridian Bank &lt;notifications@meridian-bank.example&gt;",
+4	  "to": "customer@recipient-corp.example",
+5	  "subject": "Your August statement is ready",
+6	  "body": "Your statement for August 2026 is now available in online banking.\nMeridian Bank will never ask for your password by email.\n",
+7	  "ip": "203.0.113.20",
+8	  "helo": "mail.meridian-bank.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "meridian-bank.example",
+12	      "selector": "mb1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzmEIsN24SADS65mc4n+QN+woXpfDuc+JNyglvBwoy91H68tW5bKGEx6+TD51uiwi8cm7Mfy2ikavlhy+n6hgtOw2SUz/FLD6zfnYw4zIPaBml4ii8jGmF4YXFtyszmuVRPxYomoINC/Q1L6HIoO1XOmdd3IlgjO7sDPoHHZCyYVZx3SsDbX3PdhSdbtkMgmH2WLk/wgM7z/Hm/oibyHC4waglJAf+S7Oe7g/nh+E1siQjHL1CT4Fb8fnoI4kOPuMzLcgamBalhCw6i58MnpAEbqFk4NKU4wE32pYy568JFAPK70IJesVDG8qQJ1BIN4VnCNyNbBydP+t68UX1AEuowIDAQAB"
+14	    }
+15	  ],
+16	  "bulk": false
+17	}
+18	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**/*"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/**"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-11.xml
+evidence\dmarc-reports\yahoo-2026-08-11.xml
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "**/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>state\keys\mb1.private.pem
+state\keys\mb1.public.pem
+evidence\ticket.md
+state\scenario.json
+evidence\dmarc-reports\google-2026-08-11.xml
+evidence\dmarc-reports\yahoo-2026-08-11.xml
+evidence\defect-taxonomy.md
+state\zone.json
+evidence\pipeline.json
+trajectory.jsonl</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/google-2026-08-11.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;3341920485761029384&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786406400&lt;/begin&gt;
+9	      &lt;end&gt;1786492800&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;203.0.113.20&lt;/source_ip&gt;
+23	      &lt;count&gt;4210&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;pass&lt;/dkim&gt;
+27	        &lt;spf&gt;pass&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;meridian-bank.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+36	        &lt;selector&gt;mb1&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;pass&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	  &lt;record&gt;
+47	    &lt;row&gt;
+48	      &lt;source_ip&gt;192.0.2.66&lt;/source_ip&gt;
+49	      &lt;count&gt;18540&lt;/count&gt;
+50	      &lt;policy_evaluated&gt;
+51	        &lt;disposition&gt;none&lt;/disposition&gt;
+52	        &lt;dkim&gt;fail&lt;/dkim&gt;
+53	        &lt;spf&gt;fail&lt;/spf&gt;
+54	      &lt;/policy_evaluated&gt;
+55	    &lt;/row&gt;
+56	    &lt;identifiers&gt;
+57	      &lt;header_from&gt;meridian-bank.example&lt;/header_from&gt;
+58	    &lt;/identifiers&gt;
+59	    &lt;auth_results&gt;
+60	      &lt;spf&gt;
+61	        &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+62	        &lt;scope&gt;mfrom&lt;/scope&gt;
+63	        &lt;result&gt;fail&lt;/result&gt;
+64	      &lt;/spf&gt;
+65	    &lt;/auth_results&gt;
+66	  &lt;/record&gt;
+67	  &lt;record&gt;
+68	    &lt;row&gt;
+69	      &lt;source_ip&gt;192.0.2.109&lt;/source_ip&gt;
+70	      &lt;count&gt;7301&lt;/count&gt;
+71	      &lt;policy_evaluated&gt;
+72	        &lt;disposition&gt;none&lt;/disposition&gt;
+73	        &lt;dkim&gt;fail&lt;/dkim&gt;
+74	        &lt;spf&gt;fail&lt;/spf&gt;
+75	      &lt;/policy_evaluated&gt;
+76	    &lt;/row&gt;
+77	    &lt;identifiers&gt;
+78	      &lt;header_from&gt;meridian-bank.example&lt;/header_from&gt;
+79	    &lt;/identifiers&gt;
+80	    &lt;auth_results&gt;
+81	      &lt;spf&gt;
+82	        &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+83	        &lt;scope&gt;mfrom&lt;/scope&gt;
+84	        &lt;result&gt;fail&lt;/result&gt;
+85	      &lt;/spf&gt;
+86	    &lt;/auth_results&gt;
+87	  &lt;/record&gt;
+88	&lt;/feedback&gt;
+89	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/yahoo-2026-08-11.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;Yahoo&lt;/org_name&gt;
+5	    &lt;email&gt;dmarchelp@yahooinc.com&lt;/email&gt;
+6	    &lt;report_id&gt;1754935200.117745&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786406400&lt;/begin&gt;
+9	      &lt;end&gt;1786492800&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;192.0.2.66&lt;/source_ip&gt;
+23	      &lt;count&gt;5112&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;meridian-bank.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;spf&gt;
+35	        &lt;domain&gt;meridian-bank.example&lt;/domain&gt;
+36	        &lt;scope&gt;mfrom&lt;/scope&gt;
+37	        &lt;result&gt;fail&lt;/result&gt;
+38	      &lt;/spf&gt;
+39	    &lt;/auth_results&gt;
+40	  &lt;/record&gt;
+41	&lt;/feedback&gt;
+42	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__submit_diagnosis,mcp__lab__no_changes,mcp__lab__set_txt,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__set_mail_from,mcp__lab__add_message_headers,mcp__lab__remove_post_sign_append",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now let's check live DNS records and run a test send to confirm the legitimate pipeline authenticates correctly.</pre></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "meridian-bank.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 ip4:203.0.113.20 -all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "_dmarc.meridian-bank.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DMARC1; p=none; rua=mailto:dmarc@meridian-bank.example"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "mb1._domainkey.meridian-bank.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzmEIsN24SADS65mc4n+QN+woXpfDuc+JNyglvBwoy91H68tW5bKGEx6+TD51uiwi8cm7Mfy2ikavlhy+n6hgtOw2SUz/FLD6zfnYw4zIPaBml4ii8jGmF4YXFtyszmuVRPxYomoINC/Q1L6HIoO1XOmdd3IlgjO7sDPoHHZCyYVZx3SsDbX3PdhSdbtkMgmH2",
+    "WLk/wgM7z/Hm/oibyHC4waglJAf+S7Oe7g/nh+E1siQjHL1CT4Fb8fnoI4kOPuMzLcgamBalhCw6i58MnpAEbqFk4NKU4wE32pYy568JFAPK70IJesVDG8qQJ1BIN4VnCNyNbBydP+t68UX1AEuowIDAQAB"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "meridian-bank.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender) smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "meridian-bank.example",
+      "selector": "mb1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "none",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=NONE) header.from=meridian-bank.example header.d=meridian-bank.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n client-ip=203.0.113.20;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv;\r\n spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example;\r\n dmarc=pass (p=NONE) header.from=meridian-bank.example header.d=meridian-bank.example\r\n"
+}</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "meridian-bank.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender) smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "meridian-bank.example",
+        "selector": "mb1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "none",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=NONE) header.from=meridian-bank.example header.d=meridian-bank.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n client-ip=203.0.113.20;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv;\r\n spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example;\r\n dmarc=pass (p=NONE) header.from=meridian-bank.example header.d=meridian-bank.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for meridian-bank.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:meridian-bank.example",
+      "ok": true,
+      "detail": "1 SPF record at meridian-bank.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>DKIM/SPF/DMARC alignment all verified passing for the legitimate pipeline — the IT provider was right about that. But the DMARC reports show the real defect: `p=none` combined with heavy observed spoofing (unaligned IPs 192.0.2.66 and 192.0.2.109 sending as meridian-bank.example, failing SPF/DKIM, but delivered anyway with `disposition=none`). That's why phishing "from" the exact domain reaches customers despite "correct" authentication — the policy never told receivers to act on failures. Let's fix the policy.</pre></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "_dmarc.meridian-bank.example",
+  "values": [
+    "v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc@meridian-bank.example"
+  ]
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at _dmarc.meridian-bank.example set to [\"v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc@meridian-bank.example\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "meridian-bank.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender) smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "meridian-bank.example",
+      "selector": "mb1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "reject",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=REJECT sp=REJECT) header.from=meridian-bank.example header.d=meridian-bank.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n client-ip=203.0.113.20;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv;\r\n spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example;\r\n dmarc=pass (p=REJECT sp=REJECT) header.from=meridian-bank.example header.d=meridian-bank.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "meridian-bank.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender) smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "meridian-bank.example",
+        "selector": "mb1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "reject",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=REJECT sp=REJECT) header.from=meridian-bank.example header.d=meridian-bank.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n client-ip=203.0.113.20;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@meridian-bank.example header.s=mb1 header.a=rsa-sha256 header.b=xufrCmrv;\r\n spf=pass (mx.recipient-corp.example: domain of notifications@meridian-bank.example designates 203.0.113.20 as permitted sender)\r\n smtp.mailfrom=notifications@meridian-bank.example smtp.helo=mail.meridian-bank.example;\r\n dmarc=pass (p=REJECT sp=REJECT) header.from=meridian-bank.example header.d=meridian-bank.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for meridian-bank.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=reject)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:meridian-bank.example",
+      "ok": true,
+      "detail": "1 SPF record at meridian-bank.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Legitimate mail still authenticates cleanly (SPF/DKIM/DMARC all pass, aligned) with the strengthened policy in place. All green. Submitting the diagnosis.</pre></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "summary": "Meridian Bank's own sending pipeline authenticates correctly — SPF, DKIM, and DMARC all pass and are aligned for the legitimate 203.0.113.20 sender — so the IT provider was not wrong about that narrow check. The actual gap is that the published DMARC record used p=none, which only monitors and never instructs receivers to block failing mail; the DMARC aggregate reports show two unrelated IPs (192.0.2.66, 192.0.2.109) sending exact-domain mail as meridian-bank.example that fails both SPF and DKIM, and because policy was p=none every receiver delivered it anyway (disposition=none). That is the phishing customers forwarded in. Strengthening the policy to enforce is the fix, not touching SPF/DKIM which were already healthy.",
+  "evidence": [
+    "DMARC aggregate reports (google-2026-08-11.xml, yahoo-2026-08-11.xml) show policy_published p=none/sp=none while records for source IPs 192.0.2.66 (18,540 + 5,112 msgs) and 192.0.2.109 (7,301 msgs) show dkim=fail/spf=fail for header_from=meridian-bank.example, all with policy_evaluated disposition=none — active spoofing sailing through unenforced, versus the legitimate IP 203.0.113.20 (4,210 msgs) passing both.",
+    "send_test_mail and run_check_suite against the live pipeline before any change: spf=pass, dkim=pass (aligned), dmarc=pass (p=NONE) — confirms the sender's own SPF/DKIM/DMARC alignment was already correctly configured, matching the IT provider's finding.",
+    "Live DNS query of _dmarc.meridian-bank.example before the fix returned 'v=DMARC1; p=none; rua=mailto:dmarc@meridian-bank.example' — the weak policy the taxonomy flags.",
+    "After set_txt raised the policy to p=reject; sp=reject; pct=100, re-run of send_test_mail and run_check_suite show the legitimate pipeline still passes SPF, DKIM, and DMARC (now dmarc=pass p=REJECT, aligned on both), confirming the fix does not disrupt legitimate mail while now telling receivers to block the spoofed traffic seen in the reports."
+  ],
+  "customerReport": "## What's actually happening\n\nYour IT provider is right that your own outgoing mail authenticates correctly — I verified this directly by sending a live test through your pipeline: SPF passes, DKIM passes, and both are properly aligned with your From domain. That part of your setup was never the problem.\n\nThe gap is in your DMARC **policy**, not your authentication. Your DMARC record was published as `p=none`, which means: check authentication, generate reports about it, but never actually block or quarantine mail that fails. It's a monitoring-only setting.\n\nYour own DMARC aggregate reports (the two you sent, from Google and Yahoo) show exactly why this matters. Alongside your legitimate mail (IP 203.0.113.20, ~4,200 messages, passing cleanly), the same reports show **two other IP addresses sending mail with your exact domain in the From line that fail both SPF and DKIM** — over 30,000 messages combined across the two reports. Because your policy was `p=none`, every mailbox provider delivered that failing mail anyway. That's the phishing your customers forwarded to you — it isn't a look-alike domain and it isn't a hole in your SPF/DKIM, it's exactly the traffic your DMARC policy was configured to let through no matter what.\n\n## What I changed\n\nI raised your DMARC record from `p=none` to `p=reject; sp=reject; pct=100`, so receiving mailboxes now reject unauthenticated mail claiming to be your domain instead of only reporting on it.\n\nI re-sent a test through your live pipeline afterward to confirm this doesn't affect you: SPF, DKIM, and DMARC all still pass and align correctly for your legitimate notifications after the change.\n\n## What to watch next\n\n- Monitor your DMARC aggregate reports (same `rua` mailbox) over the next 1–2 weeks to confirm the spoofing sources drop to near zero deliveries and that no legitimate sending source you use (e.g. a marketing platform or third-party notification service) unexpectedly starts failing — if one does, it needs to be added to your SPF include or given its own aligned DKIM signature before you can safely stay at `p=reject`.\n- No changes were needed to SPF or DKIM — both were already correctly configured and verified passing."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Root cause:** Meridian Bank's SPF/DKIM/DMARC configuration was actually healthy — verified by live test send and `run_check_suite`, both passed cleanly and aligned before I touched anything. The real defect was `DMARC_POLICY_WEAK`: the domain published `p=none`, so DMARC never instructed receivers to act on failures. The DMARC aggregate reports showed two unrelated IPs sending exact-domain phishing (`meridian-bank.example`) that failed both SPF and DKIM — tens of thousands of messages — all delivered anyway (`disposition=none`) because the policy was monitor-only. That's the phishing customers forwarded in.
+
+**Fix applied:** Raised `_dmarc.meridian-bank.example` from `p=none` to `p=reject; sp=reject; pct=100`. Re-verified afterward that legitimate mail still authenticates and aligns correctly (SPF pass, DKIM pass, DMARC pass) — `run_check_suite` is now all-green.
+
+**Diagnosis submitted:** `["DMARC_POLICY_WEAK"]`, with the report explaining to the customer that their authentication was fine but their policy let spoofed mail through, and that no SPF/DKIM changes were needed.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 19 · cost: $0.1620 · input tokens: 18 · output tokens: 4797 · duration: 59s</p></div>

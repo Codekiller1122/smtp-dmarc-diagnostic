@@ -215,8 +215,29 @@ difference is the intervention under measurement.
 once (c11 t1: modified a healthy configuration). Its fixes fail precisely where
 exact values must be OBSERVED rather than inferred (c10: 0/3 resolutions).
 
-**Evidence (agent):** _agent-sparse recorded when the run lands._
+**Evidence (agent):** `runs/agent-sparse/summary.json` (→ `results/agent-sparse/`)
+— micro-P **1.000**, micro-R 0.983, **micro-F1 0.992**, resolution **100%**
+(36/36), $8.95 (~$0.25/case), ~103s/run. One partial trial (c10 t3: missed the
+coexisting alignment defect, still resolved). Trap case: 3/3 correct `NONE`
+with zero changes. Versus the sparse baseline: **+0.076 F1, +31pp resolution,
+six cases flip fail→pass, none flip down** (`docs/comparison-sparse.md`).
 
----
+**Decision:** final configuration. The sparse tier is the measured-improvement
+headline, and it is the honest one: the agent's edge is not reading
+comprehension, it is the ability to acquire and verify what the customer could
+not provide.
 
-_Further agent iterations follow as they happen._
+## Final scoreboard
+
+| | Baseline | Agent |
+|---|---|---|
+| Full evidence — F1 / resolution | 1.000 / 97% | 1.000 / **100%** |
+| Sparse evidence — F1 / resolution | 0.915 / **69%** | **0.992 / 100%** |
+
+Removed experiments this changelog documents: the Authentication-Results
+evidence leak (entry 4), the self-contradicting "load-bearing" taxonomy clause
+(entry 7), and the impossible c07 DMARC report (entry 5) — each found because
+a run's failures were read as evidence against the eval first and the models
+second.
+
+**Main failure mode & hot take:** see README (§ Main failure mode, § Hot take).

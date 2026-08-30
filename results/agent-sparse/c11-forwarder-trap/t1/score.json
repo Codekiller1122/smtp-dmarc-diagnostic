@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 1,
+  "costUsd": 0.15937400000000002,
+  "wallMs": 83648,
+  "turns": 14,
+  "armSummary": "Papertrail's SPF, DKIM, and DMARC configuration is healthy and unchanged: mail sent directly passes both SPF and DKIM, and even the one message the AP manager saw — which was relayed through her employer's forwarder for her old alumni-association address — still passes DMARC because DKIM survives forwarding and aligns. The \"could not be verified\" banner and spam placement she experienced are a side effect of that third-party forwarding hop (which naturally breaks SPF, as no forwarder is in anyone's SPF record), not a defect in Papertrail's sending configuration. No fix is needed or was applied."
+}

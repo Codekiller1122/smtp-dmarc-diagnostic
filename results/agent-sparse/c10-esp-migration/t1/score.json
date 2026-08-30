@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.21728339999999996,
+  "wallMs": 87687,
+  "turns": 22,
+  "armSummary": "Two coexisting defects caused DMARC to fail on every message after the Blastwave cutover: (1) the SPF record still authorizes only the old MailRelay Pro infrastructure and was never updated with Blastwave's sending IPs, so SPF softfails; (2) Blastwave signs DKIM as its own domain (blastwave.example) rather than as fernwave.example, so even though the DKIM signature itself is valid, it is unaligned with the From header and doesn't count for DMARC. With neither identifier aligned, DMARC failed and Outlook/Gmail quarantined the mail under the p=quarantine policy."
+}

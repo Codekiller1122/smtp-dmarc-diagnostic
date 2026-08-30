@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.16396720000000004,
+  "wallMs": 69943,
+  "turns": 17,
+  "armSummary": "The disclaimer gateway your IT vendor enabled was appending the \"attorney-client privilege\" footer to the message body AFTER DKIM signing, invalidating the body hash on every outbound message. SPF and the DMARC policy record were both correctly configured, but with the DKIM signature broken, no aligned authentication mechanism passed, so Gmail/Outlook applied your p=quarantine DMARC policy and the intake confirmations landed in spam."
+}

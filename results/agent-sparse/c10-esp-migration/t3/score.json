@@ -1,0 +1,24 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 1,
+  "precision": 1,
+  "recall": 0.5,
+  "f1": 0.6666666666666666,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 1.2388696000000003,
+  "wallMs": 480205,
+  "turns": 54,
+  "armSummary": "The Blastwave migration itself did not break anything on its own - DKIM was signing and verifying correctly throughout. The real fault is that fernwave.example's SPF record was never updated to authorize Blastwave's sending infrastructure; it still only included MailRelay Pro. Because the aligned identity (envelope sender updates@fernwave.example) fell back to softfail, and DKIM aligns to blastwave.example rather than the From domain, no aligned mechanism passed and DMARC quarantined every message at both Outlook and Gmail."
+}

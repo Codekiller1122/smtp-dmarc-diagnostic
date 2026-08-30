@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 3,
+  "costUsd": 0.25373219999999996,
+  "wallMs": 142281,
+  "turns": 17,
+  "armSummary": "Papertrail's SPF, DKIM, and DMARC configuration is healthy and correctly published. The escalated client's spam-folder banner is a side effect of her own IT department forwarding her corporate mail to an old alumni-association mailbox: the forwarding relay breaks SPF (expected, unfixable from Papertrail's side), but the DKIM signature survives the forward and is domain-aligned, so DMARC still evaluates to a pass. Nothing in Papertrail's sending configuration needs to change."
+}

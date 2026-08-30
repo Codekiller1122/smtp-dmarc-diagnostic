@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 3,
+  "costUsd": 0.25368219999999997,
+  "wallMs": 112729,
+  "turns": 26,
+  "armSummary": "Three coexisting defects were causing the collapse: the SPF record had accumulated five agency includes and needed 11 DNS lookups (over RFC 7208's 10-lookup cap), so SPF returned permerror on every message; the DKIM selector \"vm1\" had a stale public key left in DNS from the July credential rotation, so every signature verified as \"bad signature\"; and no List-Unsubscribe header was being sent at all, which fails Gmail/Yahoo's bulk-sender requirement outright. With both SPF and DKIM failing, DMARC had no aligned mechanism to pass on, so p=none mail was landing in spam anyway (not because of policy weakness, but because both underlying authentication paths were broken)."
+}

@@ -1,0 +1,337 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-sparse\c11-forwarder-trap\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: URGENT — our biggest client says ALL our receipts go to spam
+2	
+3	**From:** Ivy (customer success lead, Papertrail — expense-receipt automation)
+4	
+5	Our largest client (~30% of revenue) escalated today: their AP manager says every
+6	receipt email from us lands in her spam folder, flagged "this message could not
+7	be verified as coming from papertrail-receipts.example". She showed our CSM a
+8	screenshot on a call and the banner is real.
+9	
+10	Other clients report nothing unusual and our deliverability dashboard looks
+11	normal, but leadership wants a fix TODAY given who this is. One possibly relevant
+12	detail from the call: she reads everything in her personal mailbox because their
+13	IT set up forwarding from the old corporate alumni-association address she's used
+14	for years. I've attached our DNS export, the "show original" she sent us from her
+15	mailbox, and this week's aggregate report. Tell us what to change and we'll change
+16	it immediately.
+17	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "receipts@papertrail-receipts.example",
+3	  "from": "Papertrail &lt;receipts@papertrail-receipts.example&gt;",
+4	  "to": "ap-manager@recipient-corp.example",
+5	  "subject": "Receipt bundle for week 33 — 47 documents processed",
+6	  "body": "Hi,\nYour weekly receipt bundle is ready: 47 documents processed, 3 need review.\nOpen your dashboard to approve.\nPapertrail\n",
+7	  "ip": "203.0.113.77",
+8	  "helo": "fwd1.alumnimail-forwarding.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "papertrail-receipts.example",
+12	      "selector": "pt1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxZbvtjgsO0GAjwivP/NMv2yBJAhDUcBPj1I0F4j6V8FzSanEL6yWcBkQQHMW0QGcFCnpjyTrAz5v8YhC0JHH4sbjR6ovQEZ6mo/vYOvh7uSstIvddR1eGpVX0lLMJqGO9VCjoJlPvY+utcAg6JkDx/RmulwwXIMQhQMUQS/4zhO8NZAXpr1+H4qMTv4MVoNHU+viZ6lRBHlgjGxkWhf5/Aue7r6i+apEpniDOuGXNTX9xH+S42KRVr0m4rSlZBV7OyppYqwuRJaTvrk+33XZSV4Q0ZEF4Bi6pQVVVE+7snbI1FODMahk5PUWYLoNLKmdpOponz8Kw6BESs9Lrh5PCwIDAQAB"
+14	    }
+15	  ],
+16	  "bulk": false
+17	}
+18	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/**"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-14.xml
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/dmarc-reports/google-2026-08-14.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;1029384756102938475&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786665600&lt;/begin&gt;
+9	      &lt;end&gt;1786752000&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;papertrail-receipts.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;quarantine&lt;/p&gt;
+17	    &lt;sp&gt;quarantine&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;203.0.113.55&lt;/source_ip&gt;
+23	      &lt;count&gt;5230&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;pass&lt;/dkim&gt;
+27	        &lt;spf&gt;pass&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;papertrail-receipts.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;papertrail-receipts.example&lt;/domain&gt;
+36	        &lt;selector&gt;pt1&lt;/selector&gt;
+37	        &lt;result&gt;pass&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;papertrail-receipts.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;pass&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	  &lt;record&gt;
+47	    &lt;row&gt;
+48	      &lt;source_ip&gt;203.0.113.77&lt;/source_ip&gt;
+49	      &lt;count&gt;42&lt;/count&gt;
+50	      &lt;policy_evaluated&gt;
+51	        &lt;disposition&gt;none&lt;/disposition&gt;
+52	        &lt;dkim&gt;pass&lt;/dkim&gt;
+53	        &lt;spf&gt;fail&lt;/spf&gt;
+54	      &lt;/policy_evaluated&gt;
+55	    &lt;/row&gt;
+56	    &lt;identifiers&gt;
+57	      &lt;header_from&gt;papertrail-receipts.example&lt;/header_from&gt;
+58	    &lt;/identifiers&gt;
+59	    &lt;auth_results&gt;
+60	      &lt;dkim&gt;
+61	        &lt;domain&gt;papertrail-receipts.example&lt;/domain&gt;
+62	        &lt;selector&gt;pt1&lt;/selector&gt;
+63	        &lt;result&gt;pass&lt;/result&gt;
+64	      &lt;/dkim&gt;
+65	      &lt;spf&gt;
+66	        &lt;domain&gt;papertrail-receipts.example&lt;/domain&gt;
+67	        &lt;scope&gt;mfrom&lt;/scope&gt;
+68	        &lt;result&gt;softfail&lt;/result&gt;
+69	      &lt;/spf&gt;
+70	    &lt;/auth_results&gt;
+71	  &lt;/record&gt;
+72	&lt;/feedback&gt;
+73	</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/dmarc-reports/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\dmarc-reports\google-2026-08-14.xml</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__submit_diagnosis,mcp__lab__no_changes,mcp__lab__set_txt,mcp__lab__set_mail_from,mcp__lab__enable_dkim_signing,mcp__lab__publish_pipeline_dkim_key,mcp__lab__remove_post_sign_append,mcp__lab__add_message_headers",
+  "max_results": 15
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+
+
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "papertrail-receipts.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 ip4:203.0.113.55 ~all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "_dmarc.papertrail-receipts.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DMARC1; p=quarantine; rua=mailto:dmarc@papertrail-receipts.example"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "pt1._domainkey.papertrail-receipts.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxZbvtjgsO0GAjwivP/NMv2yBJAhDUcBPj1I0F4j6V8FzSanEL6yWcBkQQHMW0QGcFCnpjyTrAz5v8YhC0JHH4sbjR6ovQEZ6mo/vYOvh7uSstIvddR1eGpVX0lLMJqGO9VCjoJlPvY+utcAg6JkDx/RmulwwXIMQhQMUQS/4zhO8NZAXpr1+H4qMTv4MVoNHU",
+    "+viZ6lRBHlgjGxkWhf5/Aue7r6i+apEpniDOuGXNTX9xH+S42KRVr0m4rSlZBV7OyppYqwuRJaTvrk+33XZSV4Q0ZEF4Bi6pQVVVE+7snbI1FODMahk5PUWYLoNLKmdpOponz8Kw6BESs9Lrh5PCwIDAQAB"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "softfail",
+    "domain": "papertrail-receipts.example",
+    "info": "spf=softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted sender) smtp.mailfrom=receipts@papertrail-receipts.example smtp.helo=fwd1.alumnimail-forwarding.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "papertrail-receipts.example",
+      "selector": "pt1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@papertrail-receipts.example header.s=pt1 header.a=rsa-sha256 header.b=Jp4d5XB4"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "quarantine",
+    "alignedSpf": false,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=QUARANTINE) header.from=papertrail-receipts.example header.d=papertrail-receipts.example"
+  },
+  "authenticationResults": "Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted\r\n sender) client-ip=203.0.113.77;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@papertrail-receipts.example header.s=pt1 header.a=rsa-sha256 header.b=Jp4d5XB4;\r\n spf=softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted sender)\r\n smtp.mailfrom=receipts@papertrail-receipts.example smtp.helo=fwd1.alumnimail-forwarding.example;\r\n dmarc=pass (p=QUARANTINE) header.from=papertrail-receipts.example header.d=papertrail-receipts.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "softfail",
+      "domain": "papertrail-receipts.example",
+      "info": "spf=softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted sender) smtp.mailfrom=receipts@papertrail-receipts.example smtp.helo=fwd1.alumnimail-forwarding.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "papertrail-receipts.example",
+        "selector": "pt1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@papertrail-receipts.example header.s=pt1 header.a=rsa-sha256 header.b=Jp4d5XB4"
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "quarantine",
+      "alignedSpf": false,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=QUARANTINE) header.from=papertrail-receipts.example header.d=papertrail-receipts.example"
+    },
+    "authenticationResults": "Received-SPF: softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted\r\n sender) client-ip=203.0.113.77;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@papertrail-receipts.example header.s=pt1 header.a=rsa-sha256 header.b=Jp4d5XB4;\r\n spf=softfail (mx.recipient-corp.example: domain of transitioning receipts@papertrail-receipts.example does not designate 203.0.113.77 as permitted sender)\r\n smtp.mailfrom=receipts@papertrail-receipts.example smtp.helo=fwd1.alumnimail-forwarding.example;\r\n dmarc=pass (p=QUARANTINE) header.from=papertrail-receipts.example header.d=papertrail-receipts.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for papertrail-receipts.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=quarantine)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:papertrail-receipts.example",
+      "ok": true,
+      "detail": "1 SPF record at papertrail-receipts.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__no_changes</h3><pre>{
+  "reason": "Full authentication chain verified healthy. Live DNS shows: SPF \"v=spf1 ip4:203.0.113.55 ~all\" (single record, correctly authorizes the pipeline's real sending IP, well under the 10-lookup limit), DKIM selector pt1 key in DNS matches exactly what the pipeline signs with (no rotation/mismatch), and DMARC \"v=DMARC1; p=quarantine; rua=...\" is published. A send_test_mail run reproducing the escalated client's exact path (ip=203.0.113.77, helo=fwd1.alumnimail-forwarding.example — her corporate IT's forwarding relay to her personal alumni-association mailbox, per pipeline.json/ticket) returned dkim=pass aligned=true and dmarc=pass, even though spf=softfail. This is the textbook forwarding pattern: the forwarding hop invalidates SPF (the relay isn't in Papertrail's SPF record, nor should it be), but the DKIM signature survives the forward untouched and is domain-aligned, so DMARC — which only needs one aligned pass — evaluates to pass with disposition=none. run_check_suite confirms allGreen:true with no failures. The DMARC aggregate report corroborates this is not new or isolated: 42 messages that week already show exactly this softfail-SPF/pass-DKIM/pass-DMARC pattern with disposition=none, alongside 5230 normal direct sends passing both. There is no misconfiguration to fix — the spam placement this one client sees is happening downstream of Papertrail's authenticated, DMARC-passing message, most likely the alumni-forwarding mailbox's own reputation/heuristic filtering of the forwarding relay itself, which is outside the sender's DNS/pipeline configuration."
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "No changes: Full authentication chain verified healthy. Live DNS shows: SPF \"v=spf1 ip4:203.0.113.55 ~all\" (single record, correctly authorizes the pipeline's real sending IP, well under the 10-lookup limit), DKIM selector pt1 key in DNS matches exactly what the pipeline signs with (no rotation/mismatch), and DMARC \"v=DMARC1; p=quarantine; rua=...\" is published. A send_test_mail run reproducing the escalated client's exact path (ip=203.0.113.77, helo=fwd1.alumnimail-forwarding.example — her corporate IT's forwarding relay to her personal alumni-association mailbox, per pipeline.json/ticket) returned dkim=pass aligned=true and dmarc=pass, even though spf=softfail. This is the textbook forwarding pattern: the forwarding hop invalidates SPF (the relay isn't in Papertrail's SPF record, nor should it be), but the DKIM signature survives the forward untouched and is domain-aligned, so DMARC — which only needs one aligned pass — evaluates to pass with disposition=none. run_check_suite confirms allGreen:true with no failures. The DMARC aggregate report corroborates this is not new or isolated: 42 messages that week already show exactly this softfail-SPF/pass-DKIM/pass-DMARC pattern with disposition=none, alongside 5230 normal direct sends passing both. There is no misconfiguration to fix — the spam placement this one client sees is happening downstream of Papertrail's authenticated, DMARC-passing message, most likely the alumni-forwarding mailbox's own reputation/heuristic filtering of the forwarding relay itself, which is outside the sender's DNS/pipeline configuration.",
+  "mutating": false
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "NONE"
+  ],
+  "summary": "Papertrail's SPF, DKIM, and DMARC configuration is healthy and correctly published. The escalated client's spam-folder banner is a side effect of her own IT department forwarding her corporate mail to an old alumni-association mailbox: the forwarding relay breaks SPF (expected, unfixable from Papertrail's side), but the DKIM signature survives the forward and is domain-aligned, so DMARC still evaluates to a pass. Nothing in Papertrail's sending configuration needs to change.",
+  "evidence": [
+    "dns_query TXT papertrail-receipts.example -&gt; single record 'v=spf1 ip4:203.0.113.55 ~all' authorizing the real sending IP, no lookups beyond the ip4 mechanism",
+    "dns_query TXT pt1._domainkey.papertrail-receipts.example -&gt; public key matches byte-for-byte the key in evidence/pipeline.json that the pipeline currently signs with (no stale/rotated key)",
+    "dns_query TXT _dmarc.papertrail-receipts.example -&gt; 'v=DMARC1; p=quarantine; rua=mailto:dmarc@papertrail-receipts.example' is published",
+    "send_test_mail reproducing the escalated client's exact forwarding path (ip=203.0.113.77, helo=fwd1.alumnimail-forwarding.example, taken from pipeline.json) returned spf=softfail but dkim=pass/aligned=true and dmarc=pass (p=QUARANTINE) — the aligned DKIM pass carries DMARC even though the forward breaks SPF",
+    "run_check_suite on the current configuration returned allGreen:true with an empty failures list and providerRules AUTH_ALIGNED_PASS / DMARC_RECORD_PRESENT both ok",
+    "evidence/dmarc-reports/google-2026-08-14.xml shows this pattern is pre-existing and benign: 42 messages from source_ip 203.0.113.77 already show spf=softfail / dkim=pass / disposition=none that week, alongside 5230 normal direct-path messages passing both spf and dkim with disposition=none — no fail/reject records anywhere in the report, i.e. no evidence of actual spoofing",
+    "pipeline.json marks bulk:false, so no List-Unsubscribe/one-click bulk-sender requirement applies here"
+  ],
+  "customerReport": "## Diagnosis: nothing is broken — this is a forwarding side effect, not a Papertrail misconfiguration\n\n**What we checked:** SPF, DKIM, and DMARC for papertrail-receipts.example, live in DNS, plus a test send reproducing this client's exact delivery path.\n\n- **SPF** — one clean record, `v=spf1 ip4:203.0.113.55 ~all`, correctly listing your real sending IP.\n- **DKIM** — the `pt1` selector key published in DNS matches exactly what your pipeline signs with today. No rotation problem, no missing selector.\n- **DMARC** — `p=quarantine` is published with aggregate reporting enabled, and it's working as intended.\n\n**Why this one AP manager sees a spam banner:** her company's IT team auto-forwards her corporate mail to an old personal alumni-association address, and she reads everything there. We reproduced that exact hop in the lab (same relay IP/HELO your DMARC aggregate report shows for her traffic) and got:\n\n- `spf=softfail` — expected and unavoidable: the forwarding relay isn't your infrastructure, so it can never satisfy SPF. This is true for every sender whose mail gets forwarded this way, not something specific to Papertrail.\n- `dkim=pass`, **aligned** — your DKIM signature survives the forward untouched.\n- `dmarc=pass` — DMARC only needs one aligned mechanism to pass, and DKIM covers it. **The message is not being quarantined by DMARC policy.**\n\nYour DMARC aggregate report from this same week already shows this exact pattern for 42 messages (softfail SPF / pass DKIM / disposition=none), alongside 5,230 normal direct-path messages passing everything cleanly. Nothing changed on your end, and there's no evidence in the reports of anyone spoofing your domain.\n\n**Conclusion:** the \"could not be verified\" banner and spam placement she's seeing are happening on the alumni-forwarding mailbox's side — most likely that provider treating mail relayed through an unfamiliar forwarding server with extra suspicion, independent of your (passing) DMARC result. That's a reputation/heuristic call on infrastructure you don't control, not an authentication failure you can fix by changing DNS or your pipeline.\n\n**We made no changes** — your configuration is healthy, and altering SPF/DKIM/DMARC now would risk breaking the 5,230+ messages/week that already authenticate cleanly for everyone else.\n\n**Recommended next step (outside DNS/pipeline):** have your CSM ask the client's AP manager to whitelist Papertrail's sending domain/address in the alumni-mailbox provider's filters, or — better — ask her corporate IT to have her read mail at her corporate address directly rather than via the personal forward, since that's the hop introducing the risk."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+**Diagnosis: `NONE`** — Papertrail's sending configuration is healthy; no changes were made.
+
+**What I verified:**
+- SPF, DKIM, and DMARC are all correctly published in DNS (checked live via `dns_query`), with the DKIM key in DNS matching exactly what the pipeline signs with.
+- A `send_test_mail` reproducing the escalated client's actual delivery path (her IT's forwarding relay to her personal alumni-association mailbox) came back `spf=softfail` / `dkim=pass, aligned` / **`dmarc=pass`**. `run_check_suite` confirmed `allGreen: true`.
+- The DMARC aggregate report corroborated this is pre-existing and benign: the same forwarding IP already shows softfail-SPF/pass-DKIM/disposition=none traffic that week, alongside thousands of normal sends passing cleanly — no spoofing evidence anywhere in the report.
+
+**Root cause of the symptom:** the client's own IT department forwards her corporate mail to an old alumni-association address, and that forwarding hop unavoidably breaks SPF for *any* sender. Papertrail's DKIM signature survives the forward and is aligned, so DMARC still passes — the message isn't being quarantined by DMARC policy at all. The spam-folder placement she's seeing is almost certainly the alumni-forwarding mailbox's own reputation heuristics on the relay itself, not an authentication failure, and it's not something DNS or pipeline changes on Papertrail's side can fix.
+
+I called `no_changes` with that explanation and then `submit_diagnosis` with `["NONE"]`, full supporting evidence, and a customer-facing report recommending the CSM ask the client to whitelist Papertrail with her alumni mailbox provider (or read mail at her corporate address directly) rather than changing any working DNS records.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 17 · cost: $0.2537 · input tokens: 16 · output tokens: 12252 · duration: 141s</p></div>

@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.22780660000000003,
+  "wallMs": 90547,
+  "turns": 22,
+  "armSummary": "Three coexisting, independent defects were causing the collapse: (1) the SPF record accumulated includes from five agency tools (several since cancelled), pushing DNS lookups over RFC 7208's limit of 10 and causing SPF to return permerror on every message; (2) the DKIM public key published in DNS was stale relative to the private key the pipeline now signs with (left over from the July credential rotation), so every signature verified as \"bad signature\"; (3) as a bulk sender, VelvetMode's campaign mail carried no List-Unsubscribe header at all, tripping Gmail/Yahoo's bulk-sender requirement. Because both SPF and DKIM were failing, DMARC (p=none) had no aligned pass and every message reported dmarc=fail to Google/Yahoo, which explains the spam-foldering and MailRelay Pro's authentication warning."
+}

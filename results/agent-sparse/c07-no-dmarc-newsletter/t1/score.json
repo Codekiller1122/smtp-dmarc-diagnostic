@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.1686848,
+  "wallMs": 66292,
+  "turns": 20,
+  "armSummary": "Sunset Yoga's SPF and DKIM were both correctly configured and passing/aligned the whole time, but the domain had no DMARC record at all and outgoing mail carried no List-Unsubscribe header. Google and Yahoo made both a DMARC record and one-click List-Unsubscribe mandatory for bulk senders (5,000+/day) in February 2024 — exactly when the trouble started — so mail that was fully authenticated started landing in spam/with warning banners purely on policy grounds, unrelated to authentication."
+}

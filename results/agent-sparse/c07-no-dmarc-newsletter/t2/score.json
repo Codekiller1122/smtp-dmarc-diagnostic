@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.1672344,
+  "wallMs": 68180,
+  "turns": 19,
+  "armSummary": "Sunset Yoga's SPF and DKIM were both healthy and aligned the whole time — the actual problem is that the domain never had a DMARC record published, and outgoing mail carried no List-Unsubscribe header at all. Google and Yahoo began enforcing DMARC-record-present and one-click-unsubscribe as hard requirements for bulk senders (5,000+ msgs/day) starting February 2024, which is exactly when this domain's mail started getting spam-foldered/warning-banner treatment even though nothing in the sending pipeline itself had changed."
+}

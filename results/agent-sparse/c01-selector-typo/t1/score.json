@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.17649060000000003,
+  "wallMs": 60823,
+  "turns": 18,
+  "armSummary": "The web agency's DNS work never actually published a DKIM public key: MailRelay Pro is correctly signing outgoing mail as bloom-botanicals.example/selector bb1, but the TXT record bb1._domainkey.bloom-botanicals.example does not exist in DNS. Every verifier therefore sees dkim=neutral (no key), which breaks DMARC alignment (the envelope/return-path domain bounce.mailrelay-pro.example is never going to align with bloom-botanicals.example on its own), so DMARC fails and Gmail quarantines the mail to spam."
+}

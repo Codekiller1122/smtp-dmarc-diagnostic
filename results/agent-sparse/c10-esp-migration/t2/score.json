@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.193717,
+  "wallMs": 68038,
+  "turns": 22,
+  "armSummary": "The Blastwave migration broke DMARC alignment on both legs at once: Fernwave's SPF record was never updated to authorize Blastwave's sending IPs, and Blastwave was DKIM-signing as its own domain (blastwave.example) instead of fernwave.example. Since the envelope-from (updates@fernwave.example) softfailed SPF and the DKIM signature, while cryptographically valid, was for an unaligned domain, DMARC had no aligned pass and Outlook/Gmail correctly quarantined/flagged the mail per the published p=quarantine policy."
+}

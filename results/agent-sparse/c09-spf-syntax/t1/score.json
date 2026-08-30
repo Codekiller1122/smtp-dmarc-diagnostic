@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.15353239999999999,
+  "wallMs": 58974,
+  "turns": 19,
+  "armSummary": "The DNS \"cleanup\" retyped the SPF mechanism as `ipv4:` instead of the correct `ip4:`, which is an unknown/malformed mechanism — receiving servers correctly returned permerror (\"550 SPF check failed - permanent error\"), matching the bounce and the Outlook DMARC report. Separately, the sending pipeline was never DKIM-signing outgoing mail at all, so DMARC had no second leg to fall back on and every message failed DMARC (p=none, so it was only pushed to junk rather than rejected). Both defects have been fixed and verified live."
+}

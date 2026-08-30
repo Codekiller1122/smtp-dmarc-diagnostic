@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.18391780000000002,
+  "wallMs": 76691,
+  "turns": 17,
+  "armSummary": "Gmail deferrals and spam placement were caused by two independent, coexisting defects, not DNS \"not being the problem\" as your designer assumed (MailRelay's DKIM-only test wouldn't have caught either). First, SurveySnap's onboarding added a second standalone `v=spf1` TXT record instead of merging into your existing one, so any receiver evaluating SPF sees two records and returns permerror — that alone forfeits Gmail's SPF-authentication credit and, combined with reputation-sensitive rate limiting, matches the \"temporarily rate limited\" deferrals. Second, legal's footer-only unsubscribe link change left your List-Unsubscribe header without the RFC 8058 one-click parameter (List-Unsubscribe-Post), which Gmail/Yahoo require for bulk senders and use as a spam signal when missing. DKIM was healthy throughout, which is why DMARC still nominally passed via DKIM alignment — but the SPF break and the missing one-click header together are what's driving the deferrals and Promotions/spam drift."
+}

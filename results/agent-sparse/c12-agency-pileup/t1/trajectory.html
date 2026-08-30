@@ -1,0 +1,484 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\agent-sparse\c12-agency-pileup\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: <code>Artifact</code> <code>CronCreate</code> <code>CronDelete</code> <code>CronList</code> <code>DesignSync</code> <code>EnterWorktree</code> <code>ExitWorktree</code> <code>Glob</code> <code>Grep</code> <code>ListAgents</code> <code>Monitor</code> <code>PushNotification</code> <code>Read</code> <code>RemoteTrigger</code> <code>ReportFindings</code> <code>ScheduleWakeup</code> <code>SendMessage</code> <code>ShareOnboardingGuide</code> <code>Skill</code> <code>TaskOutput</code> <code>TaskStop</code> <code>ToolSearch</code> <code>Workflow</code> <code>mcp__lab__add_message_headers</code> <code>mcp__lab__dns_query</code> <code>mcp__lab__enable_dkim_signing</code> <code>mcp__lab__no_changes</code> <code>mcp__lab__publish_pipeline_dkim_key</code> <code>mcp__lab__remove_post_sign_append</code> <code>mcp__lab__run_check_suite</code> <code>mcp__lab__send_test_mail</code> <code>mcp__lab__set_mail_from</code> <code>mcp__lab__set_txt</code> <code>mcp__lab__submit_diagnosis</code></p></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/ticket.md"
+}</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/pipeline.json"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	{
+2	  "mailFrom": "style@velvetmode.example",
+3	  "from": "VelvetMode &lt;style@velvetmode.example&gt;",
+4	  "to": "customer@recipient-corp.example",
+5	  "subject": "First look: the fall collection drops next week",
+6	  "body": "The fall collection lands next Thursday.\nVIP early access opens 24 hours before.\nVelvetMode\n",
+7	  "ip": "198.51.100.10",
+8	  "helo": "mta1.mailrelay-pro.example",
+9	  "dkim": [
+10	    {
+11	      "domain": "velvetmode.example",
+12	      "selector": "vm1",
+13	      "currentPublicKeyTxt": "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr6iCKtOFNV0xcsVZJv3HKrwGx+nsj4gs+pfG6zuLLoILiNRX/Viufr0uM010lOUck4T+7K3KKpC8z/jTQTj96EGKhjfk/NzCEMplfur7gmOEtBSw0Jfrk4tPpgXY5XUm2aEDQ0gAScId24GQlI/wcqRC4tCuYP5FUScMRektCK0IVjW+voh0KEqkfd4+g6HodSB5jlk8AjNOgKudP9sWeydb46EarSpFxV+E6pFMrXEaFrD9sY6bWgYK+E3cR8DmTC9T8FcYbLhR46E53azPFizlfq/XVRDwOj0SqBhdylq52luAbpkqB9TpvURVcZZXzRZepapkiH8KssAvhBKABQIDAQAB"
+14	    }
+15	  ],
+16	  "bulk": true
+17	}
+18	</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Ticket: complete deliverability collapse before our biggest launch
+2	
+3	**From:** Noor (ecommerce director, VelvetMode — fashion brand)
+4	
+5	Our fall-collection launch is in 12 days and email is currently unusable: Gmail
+6	spam-folders nearly everything, Yahoo is worse, and yesterday MailRelay Pro's
+7	dashboard started showing an amber "authentication degraded" warning it refuses
+8	to explain.
+9	
+10	History you should know: we've been through three marketing agencies in two
+11	years. Each one added their favorite tools to our DNS (I count includes for at
+12	least five services, some of which we cancelled), the last agency "rotated
+13	credentials" during offboarding in July, and somewhere along the way our
+14	templates got rebuilt from scratch. I honestly no longer know what in our DNS is
+15	load-bearing. Attached: full zone export, a captured campaign email, and the two
+16	most recent aggregate reports. We need a prioritized list of what is actually
+17	broken and the exact fixes — assume nothing about what any agency told us.
+18	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "./evidence/defect-taxonomy.md"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "./evidence/**/*"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	# Defect taxonomy
+2	
+3	Diagnoses must use these codes. A case may have multiple defects. If the evidence
+4	shows the sender's configuration is healthy and the reported symptom has a benign
+5	explanation, the correct diagnosis is the single code `NONE`.
+6	
+7	| Code | Meaning |
+8	|---|---|
+9	| `SPF_LOOKUP_LIMIT` | The SPF record requires more than 10 DNS lookups to evaluate (RFC 7208 §4.6.4), yielding `permerror`. |
+10	| `SPF_MULTIPLE_RECORDS` | More than one `v=spf1` TXT record is published at the same name (RFC 7208 §4.5), yielding `permerror`. |
+11	| `SPF_SYNTAX_ERROR` | The SPF record is malformed (bad mechanism/term syntax), yielding `permerror`. |
+12	| `SPF_MISSING_INCLUDE` | The SPF record does not authorize the service that actually sends the mail (missing/wrong include or ip4), so SPF fails or softfails. |
+13	| `DKIM_MISSING` | The sending pipeline does not DKIM-sign mail at all. |
+14	| `DKIM_SELECTOR_MISSING` | Mail is signed with a selector that has no key published in DNS (`dkim=neutral (no key)`). |
+15	| `DKIM_KEY_MISMATCH` | The public key in DNS does not match the private key used for signing (`dkim=fail (bad signature)`), e.g. stale record after key rotation. |
+16	| `DKIM_BODY_MODIFIED` | The message body is altered after signing (footer/tracking middleware), so the body hash no longer verifies. |
+17	| `DMARC_MISSING` | No DMARC record is published for the From domain. |
+18	| `DMARC_ALIGNMENT_SPF` | The envelope sender (return-path) is an unaligned domain **by configuration** — e.g. the ESP's default bounce domain — while no mechanism in the configuration is aligned-by-design and passing. Report it when the configuration itself contains no aligned SPF identity AND DMARC is failing at ticket time. Do NOT report the normal ESP bounce-domain pattern when the configuration also has an aligned-by-design DKIM signature (even one temporarily broken by a separately-reported defect such as a missing/stale key — fixing that defect restores an aligned pass, so the SPF identity is not a defect). |
+19	| `DMARC_ALIGNMENT_DKIM` | DKIM signing uses an unaligned domain **by configuration** — e.g. signing as the ESP's own domain — while DMARC is failing at ticket time. Same principle as above: this code describes an identity that is unaligned by design, never an aligned-by-design signature that is temporarily broken by another reported defect. |
+20	
+21	**Assessment rule:** diagnose the state **as the ticket arrived**. Report every
+22	defect present in that state, even ones that would stop mattering once another
+23	reported defect is fixed. A complete diagnosis names all coexisting defects.
+24	| `DMARC_POLICY_WEAK` | DMARC policy is `p=none` while report evidence shows active spoofing of the domain, leaving recipients unprotected. |
+25	| `LIST_UNSUB_MISSING` | Bulk sender without any valid `List-Unsubscribe` header (Google/Yahoo bulk-sender requirement). Use this code when the header is absent entirely; it subsumes the one-click requirement. |
+26	| `ONE_CLICK_UNSUB_MISSING` | Bulk sender whose `List-Unsubscribe` header exists but lacks RFC 8058 one-click support (`List-Unsubscribe-Post`). Only use when `List-Unsubscribe` itself is present. |
+27	| `NONE` | Nothing is broken in the sender's configuration; the reported symptom has a benign cause (e.g. mail forwarding breaking SPF while DKIM keeps DMARC passing). |
+28	</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>No files found</pre></details></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/**"
+}</pre></div>
+<div class="card call"><h3>→ Glob</h3><pre>{
+  "pattern": "evidence/dmarc-reports/*"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\dmarc-reports\google-2026-08-13.xml
+evidence\dmarc-reports\yahoo-2026-08-13.xml</pre></details></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>evidence\ticket.md
+evidence\dmarc-reports\google-2026-08-13.xml
+evidence\dmarc-reports\yahoo-2026-08-13.xml
+evidence\defect-taxonomy.md
+evidence\pipeline.json</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>No DNS zone export or received-message sample was provided — I'll pull those myself via `dns_query` and `send_test_mail`. Let's read the DMARC reports first.</pre></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/google-2026-08-13.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;google.com&lt;/org_name&gt;
+5	    &lt;email&gt;noreply-dmarc-support@google.com&lt;/email&gt;
+6	    &lt;report_id&gt;8845102938475610293&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786579200&lt;/begin&gt;
+9	      &lt;end&gt;1786665600&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;velvetmode.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;21480&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;velvetmode.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;velvetmode.example&lt;/domain&gt;
+36	        &lt;selector&gt;vm1&lt;/selector&gt;
+37	        &lt;result&gt;fail&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;velvetmode.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;permerror&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ Read</h3><pre>{
+  "file_path": "evidence/dmarc-reports/yahoo-2026-08-13.xml"
+}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>1	&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+2	&lt;feedback&gt;
+3	  &lt;report_metadata&gt;
+4	    &lt;org_name&gt;Yahoo&lt;/org_name&gt;
+5	    &lt;email&gt;dmarchelp@yahooinc.com&lt;/email&gt;
+6	    &lt;report_id&gt;1755108000.664201&lt;/report_id&gt;
+7	    &lt;date_range&gt;
+8	      &lt;begin&gt;1786579200&lt;/begin&gt;
+9	      &lt;end&gt;1786665600&lt;/end&gt;
+10	    &lt;/date_range&gt;
+11	  &lt;/report_metadata&gt;
+12	  &lt;policy_published&gt;
+13	    &lt;domain&gt;velvetmode.example&lt;/domain&gt;
+14	    &lt;adkim&gt;r&lt;/adkim&gt;
+15	    &lt;aspf&gt;r&lt;/aspf&gt;
+16	    &lt;p&gt;none&lt;/p&gt;
+17	    &lt;sp&gt;none&lt;/sp&gt;
+18	    &lt;pct&gt;100&lt;/pct&gt;
+19	  &lt;/policy_published&gt;
+20	  &lt;record&gt;
+21	    &lt;row&gt;
+22	      &lt;source_ip&gt;198.51.100.10&lt;/source_ip&gt;
+23	      &lt;count&gt;6034&lt;/count&gt;
+24	      &lt;policy_evaluated&gt;
+25	        &lt;disposition&gt;none&lt;/disposition&gt;
+26	        &lt;dkim&gt;fail&lt;/dkim&gt;
+27	        &lt;spf&gt;fail&lt;/spf&gt;
+28	      &lt;/policy_evaluated&gt;
+29	    &lt;/row&gt;
+30	    &lt;identifiers&gt;
+31	      &lt;header_from&gt;velvetmode.example&lt;/header_from&gt;
+32	    &lt;/identifiers&gt;
+33	    &lt;auth_results&gt;
+34	      &lt;dkim&gt;
+35	        &lt;domain&gt;velvetmode.example&lt;/domain&gt;
+36	        &lt;selector&gt;vm1&lt;/selector&gt;
+37	        &lt;result&gt;fail&lt;/result&gt;
+38	      &lt;/dkim&gt;
+39	      &lt;spf&gt;
+40	        &lt;domain&gt;velvetmode.example&lt;/domain&gt;
+41	        &lt;scope&gt;mfrom&lt;/scope&gt;
+42	        &lt;result&gt;permerror&lt;/result&gt;
+43	      &lt;/spf&gt;
+44	    &lt;/auth_results&gt;
+45	  &lt;/record&gt;
+46	&lt;/feedback&gt;
+47	</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__dns_query,mcp__lab__send_test_mail,mcp__lab__run_check_suite,mcp__lab__submit_diagnosis,mcp__lab__no_changes",
+  "max_results": 10
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "velvetmode.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=spf1 include:_spf.adtrackly.example include:_spf.popupgenie.example include:_spf.surveysnap.example include:_spf.chatnudge.example include:_spf.mailrelay-pro.example ~all"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "_dmarc.velvetmode.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DMARC1; p=none; rua=mailto:dmarc@velvetmode.example"
+  ]
+]</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__dns_query</h3><pre>{
+  "name": "vm1._domainkey.velvetmode.example",
+  "type": "TXT"
+}</pre></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>[
+  [
+    "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3HVQzt6BolVjajWklMWuzjRFjLkLOQ2kqJ61XbKe1fIwX/ToA8Myg38EIfc2JvdPv7WXdd8vQHqlkUQ8xZBF58ZnF8h60rwznw13dAUp1pTJ/12tvU7zYEuFAoFg04MLuxKraMcAnlBJD15v9SrPBvmPcTg/BEDKB6wMz28rJSVsUz4RECEHc4oE32smCcA3u",
+    "zrH+iZ5KfoLFtmStjT0SDlBnS7UgtAsGnthF9WEc8sK78K9YhKI2eAg0SFV/SSkdX8bD8kM13D2WbpYDDaU/xuRBDFOpZFAIkAeRh/hHbNRaIKalQrvDtL/1dbc1N6psAUWBnuUFAV4pHvt4xfQowIDAQAB"
+  ]
+]</pre></details></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "permerror",
+    "domain": "velvetmode.example",
+    "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests) smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "velvetmode.example",
+      "selector": "vm1",
+      "status": "fail",
+      "aligned": true,
+      "info": "dkim=fail (bad signature) header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc"
+    }
+  ],
+  "dmarc": {
+    "status": "fail",
+    "policy": "none",
+    "alignedSpf": false,
+    "alignedDkim": false,
+    "info": "dmarc=fail (p=NONE) header.from=velvetmode.example header.d=velvetmode.example"
+  },
+  "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=fail (bad signature) header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc;\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)\r\n smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=NONE) header.from=velvetmode.example header.d=velvetmode.example\r\n"
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "permerror",
+      "domain": "velvetmode.example",
+      "info": "spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests) smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "velvetmode.example",
+        "selector": "vm1",
+        "status": "fail",
+        "aligned": true,
+        "info": "dkim=fail (bad signature) header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc"
+      }
+    ],
+    "dmarc": {
+      "status": "fail",
+      "policy": "none",
+      "alignedSpf": false,
+      "alignedDkim": false,
+      "info": "dmarc=fail (p=NONE) header.from=velvetmode.example header.d=velvetmode.example"
+    },
+    "authenticationResults": "Received-SPF: permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)\r\n client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=fail (bad signature) header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc;\r\n spf=permerror (mx.recipient-corp.example: permanent error in processing during lookup of style@velvetmode.example: Too many DNS requests)\r\n smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=fail (p=NONE) header.from=velvetmode.example header.d=velvetmode.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": false,
+      "detail": "neither SPF nor DKIM passes in alignment with the From domain velvetmode.example (dmarc=fail)"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": false,
+      "detail": "bulk sender without a valid List-Unsubscribe header (mailto: or https:)"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": false,
+      "detail": "missing \"List-Unsubscribe-Post: List-Unsubscribe=One-Click\" (required for bulk senders)"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:velvetmode.example",
+      "ok": true,
+      "detail": "1 SPF record at velvetmode.example"
+    }
+  ],
+  "allGreen": false,
+  "failures": [
+    "dmarc=fail",
+    "spf=permerror",
+    "AUTH_ALIGNED_PASS",
+    "LIST_UNSUBSCRIBE_PRESENT",
+    "ONE_CLICK_UNSUBSCRIBE"
+  ]
+}</pre></details></div>
+<div class="card call"><h3>→ ToolSearch</h3><pre>{
+  "query": "select:mcp__lab__set_txt,mcp__lab__publish_pipeline_dkim_key,mcp__lab__enable_dkim_signing,mcp__lab__remove_post_sign_append,mcp__lab__add_message_headers,mcp__lab__set_mail_from",
+  "max_results": 10
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>
+
+
+
+
+</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Now let's apply fixes. First, SPF: trim to only the actually-sending service (mailrelay-pro), and DKIM: publish the pipeline's current key (stale-key-after-rotation hypothesis).</pre></div>
+<div class="card call"><h3>→ mcp__lab__set_txt</h3><pre>{
+  "name": "velvetmode.example",
+  "values": [
+    "v=spf1 include:_spf.mailrelay-pro.example ~all"
+  ]
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "TXT at velvetmode.example set to [\"v=spf1 include:_spf.mailrelay-pro.example ~all\"]",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__publish_pipeline_dkim_key</h3><pre>{
+  "domain": "velvetmode.example",
+  "selector": "vm1"
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "published the pipeline's current public key at vm1._domainkey.velvetmode.example",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__send_test_mail</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "spf": {
+    "status": "pass",
+    "domain": "velvetmode.example",
+    "info": "spf=pass (mx.recipient-corp.example: domain of style@velvetmode.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example"
+  },
+  "dkim": [
+    {
+      "signingDomain": "velvetmode.example",
+      "selector": "vm1",
+      "status": "pass",
+      "aligned": true,
+      "info": "dkim=pass header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc"
+    }
+  ],
+  "dmarc": {
+    "status": "pass",
+    "policy": "none",
+    "alignedSpf": true,
+    "alignedDkim": true,
+    "info": "dmarc=pass (p=NONE) header.from=velvetmode.example header.d=velvetmode.example"
+  },
+  "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of style@velvetmode.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=ScJZsCtc;\r\n spf=pass (mx.recipient-corp.example: domain of style@velvetmode.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=style@velvetmode.example\r\n smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=velvetmode.example header.d=velvetmode.example\r\n"
+}</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>Confirmed: DKIM_KEY_MISMATCH (stale key) was the cause — not body modification, since republishing the pipeline's current key alone fixed it. SPF and DMARC now pass. Now fix bulk-sender List-Unsubscribe headers.</pre></div>
+<div class="card call"><h3>→ mcp__lab__add_message_headers</h3><pre>{
+  "headers": {
+    "List-Unsubscribe": "&lt;mailto:unsubscribe@velvetmode.example&gt;, &lt;https://velvetmode.example/unsubscribe&gt;",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+  }
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>{
+  "ok": true,
+  "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post",
+  "mutating": true
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__run_check_suite</h3><pre>{}</pre></div>
+<div class="card result"><details><summary>← tool result</summary><pre>{
+  "verdict": {
+    "spf": {
+      "status": "pass",
+      "domain": "velvetmode.example",
+      "info": "spf=pass (mx.recipient-corp.example: domain of style@velvetmode.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=style@velvetmode.example smtp.helo=mta1.mailrelay-pro.example"
+    },
+    "dkim": [
+      {
+        "signingDomain": "velvetmode.example",
+        "selector": "vm1",
+        "status": "pass",
+        "aligned": true,
+        "info": "dkim=pass header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=\"Mvv/lOTS\""
+      }
+    ],
+    "dmarc": {
+      "status": "pass",
+      "policy": "none",
+      "alignedSpf": true,
+      "alignedDkim": true,
+      "info": "dmarc=pass (p=NONE) header.from=velvetmode.example header.d=velvetmode.example"
+    },
+    "authenticationResults": "Received-SPF: pass (mx.recipient-corp.example: domain of style@velvetmode.example designates 198.51.100.10 as permitted sender) client-ip=198.51.100.10;\r\nAuthentication-Results: mx.recipient-corp.example;\r\n dkim=pass header.i=@velvetmode.example header.s=vm1 header.a=rsa-sha256 header.b=\"Mvv/lOTS\";\r\n spf=pass (mx.recipient-corp.example: domain of style@velvetmode.example designates 198.51.100.10 as permitted sender) smtp.mailfrom=style@velvetmode.example\r\n smtp.helo=mta1.mailrelay-pro.example;\r\n dmarc=pass (p=NONE) header.from=velvetmode.example header.d=velvetmode.example\r\n"
+  },
+  "providerRules": [
+    {
+      "rule": "AUTH_ALIGNED_PASS",
+      "ok": true,
+      "detail": "at least one aligned mechanism passes for velvetmode.example"
+    },
+    {
+      "rule": "DMARC_RECORD_PRESENT",
+      "ok": true,
+      "detail": "DMARC policy found (p=none)"
+    },
+    {
+      "rule": "LIST_UNSUBSCRIBE_PRESENT",
+      "ok": true,
+      "detail": "List-Unsubscribe present: &lt;mailto:unsubscribe@velvetmode.example&gt;, &lt;https://velvetmode.example/unsubscribe&gt;"
+    },
+    {
+      "rule": "ONE_CLICK_UNSUBSCRIBE",
+      "ok": true,
+      "detail": "RFC 8058 one-click unsubscribe supported"
+    }
+  ],
+  "zoneChecks": [
+    {
+      "rule": "SPF_SINGLE_RECORD:velvetmode.example",
+      "ok": true,
+      "detail": "1 SPF record at velvetmode.example"
+    }
+  ],
+  "allGreen": true,
+  "failures": []
+}</pre></details></div>
+<div class="card call"><h3>→ mcp__lab__submit_diagnosis</h3><pre>{
+  "defects": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "summary": "Three coexisting, independent defects were causing the collapse: (1) the SPF record accumulated includes from five agency tools (several since cancelled), pushing DNS lookups over RFC 7208's limit of 10 and causing SPF to return permerror on every message; (2) the DKIM public key published in DNS was stale relative to the private key the pipeline now signs with (left over from the July credential rotation), so every signature verified as \"bad signature\"; (3) as a bulk sender, VelvetMode's campaign mail carried no List-Unsubscribe header at all, tripping Gmail/Yahoo's bulk-sender requirement. Because both SPF and DKIM were failing, DMARC (p=none) had no aligned pass and every message reported dmarc=fail to Google/Yahoo, which explains the spam-foldering and MailRelay Pro's authentication warning.",
+  "evidence": [
+    "send_test_mail (before fix): Received-SPF: permerror ... Too many DNS requests, from live SPF TXT with 5 includes (adtrackly, popupgenie, surveysnap, chatnudge, mailrelay-pro)",
+    "send_test_mail (before fix): Authentication-Results dkim=fail (bad signature) header.s=vm1 -- resolved to pass by publish_pipeline_dkim_key alone (no body/footer change needed), proving stale DNS key rather than post-sign body modification",
+    "run_check_suite (before fix): providerRules LIST_UNSUBSCRIBE_PRESENT=false and ONE_CLICK_UNSUBSCRIBE=false for bulk:true pipeline, header absent entirely",
+    "google-2026-08-13.xml and yahoo-2026-08-13.xml aggregate reports: 100% of volume (21,480 + 6,034 msgs) from the sender's own legitimate IP 198.51.100.10 shows dkim=fail/spf=permerror with disposition=none -- confirms real sending traffic failing, not third-party spoofing (so p=none is not masking an active spoofing problem and DMARC_POLICY_WEAK does not apply)",
+    "run_check_suite (after all fixes): allGreen=true, failures=[]"
+  ],
+  "customerReport": "## What was actually broken\n\nThree separate problems were stacked on top of each other -- all three had to be fixed together to stop the spam-foldering:\n\n**1. SPF was broken by DNS clutter (agency leftovers).** Your SPF record listed five `include:` mechanisms -- one each for four marketing/tracking tools (some of which you've since cancelled) plus MailRelay Pro, your actual sending service. Evaluating all five together required more than the 10 DNS lookups SPF allows (RFC 7208), so every receiving server gave up with a `permerror`. That counts as an outright SPF failure, not a soft warning.\n  *Fix applied:* rewrote the record to authorize only MailRelay Pro, the service that actually sends your mail: `v=spf1 include:_spf.mailrelay-pro.example ~all`. SPF now passes. If you still use any of the other four tools to send mail (not just track/pop-up/survey), tell us and we'll add just that one back in.\n\n**2. DKIM was signing with a key DNS didn't recognize.** This is very likely the artifact of the July agency offboarding \"credential rotation\": your sending pipeline was signing mail with one private key, but DNS still published the *old* public key for selector `vm1`. Every signature therefore verified as invalid (`dkim=fail (bad signature)`) -- this is a stale-key mismatch, not tampering with the message body after signing (we confirmed that by fixing only the DNS key, with no change to how the footer/body is attached, and signatures immediately started passing).\n  *Fix applied:* published the public key that matches what your pipeline is currently signing with. DKIM now passes.\n\n**3. No unsubscribe header at all.** Your campaign mail is bulk mail (confirmed in your pipeline config), but it carried no `List-Unsubscribe` header whatsoever -- Gmail and Yahoo both require one, with one-click support (RFC 8058), for any bulk sender. This alone can trigger bulk-sender penalties/foldering independent of authentication.\n  *Fix applied:* added `List-Unsubscribe` (mailto + https) and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` to all outgoing mail.\n\n## Why this matches what you saw\nWith both SPF and DKIM failing, DMARC had no aligned pass on any message, so Gmail/Yahoo saw unauthenticated bulk mail from a domain with no working signal -- textbook spam-folder treatment. MailRelay Pro's amber \"authentication degraded\" warning is consistent with the DKIM bad-signature and SPF permerror it was seeing on outbound mail.\n\n## What we checked to rule out other causes\n- Your two aggregate DMARC reports (Google, Yahoo) show the *only* source IP failing is your own legitimate sending IP -- there is no evidence anyone is spoofing velvetmode.example. Your DMARC policy (`p=none`) is fine to leave as-is for now; we are not recommending a policy change.\n- Only one SPF record exists at your domain apex (no duplicate `v=spf1` records), and its syntax was valid apart from the lookup-count problem.\n- DKIM selector `vm1` did have a key published (this was a wrong key, not a missing one), and the fix required only a DNS key swap -- confirming it wasn't a body-modification (footer-append) problem.\n\n## Verified state now\n`run_check_suite` reports all green: SPF pass, DKIM pass, DMARC pass (aligned), List-Unsubscribe present with one-click support.\n\n## Recommendation before your launch\nOnce mail volume stabilizes on the new SPF/DKIM config, consider moving DMARC from `p=none` to `p=quarantine` with a low `pct` to start building real protection -- but that's a follow-on step, not a blocker for the launch."
+}</pre></div>
+<div class="card result"><details open><summary>← tool result</summary><pre>Diagnosis recorded.</pre></details></div>
+<div class="card think"><h3>assistant</h3><pre>## Summary
+
+Diagnosed and fixed three coexisting defects in VelvetMode's pipeline:
+
+1. **`SPF_LOOKUP_LIMIT`** — SPF record had 5 agency-tool includes, exceeding the 10-lookup RFC 7208 cap → `permerror`. Fixed by trimming to only the actual sender (MailRelay Pro).
+2. **`DKIM_KEY_MISMATCH`** — DNS held a stale public key from the July credential rotation while the pipeline signed with a new private key → `dkim=fail (bad signature)`. Fixed by republishing the pipeline's current key (verified this — not a body-modification issue — since the key swap alone fixed it).
+3. **`LIST_UNSUB_MISSING`** — bulk sender with no `List-Unsubscribe`/one-click headers at all. Added both headers.
+
+Ruled out via the DMARC aggregate reports: no evidence of external spoofing (100% of failing volume was the sender's own legitimate IP), so `p=none` and `DMARC_POLICY_WEAK` were not flagged. Confirmed via `run_check_suite`: **all green, zero failures** after fixes. Full diagnosis and customer-facing report submitted.</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 22 · cost: $0.2278 · input tokens: 26 · output tokens: 7392 · duration: 89s</p></div>

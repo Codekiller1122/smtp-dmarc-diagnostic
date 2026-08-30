@@ -50,7 +50,7 @@ export async function writeReport(workDir: string, inputs: ReportInputs): Promis
 
 ## Diagnosis
 
-${inputs.customerReport?.trim() || inputs.summary.trim() || '_No diagnosis text provided._'}
+${(inputs.customerReport?.trim() || inputs.summary.trim() || '_No diagnosis text provided._').replace(/^(#{1,2}) /gm, '### ')}
 
 **Defect codes:** ${inputs.defects.length ? inputs.defects.map(d => `\`${d}\``).join(', ') : '_none reported_'}
 

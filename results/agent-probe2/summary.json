@@ -1,0 +1,66 @@
+{
+  "runId": "agent-probe2",
+  "arm": "agent",
+  "model": "claude-sonnet-5",
+  "trials": 1,
+  "cases": [
+    "c11-forwarder-trap",
+    "c12-agency-pileup"
+  ],
+  "microPrecision": 1,
+  "microRecall": 1,
+  "microF1": 1,
+  "resolvedRate": 1,
+  "totalCostUsd": 0.44185779999999997,
+  "totalWallMs": 219089,
+  "scores": [
+    {
+      "caseId": "c11-forwarder-trap",
+      "gold": [
+        "NONE"
+      ],
+      "predicted": [
+        "NONE"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 0,
+      "trial": 1,
+      "costUsd": 0.2030084,
+      "wallMs": 98447,
+      "turns": 19
+    },
+    {
+      "caseId": "c12-agency-pileup",
+      "gold": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "predicted": [
+        "SPF_LOOKUP_LIMIT",
+        "DKIM_KEY_MISMATCH",
+        "LIST_UNSUB_MISSING"
+      ],
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "resolved": true,
+      "resolutionDetail": "all checks green",
+      "mutations": 3,
+      "trial": 1,
+      "costUsd": 0.2388494,
+      "wallMs": 120642,
+      "turns": 22
+    }
+  ]
+}

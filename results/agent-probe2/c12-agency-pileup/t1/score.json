@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.2388494,
+  "wallMs": 120642,
+  "turns": 22,
+  "armSummary": "Three years of agency churn left velvetmode.example's SPF record chained through five vendor includes (two of them cancelled tools) that add up to 11 DNS lookups — one over RFC 7208's limit — so every SPF check returns permerror regardless of who is actually sending. Independently, July's credential rotation regenerated MailRelay Pro's DKIM signing key without republishing the new public key at vm1._domainkey.velvetmode.example, so every signature now fails verification against the stale key still in DNS. With both aligned mechanisms broken, DMARC has nothing to pass on, which is exactly what Gmail/Yahoo and MailRelay Pro's \"authentication degraded\" warning are reacting to. Separately, outgoing bulk mail carries no List-Unsubscribe header at all, tripping Gmail/Yahoo's one-click bulk-sender requirement."
+}

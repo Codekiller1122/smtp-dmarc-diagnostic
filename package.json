@@ -10,6 +10,7 @@
     "eval": "tsx src/eval/run.ts",
     "compare": "tsx src/eval/compare.ts",
     "render-trajectory": "tsx src/eval/render-trajectory.ts",
+    "export-results": "tsx src/eval/export-results.ts",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

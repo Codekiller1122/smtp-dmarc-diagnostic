@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 1,
+  "costUsd": 0.2030084,
+  "wallMs": 98447,
+  "turns": 19,
+  "armSummary": "Papertrail's DNS and sending pipeline are configured correctly and pass every check: single valid SPF record, a published DMARC policy, and a DKIM key/signature that verify and align. The AP manager's warning is a side effect of her own IT department's forwarding setup (an old alumni-association forwarder), which relays from an IP not listed in Papertrail's SPF record — that's expected forwarder behavior, not a Papertrail misconfiguration, and DMARC still passes overall because the DKIM signature (which forwarding doesn't touch) is aligned and valid."
+}

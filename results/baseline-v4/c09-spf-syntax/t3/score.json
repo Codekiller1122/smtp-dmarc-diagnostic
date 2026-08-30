@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.0250304,
+  "wallMs": 23587,
+  "turns": 1,
+  "armSummary": "The DNS 'cleanup' introduced a typo in your domain's SPF record: it uses the mechanism 'ipv4:' instead of the valid 'ip4:', which is unparseable and causes a permerror (matching the '550 SPF check failed - permanent error' bounce and the permerror seen in the Microsoft DMARC report). Separately, your sending pipeline isn't DKIM-signing at all (dkim: [] in the pipeline config), so once SPF permerrors, there's no DKIM signature to fall back on and DMARC fails outright — that combination is why Outlook/Gmail are bouncing or junking receipts. Your envelope MAIL FROM is already aligned with the From domain, so once SPF syntax is fixed and DKIM signing is turned on, DMARC will pass cleanly."
+}

@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c07-no-dmarc-newsletter\t2\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DMARC_MISSING", "LIST_UNSUB_MISSING"],
+  "summary": "Your SPF and DKIM are actually configured correctly and aligned (mail is sent from sunset-yoga.example, authorized by the included SPF record, and signed with a matching DKIM key for that same domain), so authentication itself isn't the problem. The real gap is that you never published a DMARC record for sunset-yoga.example — that's why your IT friend found no aggregate reports, and it's also why Gmail/Yahoo, which since February have enforced bulk-sender requirements (DMARC record + one-click unsubscribe) for anyone sending 5,000+ messages/day, are now routing your mail to spam or flagging it. Your messages also carry no List-Unsubscribe header at all, which is the second bulk-sender requirement you're failing. Publishing a DMARC record and adding a compliant one-click List-Unsubscribe header will resolve both issues.",
+  "actions": [
+    {"action": "set_txt", "name": "_dmarc.sunset-yoga.example", "values": ["v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@sunset-yoga.example; fo=1"]},
+    {"action": "add_message_headers", "headers": {"List-Unsubscribe": "&lt;mailto:unsubscribe@sunset-yoga.example&gt;, &lt;https://sunset-yoga.example/unsubscribe?member=%member_id%&gt;", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0378 · input tokens: 2 · output tokens: 3224 · duration: 41s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at _dmarc.sunset-yoga.example set to [\"v=DMARC1; p=quarantine; rua=mailto:dmarc-reports@sunset-yoga.example; fo=1\"]"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post"
+  }
+]</pre></div>

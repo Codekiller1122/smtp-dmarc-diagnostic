@@ -1,0 +1,45 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c07-no-dmarc-newsletter\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["DMARC_MISSING", "LIST_UNSUB_MISSING"],
+  "summary": "SPF and DKIM are actually healthy: the envelope sender (schedule@sunset-yoga.example) and DKIM signature (d=sunset-yoga.example, selector sy1) are both aligned with the From domain, the SPF record correctly authorizes MailRelay Pro's sending IP, and the published DKIM key matches the pipeline's current key. The real problem is that sunset-yoga.example has never published a DMARC record — that's also why no weekly aggregate reports exist for your friend to review. Google and Yahoo's 2024+ bulk-sender rules require any domain sending this volume to publish DMARC (even p=none) and to include a valid, one-click List-Unsubscribe header; lacking both is what triggered Gmail's spam-foldering/warning banners in February and Yahoo's more recently.",
+  "actions": [
+    {
+      "action": "set_txt",
+      "name": "_dmarc.sunset-yoga.example",
+      "values": ["v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@sunset-yoga.example"]
+    },
+    {
+      "action": "add_message_headers",
+      "headers": {
+        "List-Unsubscribe": "&lt;mailto:unsubscribe@sunset-yoga.example&gt;, &lt;https://sunset-yoga.example/unsubscribe&gt;",
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+      }
+    }
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0685 · input tokens: 2 · output tokens: 4418 · duration: 46s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at _dmarc.sunset-yoga.example set to [\"v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc-reports@sunset-yoga.example\"]"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post"
+  }
+]</pre></div>

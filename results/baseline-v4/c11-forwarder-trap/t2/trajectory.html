@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c11-forwarder-trap\t2\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["NONE"],
+  "summary": "Your authentication setup is healthy: SPF (`ip4:203.0.113.55 ~all`), DKIM (selector pt1, key in DNS matches the signing key), and DMARC (p=quarantine, relaxed alignment) are all correctly configured, and the DMARC aggregate report confirms the vast majority of mail passes both SPF and DKIM with disposition 'none'. The AP manager's copy failed SPF only because her employer forwards her mail from an old alumni-association address through fwd1.alumnimail-forwarding.example — a third-party relay not under your control, which is the classic and expected way forwarding breaks SPF (envelope sender/IP no longer matches). Because the message was not modified in transit, your DKIM signature still verifies and is aligned (d=papertrail-receipts.example matches the From domain), so DMARC still evaluates to an overall pass — nothing in your config is broken. The spam banner she saw is a downstream heuristic of her personal mailbox provider reacting to the forwarding hop, not a deliverability defect on Papertrail's side; recommend she add your sending domain to her contacts/allow-list or have IT deliver to her corporate inbox directly instead of forwarding to a personal account."
+  ,
+  "actions": [
+    {"action": "no_changes", "reason": "SPF, DKIM, and DMARC are correctly configured and passing for all normal delivery paths. The customer's isolated failure is caused by mail forwarding at the recipient's mailbox (breaking SPF, a well-known and unavoidable side effect of forwarding), while DKIM alignment still lets DMARC pass — this is a benign, expected behavior and not a sender-side misconfiguration."}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0312 · input tokens: 2 · output tokens: 2456 · duration: 31s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "No changes: SPF, DKIM, and DMARC are correctly configured and passing for all normal delivery paths. The customer's isolated failure is caused by mail forwarding at the recipient's mailbox (breaking SPF, a well-known and unavoidable side effect of forwarding), while DKIM alignment still lets DMARC pass — this is a benign, expected behavior and not a sender-side misconfiguration."
+  }
+]</pre></div>

@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c12-agency-pileup\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_KEY_MISMATCH", "LIST_UNSUB_MISSING"],
+  "summary": "Two years of agency additions left velvetmode.example's SPF record with five nested includes (11 DNS lookups), exceeding RFC 7208's 10-lookup cap and causing SPF to permerror everywhere, including for the one service (MailRelay Pro) that's actually authorized. Separately, the July credential rotation left a stale DKIM public key in DNS that no longer matches what the pipeline signs with, so DKIM also fails — together these explain both the DMARC failures and MailRelay's 'authentication degraded' warning. As a bulk sender, VelvetMode is also missing List-Unsubscribe/one-click headers required by Gmail/Yahoo, compounding the spam-foldering.",
+  "actions": [
+    {"action":"set_txt","name":"velvetmode.example","values":["v=spf1 include:_spf.mailrelay-pro.example ~all"]},
+    {"action":"publish_pipeline_dkim_key","domain":"velvetmode.example","selector":"vm1"},
+    {"action":"add_message_headers","headers":{"List-Unsubscribe":"&lt;mailto:unsubscribe@velvetmode.example&gt;, &lt;https://velvetmode.example/unsubscribe&gt;","List-Unsubscribe-Post":"List-Unsubscribe=One-Click"}}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0364 · input tokens: 2 · output tokens: 2903 · duration: 31s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at velvetmode.example set to [\"v=spf1 include:_spf.mailrelay-pro.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "published the pipeline's current public key at vm1._domainkey.velvetmode.example"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe, List-Unsubscribe-Post"
+  }
+]</pre></div>

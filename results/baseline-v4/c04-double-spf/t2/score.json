@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0400216,
+  "wallMs": 39068,
+  "turns": 1,
+  "armSummary": "The SurveySnap onboarding added a second 'v=spf1' TXT record on luxe-interiors.example instead of being merged into the existing one; RFC 7208 treats multiple SPF records at the same name as a permerror, which is exactly what Google's DMARC report shows (spf=permerror) even though DKIM still passes — this authentication instability is very likely driving Gmail's reputation-based rate limiting and Promotions/Spam placement. Separately, the footer-only unsubscribe change left a List-Unsubscribe header in place but without the List-Unsubscribe-Post header, so the message doesn't meet Gmail/Yahoo's one-click bulk-sender requirement, which independently hurts inbox placement for your ~120k/week bulk volume. DKIM itself is healthy (selector li1's DNS key matches the signing key and body hash verifies), so no signing changes are needed there."
+}

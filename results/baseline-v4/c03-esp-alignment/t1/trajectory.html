@@ -1,0 +1,38 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c03-esp-alignment\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DMARC_ALIGNMENT_SPF", "DMARC_ALIGNMENT_DKIM"],
+  "summary": "SPF and DKIM are individually passing, but both authenticated identities belong to the ESP's own domain (mailrelay-pro.example) rather than novapay.example, so neither passes DMARC's identifier-alignment check against the visible From: novapay.example — this is why DMARC fails even though the ESP dashboard shows green SPF/DKIM. To fix this you need custom-domain (branded) sending: DKIM must sign as d=novapay.example, and the envelope MAIL FROM must use a novapay.example subdomain whose SPF record authorizes MailRelay Pro's sending IPs.",
+  "actions": [
+    {"action": "enable_dkim_signing", "domain": "novapay.example", "selector": "mrp2026"},
+    {"action": "set_mail_from", "address": "bounces@bounce.novapay.example"},
+    {"action": "set_txt", "name": "bounce.novapay.example", "values": ["v=spf1 include:_spf.mailrelay-pro.example -all"]}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0528 · input tokens: 2 · output tokens: 2208 · duration: 25s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=novapay.example s=mrp2026; public key published at mrp2026._domainkey.novapay.example"
+  },
+  {
+    "ok": true,
+    "detail": "envelope MAIL FROM set to bounces@bounce.novapay.example"
+  },
+  {
+    "ok": true,
+    "detail": "TXT at bounce.novapay.example set to [\"v=spf1 include:_spf.mailrelay-pro.example -all\"]"
+  }
+]</pre></div>

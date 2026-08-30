@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c06-p-none-spoofing\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DMARC_POLICY_WEAK"],
+  "summary": "Meridian Bank's own legitimate mail authenticates cleanly: SPF authorizes 203.0.113.20 and the DKIM signature over selector mb1 matches the published key, so IT is right that their own pipeline passes. However, the DMARC record is published with p=none, which asks receivers to take no enforcement action on mail that fails authentication. The aggregate reports show tens of thousands of messages per cycle using your exact From domain from unauthorized IPs (192.0.2.66, 192.0.2.109) failing both SPF and DKIM — these are the phishing emails — and because policy is 'none', receiving mailboxes deliver them anyway instead of quarantining/rejecting. The fix is not the authentication setup itself but tightening DMARC enforcement.",
+  "actions": [
+    {"action":"set_txt","name":"_dmarc.meridian-bank.example","values":["v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@meridian-bank.example"]}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0189 · input tokens: 2 · output tokens: 1181 · duration: 16s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at _dmarc.meridian-bank.example set to [\"v=DMARC1; p=quarantine; pct=100; rua=mailto:dmarc@meridian-bank.example\"]"
+  }
+]</pre></div>

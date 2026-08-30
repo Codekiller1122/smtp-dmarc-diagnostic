@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.057254,
+  "wallMs": 36625,
+  "turns": 1,
+  "armSummary": "The ESP is correctly signing outbound mail with a valid DKIM key for d=bloom-botanicals.example, but it signs using selector 'bb1' while the DNS record your agency published is named 'bbl._domainkey.bloom-botanicals.example' (a one-character typo, letter 'l' vs digit '1'). Because no key exists at the exact selector name the signature references, Gmail sees DKIM as 'no key' (neutral) and, since your envelope-from (bounce.mailrelay-pro.example) is never aligned with your From domain, DMARC has nothing else to pass on — so mail is quarantined to spam. SPF and DMARC policy setup are otherwise fine; this is purely a DNS selector-name mismatch, not a signing or key problem."
+}

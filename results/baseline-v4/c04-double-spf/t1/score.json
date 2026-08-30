@@ -1,0 +1,25 @@
+{
+  "caseId": "c04-double-spf",
+  "gold": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_MULTIPLE_RECORDS",
+    "ONE_CLICK_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.065075,
+  "wallMs": 42071,
+  "turns": 1,
+  "armSummary": "The SurveySnap onboarding added a second standalone 'v=spf1' TXT record at luxe-interiors.example instead of merging into the existing record — publishing two SPF records at one name is a permanent RFC 7208 violation that yields spf=permerror, exactly what Google's aggregate report shows. Because your DKIM signature (d=luxe-interiors.example, selector li1) is aligned and still passes, DMARC itself isn't failing yet, but the broken SPF is very likely contributing to Gmail's reputation-based rate limiting and Promotions/spam placement, and leaves you with no SPF safety net if DKIM ever breaks. Separately, your List-Unsubscribe header lacks the required List-Unsubscribe-Post (RFC 8058 one-click) value, which violates Google/Yahoo's 2024 bulk-sender rules and independently hurts inbox placement/spam classification at this volume (~120k/wk) — this is unrelated to the footer-text unsubscribe wording change, which is not itself a defect since the header is still present. DKIM itself is healthy (published key matches the signing key, body hash verifies, no post-sign body tampering)."
+}

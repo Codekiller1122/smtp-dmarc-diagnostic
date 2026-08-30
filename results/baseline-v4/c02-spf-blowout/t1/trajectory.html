@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c02-spf-blowout\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_MISSING"],
+  "summary": "Each vendor's 'just add our include' advice was individually reasonable, but stacked together the SPF chain (HelpdeskHQ→2 sub-includes, CRMCloud→3, BillingBot→2, MailRelay Pro→1 nested) requires 12 DNS lookups, blowing past RFC 7208's 10-lookup cap and forcing a hard 'permerror' — which many receivers (including Microsoft) treat as an outright SPF fail, regardless of whether the sending IP is actually listed. Compounding this, TrailForge never enabled DKIM signing, so once SPF permerrors there is no second authentication leg to save DMARC alignment, and mail lands in junk/bounces. Flattening the SPF record to direct IPs (removing the nested includes) and turning on DKIM signing will resolve both issues.",
+  "actions": [
+    {"action":"set_txt","name":"trailforge.example","values":["v=spf1 ip4:198.51.100.10 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.20 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.40 ip4:192.0.2.41 ~all"]},
+    {"action":"enable_dkim_signing","domain":"trailforge.example","selector":"mailrelay"}
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0663 · input tokens: 2 · output tokens: 4226 · duration: 45s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at trailforge.example set to [\"v=spf1 ip4:198.51.100.10 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.20 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.40 ip4:192.0.2.41 ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=trailforge.example s=mailrelay; public key published at mailrelay._domainkey.trailforge.example"
+  }
+]</pre></div>

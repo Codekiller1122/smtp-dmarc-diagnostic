@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.066299,
+  "wallMs": 46379,
+  "turns": 1,
+  "armSummary": "Each vendor's 'just add our include' advice was individually reasonable, but stacked together the SPF chain (HelpdeskHQ→2 sub-includes, CRMCloud→3, BillingBot→2, MailRelay Pro→1 nested) requires 12 DNS lookups, blowing past RFC 7208's 10-lookup cap and forcing a hard 'permerror' — which many receivers (including Microsoft) treat as an outright SPF fail, regardless of whether the sending IP is actually listed. Compounding this, TrailForge never enabled DKIM signing, so once SPF permerrors there is no second authentication leg to save DMARC alignment, and mail lands in junk/bounces. Flattening the SPF record to direct IPs (removing the nested includes) and turning on DKIM signing will resolve both issues."
+}

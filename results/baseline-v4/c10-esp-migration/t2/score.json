@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.031482,
+  "wallMs": 29404,
+  "turns": 1,
+  "armSummary": "The SPF record at fernwave.example still only includes the old MailRelay range and was never updated to include Blastwave's sending IP (198.51.100.77), so SPF evaluates to softfail for all Blastwave-sent mail. Separately, Blastwave DKIM-signs as d=blastwave.example rather than fernwave.example, so even though the DKIM signature cryptographically verifies, it doesn't align with the From: header domain under DMARC. With both SPF and DKIM failing alignment, DMARC (p=quarantine) is disposing all mail to spam/junk — exactly what Outlook is doing, and Gmail's question-mark avatar is the classic 'unauthenticated sender' indicator."
+}

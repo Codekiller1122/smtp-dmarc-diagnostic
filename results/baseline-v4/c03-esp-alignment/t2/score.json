@@ -1,0 +1,25 @@
+{
+  "caseId": "c03-esp-alignment",
+  "gold": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.041161199999999995,
+  "wallMs": 38708,
+  "turns": 1,
+  "armSummary": "Both authentication mechanisms cryptographically pass, but neither identity is aligned with the From: domain novapay.example: the envelope/return-path domain is bounce.mailrelay-pro.example and the DKIM signature uses d=mailrelay-pro.example, both organizationally distinct from novapay.example. Since the DMARC policy specifies relaxed alignment (adkim=r/aspf=r), Google and Yahoo correctly evaluate DMARC as failing (as shown by policy_evaluated dkim=fail/spf=fail in the aggregate reports) even though the ESP dashboard shows raw SPF/DKIM as PASS. Quarantine will continue until at least one authenticated identity (ideally both) is brought into alignment with novapay.example."
+}

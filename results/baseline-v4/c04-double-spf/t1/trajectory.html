@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c04-double-spf\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_MULTIPLE_RECORDS", "ONE_CLICK_UNSUB_MISSING"],
+  "summary": "The SurveySnap onboarding added a second standalone 'v=spf1' TXT record at luxe-interiors.example instead of merging into the existing record — publishing two SPF records at one name is a permanent RFC 7208 violation that yields spf=permerror, exactly what Google's aggregate report shows. Because your DKIM signature (d=luxe-interiors.example, selector li1) is aligned and still passes, DMARC itself isn't failing yet, but the broken SPF is very likely contributing to Gmail's reputation-based rate limiting and Promotions/spam placement, and leaves you with no SPF safety net if DKIM ever breaks. Separately, your List-Unsubscribe header lacks the required List-Unsubscribe-Post (RFC 8058 one-click) value, which violates Google/Yahoo's 2024 bulk-sender rules and independently hurts inbox placement/spam classification at this volume (~120k/wk) — this is unrelated to the footer-text unsubscribe wording change, which is not itself a defect since the header is still present. DKIM itself is healthy (published key matches the signing key, body hash verifies, no post-sign body tampering)." ,
+  "actions": [
+    {"action":"set_txt","name":"luxe-interiors.example","values":["v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all"]},
+    {"action":"add_message_headers","headers":{"List-Unsubscribe-Post":"List-Unsubscribe=One-Click"}}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0651 · input tokens: 2 · output tokens: 3694 · duration: 41s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at luxe-interiors.example set to [\"v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe-Post"
+  }
+]</pre></div>

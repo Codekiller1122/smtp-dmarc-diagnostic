@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c04-double-spf\t2\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>```json
+{
+  "defects": ["SPF_MULTIPLE_RECORDS", "ONE_CLICK_UNSUB_MISSING"],
+  "summary": "The SurveySnap onboarding added a second 'v=spf1' TXT record on luxe-interiors.example instead of being merged into the existing one; RFC 7208 treats multiple SPF records at the same name as a permerror, which is exactly what Google's DMARC report shows (spf=permerror) even though DKIM still passes — this authentication instability is very likely driving Gmail's reputation-based rate limiting and Promotions/Spam placement. Separately, the footer-only unsubscribe change left a List-Unsubscribe header in place but without the List-Unsubscribe-Post header, so the message doesn't meet Gmail/Yahoo's one-click bulk-sender requirement, which independently hurts inbox placement for your ~120k/week bulk volume. DKIM itself is healthy (selector li1's DNS key matches the signing key and body hash verifies), so no signing changes are needed there.",
+  "actions": [
+    {"action":"set_txt","name":"luxe-interiors.example","values":["v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all"]},
+    {"action":"add_message_headers","headers":{"List-Unsubscribe-Post":"List-Unsubscribe=One-Click"}}
+  ]
+}
+```</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0400 · input tokens: 2 · output tokens: 3362 · duration: 38s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at luxe-interiors.example set to [\"v=spf1 include:_spf.mailrelay-pro.example include:_spf.surveysnap.example ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "headers added: List-Unsubscribe-Post"
+  }
+]</pre></div>

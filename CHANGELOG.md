@@ -168,6 +168,23 @@ completeness rule. Taxonomy is shared task spec, so the baseline gets a final
 re-run (v4) as the canonical target, and the agent iterates (v2) with a
 matching completeness emphasis in its instructions.
 
+## 8. Baseline v4 — the one-shot saturates diagnosis on complete evidence
+
+**Evidence:** `runs/baseline-v4/summary.json` (→ `results/baseline-v4/`) —
+micro-P/R/F1 **1.000 / 1.000 / 1.000**, resolution 97% (35/36), $1.48. The
+single failure is instructive: on c09 t1 the baseline diagnosed perfectly and
+then emitted ZERO remediation actions — correct analysis, incomplete output,
+and nothing in a one-shot pipeline notices, because nothing re-checks.
+
+**Learning:** with complete, clean evidence and an unambiguous taxonomy, the
+one-shot frontier baseline is at the diagnosis ceiling. The honest conclusion
+is not "agents don't help"; it is that this tier of the eval measures
+*reading*, and complete evidence is a luxury the real user rarely has. Two
+implications follow: (1) the agent's measurable edge on this tier is verified
+remediation and output completeness, not diagnosis; (2) the eval needs a tier
+that models the actual customer — sparse evidence — where information must be
+*acquired*, not just read. That tier is entry 10.
+
 ---
 
 _Further agent iterations follow as they happen._

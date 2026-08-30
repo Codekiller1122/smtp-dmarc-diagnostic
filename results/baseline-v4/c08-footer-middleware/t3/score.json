@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.016478600000000003,
+  "wallMs": 16940,
+  "turns": 1,
+  "armSummary": "The gateway appliance that adds the attorney-client disclaimer appends the footer text to the message body *after* DKIM signing occurs, so the signed body hash no longer matches the delivered body and DKIM verification fails at every receiving mailbox. Because the envelope-from (bounce.mailrelay-pro.example) is never SPF-aligned with claritylegal.example, DKIM was the only alignment path for DMARC, so this single broken signature causes DMARC to fail and the messages to be quarantined as spam at Gmail/Outlook. SPF, DKIM key publication, and DMARC policy are all otherwise correctly configured — the vendor's appliance is not 'transparent to authentication' as claimed; it mutates the body post-signature. The DNS-published DKIM key already matches what the pipeline signs with, confirming this is a body-modification issue, not a key or selector problem."
+}

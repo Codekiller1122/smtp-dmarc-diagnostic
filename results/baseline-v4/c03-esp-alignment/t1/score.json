@@ -1,0 +1,25 @@
+{
+  "caseId": "c03-esp-alignment",
+  "gold": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.052775999999999997,
+  "wallMs": 26248,
+  "turns": 1,
+  "armSummary": "SPF and DKIM are individually passing, but both authenticated identities belong to the ESP's own domain (mailrelay-pro.example) rather than novapay.example, so neither passes DMARC's identifier-alignment check against the visible From: novapay.example — this is why DMARC fails even though the ESP dashboard shows green SPF/DKIM. To fix this you need custom-domain (branded) sending: DKIM must sign as d=novapay.example, and the envelope MAIL FROM must use a novapay.example subdomain whose SPF record authorizes MailRelay Pro's sending IPs."
+}

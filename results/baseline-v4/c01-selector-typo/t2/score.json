@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.041162199999999996,
+  "wallMs": 37422,
+  "turns": 1,
+  "armSummary": "The ESP signs mail with selector 'bb1' (d=bloom-botanicals.example, s=bb1), but the DNS record was published under the misspelled name 'bbl._domainkey.bloom-botanicals.example' (letter 'l' instead of digit '1'). Gmail's lookup for bb1._domainkey.bloom-botanicals.example finds nothing, so DKIM comes back neutral/no-key, exactly as shown in the DMARC aggregate report. Because the envelope-sender domain (bounce.mailrelay-pro.example) is intentionally unaligned and DKIM is the only aligned identity by design, this single selector typo is enough to fail DMARC and push the mail to quarantine/spam. SPF itself and the DMARC policy are configured correctly and need no changes."
+}

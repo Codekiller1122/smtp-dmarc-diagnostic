@@ -1,0 +1,23 @@
+{
+  "caseId": "c01-selector-typo",
+  "gold": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "predicted": [
+    "DKIM_SELECTOR_MISSING"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.04013219999999999,
+  "wallMs": 41491,
+  "turns": 1,
+  "armSummary": "The DKIM signature MailRelay Pro attaches uses selector 'bb1' (digit one), but the agency published the public key under 'bbl' (letter L) — a one-character selector typo. Receiving servers (including Gmail) look up bb1._domainkey.bloom-botanicals.example, find no record, and treat DKIM as unsigned ('no key'), which breaks DMARC alignment since the envelope-from domain (bounce.mailrelay-pro.example) is not aligned with bloom-botanicals.example either. Because this is purely a DNS selector-name typo (the public key value itself is correct), republishing it under the exact selector 'bb1' will restore an aligned DKIM pass and DMARC quarantine will stop triggering."
+}

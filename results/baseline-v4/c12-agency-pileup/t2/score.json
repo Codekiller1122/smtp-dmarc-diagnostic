@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 2,
+  "costUsd": 0.059355599999999994,
+  "wallMs": 64752,
+  "turns": 1,
+  "armSummary": "Your SPF record still includes five agency/marketing-tool SPF chains (adtrackly, popupgenie, surveysnap, chatnudge, mailrelay-pro), which together require 11 DNS lookups — over RFC 7208's 10-lookup cap — so SPF returns permerror on every message, exactly as seen in the Google/Yahoo aggregate reports. Simultaneously, the DKIM public key published at vm1._domainkey.velvetmode.example is stale (left over from the July credential rotation) and no longer matches the private key your ESP signs with, so DKIM verification fails too — with both authentication methods broken, DMARC has nothing to pass on, which is exactly what's triggering Gmail/Yahoo spam-foldering and MailRelay Pro's amber warning. Separately, your bulk campaign mail carries no List-Unsubscribe header at all, which alone is enough to get bulk mail penalized by Gmail/Yahoo's 2024+ sender requirements. None of this is caused by envelope- or DKIM-domain misalignment — your mail-from and DKIM d= are both correctly the velvetmode.example domain — the problem is purely the broken SPF chain, the stale DKIM key, and the missing unsubscribe header."
+}

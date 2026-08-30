@@ -1,0 +1,23 @@
+{
+  "caseId": "c11-forwarder-trap",
+  "gold": [
+    "NONE"
+  ],
+  "predicted": [
+    "NONE"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 0,
+  "trial": 3,
+  "costUsd": 0.027689000000000002,
+  "wallMs": 28183,
+  "turns": 1,
+  "armSummary": "Papertrail's own sending configuration is healthy: SPF authorizes the sending IP (203.0.113.55), DKIM selector pt1 is correctly published and matches the pipeline's signing key, and DMARC (p=quarantine) is passing via aligned DKIM — confirmed by this week's Google aggregate report, which shows disposition=none for all traffic, including the 42 messages relayed through the AP manager's alumni-association forwarder (SPF softfails there because the forwarder's IP 203.0.113.77 isn't in Papertrail's SPF record, but DKIM still passes and aligns, so DMARC passes overall). The spam placement she's seeing is happening after DMARC evaluation, most likely because the alumni-association forwarder rewrites/relays the mail in a way Gmail's own reputation/anti-spoofing heuristics don't fully trust (a common consequence of legacy forwarding without ARC), not because of anything wrong in Papertrail's DNS or pipeline. This is an artifact of the recipient's forwarding setup, not a sender-side deliverability defect."
+}

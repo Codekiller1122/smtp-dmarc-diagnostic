@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c03-esp-alignment\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DMARC_ALIGNMENT_SPF", "DMARC_ALIGNMENT_DKIM"],
+  "summary": "MailRelay Pro's default setup passes SPF (envelope-from bounce.mailrelay-pro.example) and DKIM (signed d=mailrelay-pro.example) on their own merits, but neither identifier is aligned with the visible From domain novapay.example, so DMARC evaluates both as 'fail' even though the underlying checks pass — exactly what the Google/Yahoo aggregate reports show (dkim=fail/spf=fail under DMARC despite pass in auth_results). This is a textbook unaligned ESP default: both the bounce domain and the DKIM signing domain need to be brought under novapay.example for DMARC to actually pass at p=quarantine.",
+  "actions": [
+    {"action": "set_mail_from", "address": "bounces@novapay.example"},
+    {"action": "enable_dkim_signing", "domain": "novapay.example", "selector": "mrp2026"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0306 · input tokens: 2 · output tokens: 2360 · duration: 30s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "envelope MAIL FROM set to bounces@novapay.example"
+  },
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=novapay.example s=mrp2026; public key published at mrp2026._domainkey.novapay.example"
+  }
+]</pre></div>

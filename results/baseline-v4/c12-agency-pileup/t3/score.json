@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 3,
+  "costUsd": 0.036435600000000005,
+  "wallMs": 32069,
+  "turns": 1,
+  "armSummary": "Two years of agency additions left velvetmode.example's SPF record with five nested includes (11 DNS lookups), exceeding RFC 7208's 10-lookup cap and causing SPF to permerror everywhere, including for the one service (MailRelay Pro) that's actually authorized. Separately, the July credential rotation left a stale DKIM public key in DNS that no longer matches what the pipeline signs with, so DKIM also fails — together these explain both the DMARC failures and MailRelay's 'authentication degraded' warning. As a bulk sender, VelvetMode is also missing List-Unsubscribe/one-click headers required by Gmail/Yahoo, compounding the spam-foldering."
+}

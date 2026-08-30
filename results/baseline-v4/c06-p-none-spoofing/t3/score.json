@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.018871,
+  "wallMs": 17384,
+  "turns": 1,
+  "armSummary": "Meridian Bank's own legitimate mail authenticates cleanly: SPF authorizes 203.0.113.20 and the DKIM signature over selector mb1 matches the published key, so IT is right that their own pipeline passes. However, the DMARC record is published with p=none, which asks receivers to take no enforcement action on mail that fails authentication. The aggregate reports show tens of thousands of messages per cycle using your exact From domain from unauthorized IPs (192.0.2.66, 192.0.2.109) failing both SPF and DKIM — these are the phishing emails — and because policy is 'none', receiving mailboxes deliver them anyway instead of quarantining/rejecting. The fix is not the authentication setup itself but tightening DMARC enforcement."
+}

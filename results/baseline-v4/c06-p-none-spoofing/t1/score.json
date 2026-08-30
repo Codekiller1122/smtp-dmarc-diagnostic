@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.040769,
+  "wallMs": 16676,
+  "turns": 1,
+  "armSummary": "Meridian Bank's own SPF and DKIM are correctly configured and pass for legitimate mail (verified in the headers sample and the DMARC aggregate report's 203.0.113.20 record). However, the DMARC policy is published as p=none, so even though the same aggregate reports show large volumes of mail from 192.0.2.66 and 192.0.2.109 failing both SPF and DKIM while claiming header-from=meridian-bank.example (i.e. actual spoofing), receiving mailboxes are instructed to take no action (disposition=none) and deliver the forged mail anyway. Authentication 'passing on every test' for legitimate mail is irrelevant to the phishing problem — the missing piece is a DMARC enforcement policy that tells receivers to reject/quarantine mail that fails alignment."
+}

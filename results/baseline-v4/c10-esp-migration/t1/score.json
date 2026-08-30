@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.063534,
+  "wallMs": 36263,
+  "turns": 1,
+  "armSummary": "The zone's SPF record was never updated to authorize Blastwave's sending IP — it only includes MailRelay's mechanism, so Blastwave's mail (198.51.100.77) fails SPF even though the record itself is syntactically fine and under the lookup limit. Separately, Blastwave signs DKIM as d=blastwave.example instead of your own domain, so even though the signature cryptographically verifies, it never aligns with the From: fernwave.example header required by DMARC. With both authentication methods failing alignment, DMARC quarantines the mail, which is why Outlook is junking it and Gmail can't attest the sender (blank avatar)."
+}

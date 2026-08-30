@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c08-footer-middleware\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DKIM_BODY_MODIFIED"],
+  "summary": "The gateway appliance that adds the attorney-client disclaimer appends the footer text to the message body *after* DKIM signing occurs, so the signed body hash no longer matches the delivered body and DKIM verification fails at every receiving mailbox. Because the envelope-from (bounce.mailrelay-pro.example) is never SPF-aligned with claritylegal.example, DKIM was the only alignment path for DMARC, so this single broken signature causes DMARC to fail and the messages to be quarantined as spam at Gmail/Outlook. SPF, DKIM key publication, and DMARC policy are all otherwise correctly configured — the vendor's appliance is not 'transparent to authentication' as claimed; it mutates the body post-signature. The DNS-published DKIM key already matches what the pipeline signs with, confirming this is a body-modification issue, not a key or selector problem.",
+  "actions": [
+    {"action": "remove_post_sign_append"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0165 · input tokens: 2 · output tokens: 1021 · duration: 16s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "gateway reconfigured: footer now added before DKIM signing (folded into signed body)"
+  }
+]</pre></div>

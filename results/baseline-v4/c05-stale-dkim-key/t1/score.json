@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 1,
+  "costUsd": 0.04281,
+  "wallMs": 20239,
+  "turns": 1,
+  "armSummary": "The DKIM key rotation only regenerated the keypair inside MailRelay Pro — the pipeline is now signing with a new private key, but the px2._domainkey.pixelpress.example TXT record in DNS still holds the OLD public key. Every message therefore gets 'dkim=fail (bad signature)', and since the ESP's bounce domain (bounce.mailrelay-pro.example) isn't aligned with pixelpress.example, DMARC has nothing to fall back on and every message is quarantined — exactly matching the Gmail aggregate report and the spam landing. Republishing the DNS TXT with the public key that matches the pipeline's current signing key will restore an aligned DKIM pass and fix DMARC/inbox placement immediately."
+}

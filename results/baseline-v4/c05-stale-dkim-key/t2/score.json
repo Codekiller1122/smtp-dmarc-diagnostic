@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.028954399999999998,
+  "wallMs": 39298,
+  "turns": 1,
+  "armSummary": "The DKIM key rotation in MailRelay Pro generated a new private/public key pair, but the DNS TXT record at px2._domainkey.pixelpress.example still holds the OLD public key — it was never republished after rotation. This causes every message's DKIM signature to fail verification ('bad signature'), and since your envelope-from (bounce.mailrelay-pro.example) isn't DMARC-aligned with pixelpress.example, DMARC has nothing else to fall back on and fails, pushing mail into Gmail/Fastmail spam or quarantine. The fix is simply to publish the DKIM public key that matches what the pipeline is currently signing with — no other part of your setup (SPF, DMARC policy, unsubscribe headers) needs to change."
+}

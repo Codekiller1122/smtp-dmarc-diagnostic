@@ -1,0 +1,23 @@
+{
+  "caseId": "c05-stale-dkim-key",
+  "gold": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "predicted": [
+    "DKIM_KEY_MISMATCH"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 3,
+  "costUsd": 0.0325844,
+  "wallMs": 44011,
+  "turns": 1,
+  "armSummary": "When you rotated the DKIM keypair in MailRelay Pro, the ESP began signing outgoing mail with a new private key, but the corresponding public key was never re-published at px2._domainkey.pixelpress.example — the DNS record still holds the old public key. Every DKIM signature now fails verification ('bad signature'), so DKIM alignment for DMARC breaks; since your only aligned identity is DKIM (SPF passes but via the unaligned bounce.mailrelay-pro.example domain, which is fine once DKIM aligns), DMARC evaluates to fail-quarantine for essentially 100% of mail, sending everything to spam/quarantine at Gmail and Fastmail. This is a stale-DNS-after-rotation issue, not a Gmail-side policy change — republishing the current signing key's public record will restore DKIM pass and DMARC alignment immediately."
+}

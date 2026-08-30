@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.03862399999999999,
+  "wallMs": 36302,
+  "turns": 1,
+  "armSummary": "TrailForge's root SPF record chains four vendor includes, several of which nest further sub-includes (HelpdeskHQ, CRMCloud, BillingBot), pushing the total DNS lookup count to 11 — over RFC 7208's 10-lookup ceiling — so every SPF check now returns PermError regardless of which IP actually sent the mail, exactly as seen in the Microsoft DMARC report and the bounce message. Because the pipeline also never DKIM-signs outgoing mail, DMARC has no second authentication path to fall back on, so messages fail DMARC outright at Microsoft and get junked. Flattening the vendor includes into direct IP mechanisms (keeping only the actively-used MailRelay include) will bring the lookup count under the limit, and turning on DKIM signing for trailforge.example gives DMARC an aligned, passing signal even if SPF ever breaks again."
+}

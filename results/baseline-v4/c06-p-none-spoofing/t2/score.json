@@ -1,0 +1,23 @@
+{
+  "caseId": "c06-p-none-spoofing",
+  "gold": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "predicted": [
+    "DMARC_POLICY_WEAK"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.018121,
+  "wallMs": 17207,
+  "turns": 1,
+  "armSummary": "Meridian's own SPF and DKIM are correctly configured and pass for legitimate mail sent from 203.0.113.20 — the IT provider is right about that. But the DMARC record is published with p=none, so when criminals send mail with an exact-match From address from unauthorized IPs (192.0.2.66 and 192.0.2.109 in the aggregate reports, tens of thousands of messages, all failing SPF/DKIM alignment), DMARC evaluates the failure correctly but takes no enforcement action — 'disposition=none' means the receiving mailboxes still deliver the phishing to the inbox. The DMARC reports are effectively already proving the spoofing exists; the missing piece is a policy that tells recipients what to do about the failures."
+}

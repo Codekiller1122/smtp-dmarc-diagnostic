@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c02-spf-blowout\t3\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["SPF_LOOKUP_LIMIT", "DKIM_MISSING"],
+  "summary": "Each vendor's 'just add our include' advice was followed literally, and the resulting include chain (helpdesk → 2 sub-includes, CRM → 3 sub-includes, billing → 2 sub-includes, plus MailRelay Pro) adds up to 11 DNS lookups — one over RFC 7208's 10-lookup ceiling — so every SPF check returns permerror, exactly as seen in the Microsoft DMARC report and the bounce message. Because MailRelay Pro was never configured to DKIM-sign (pipeline shows an empty dkim array), there is no second authentication leg to fall back on, so DMARC fails outright and mail lands in junk/gets rejected. The envelope MAIL FROM (orders@trailforge.example) is already aligned with the header From domain, so once the lookup count is brought back under the limit and DKIM signing is turned on, DMARC will pass cleanly under the existing p=none policy.",
+  "actions": [
+    {
+      "action": "set_txt",
+      "name": "trailforge.example",
+      "values": [
+        "v=spf1 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.20 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.40 ip4:192.0.2.41 ip4:198.51.100.10 ~all"
+      ]
+    },
+    {
+      "action": "enable_dkim_signing",
+      "domain": "trailforge.example",
+      "selector": "mrp1"
+    }
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0344 · input tokens: 2 · output tokens: 2893 · duration: 30s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "TXT at trailforge.example set to [\"v=spf1 ip4:192.0.2.10 ip4:192.0.2.11 ip4:192.0.2.20 ip4:192.0.2.30 ip4:192.0.2.31 ip4:192.0.2.32 ip4:192.0.2.40 ip4:192.0.2.41 ip4:198.51.100.10 ~all\"]"
+  },
+  {
+    "ok": true,
+    "detail": "DKIM signing enabled for d=trailforge.example s=mrp1; public key published at mrp1._domainkey.trailforge.example"
+  }
+]</pre></div>

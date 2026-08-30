@@ -1,0 +1,25 @@
+{
+  "caseId": "c03-esp-alignment",
+  "gold": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "DMARC_ALIGNMENT_SPF",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.030561200000000004,
+  "wallMs": 30988,
+  "turns": 1,
+  "armSummary": "MailRelay Pro's default setup passes SPF (envelope-from bounce.mailrelay-pro.example) and DKIM (signed d=mailrelay-pro.example) on their own merits, but neither identifier is aligned with the visible From domain novapay.example, so DMARC evaluates both as 'fail' even though the underlying checks pass — exactly what the Google/Yahoo aggregate reports show (dkim=fail/spf=fail under DMARC despite pass in auth_results). This is a textbook unaligned ESP default: both the bounce domain and the DKIM signing domain need to be brought under novapay.example for DMARC to actually pass at p=quarantine."
+}

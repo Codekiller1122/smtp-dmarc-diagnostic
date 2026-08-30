@@ -1,0 +1,25 @@
+{
+  "caseId": "c10-esp-migration",
+  "gold": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "predicted": [
+    "SPF_MISSING_INCLUDE",
+    "DMARC_ALIGNMENT_DKIM"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.053191999999999996,
+  "wallMs": 51413,
+  "turns": 1,
+  "armSummary": "Your SPF record at fernwave.example still only authorizes MailRelay Pro (include:_spf.mailrelay-pro.example) — it was never updated to also authorize Blastwave's sending IP (198.51.100.77), so SPF fails/softfails for every message sent through Blastwave even though the envelope sender itself is properly aligned. Compounding this, Blastwave signs DKIM as its own domain (d=blastwave.example) rather than a subdomain of fernwave.example, so even though DKIM cryptographically verifies, it can never satisfy DMARC alignment on its own. With both SPF failing and DKIM permanently unaligned, DMARC has no path to a pass, which is why Outlook quarantines the mail and Gmail shows the unverified '?' sender icon."
+}

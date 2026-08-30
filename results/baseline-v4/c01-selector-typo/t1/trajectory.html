@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c01-selector-typo\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["DKIM_SELECTOR_MISSING"],
+  "summary": "The ESP is correctly signing outbound mail with a valid DKIM key for d=bloom-botanicals.example, but it signs using selector 'bb1' while the DNS record your agency published is named 'bbl._domainkey.bloom-botanicals.example' (a one-character typo, letter 'l' vs digit '1'). Because no key exists at the exact selector name the signature references, Gmail sees DKIM as 'no key' (neutral) and, since your envelope-from (bounce.mailrelay-pro.example) is never aligned with your From domain, DMARC has nothing else to pass on — so mail is quarantined to spam. SPF and DMARC policy setup are otherwise fine; this is purely a DNS selector-name mismatch, not a signing or key problem.",
+  "actions": [
+    {"action":"publish_pipeline_dkim_key","domain":"bloom-botanicals.example","selector":"bb1"}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0573 · input tokens: 2 · output tokens: 2929 · duration: 34s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "published the pipeline's current public key at bb1._domainkey.bloom-botanicals.example"
+  }
+]</pre></div>

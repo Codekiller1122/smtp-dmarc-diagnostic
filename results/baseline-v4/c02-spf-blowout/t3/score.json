@@ -1,0 +1,25 @@
+{
+  "caseId": "c02-spf-blowout",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.034434,
+  "wallMs": 31612,
+  "turns": 1,
+  "armSummary": "Each vendor's 'just add our include' advice was followed literally, and the resulting include chain (helpdesk → 2 sub-includes, CRM → 3 sub-includes, billing → 2 sub-includes, plus MailRelay Pro) adds up to 11 DNS lookups — one over RFC 7208's 10-lookup ceiling — so every SPF check returns permerror, exactly as seen in the Microsoft DMARC report and the bounce message. Because MailRelay Pro was never configured to DKIM-sign (pipeline shows an empty dkim array), there is no second authentication leg to fall back on, so DMARC fails outright and mail lands in junk/gets rejected. The envelope MAIL FROM (orders@trailforge.example) is already aligned with the header From domain, so once the lookup count is brought back under the limit and DKIM signing is turned on, DMARC will pass cleanly under the existing p=none policy."
+}

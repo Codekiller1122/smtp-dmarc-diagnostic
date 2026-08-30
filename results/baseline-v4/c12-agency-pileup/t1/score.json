@@ -1,0 +1,27 @@
+{
+  "caseId": "c12-agency-pileup",
+  "gold": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "SPF_LOOKUP_LIMIT",
+    "DKIM_KEY_MISMATCH",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 3,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 3,
+  "trial": 1,
+  "costUsd": 0.070133,
+  "wallMs": 38823,
+  "turns": 1,
+  "armSummary": "Your domain's SPF record chains through five legacy/cancelled agency tools (adtrackly, popupgenie, surveysnap, chatnudge, plus mailrelay-pro), pushing DNS lookups to 11 — over RFC 7208's limit of 10 — so every SPF check returns permerror regardless of who actually sent the mail. Separately, DKIM is failing because the public key currently published in DNS (from before the July credential rotation) no longer matches the private key MailRelay Pro is actually signing with, so every signature verifies as invalid. With both SPF and DKIM broken, DMARC has nothing to pass on even though your envelope-from and DKIM d= are correctly aligned to velvetmode.example — fixing these two items alone should restore full authentication. Finally, your campaigns are bulk mail with no List-Unsubscribe header at all, which alone triggers Gmail/Yahoo bulk-sender spam placement and now compliance failure independent of authentication."
+}

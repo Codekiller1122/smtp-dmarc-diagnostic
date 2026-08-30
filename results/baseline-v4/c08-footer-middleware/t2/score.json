@@ -1,0 +1,23 @@
+{
+  "caseId": "c08-footer-middleware",
+  "gold": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "predicted": [
+    "DKIM_BODY_MODIFIED"
+  ],
+  "tp": 1,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 1,
+  "trial": 2,
+  "costUsd": 0.0190986,
+  "wallMs": 18588,
+  "turns": 1,
+  "armSummary": "The compliance gateway appends the attorney-client disclaimer to the message body AFTER Clarity Legal's ESP signs it with DKIM, so the signed body hash no longer matches the delivered content and DKIM verification fails (confirmed by the DMARC aggregate report showing dkim=fail for every message from 198.51.100.10). Because the envelope-from domain (bounce.mailrelay-pro.example) is never DMARC-aligned with claritylegal.example, DKIM is the only mechanism that can produce an aligned pass — with it broken by the footer, every message fails DMARC outright and gets quarantined by Gmail/Outlook per the published p=quarantine policy. SPF, DNS, and the DKIM key/selector setup itself are all correctly configured and not at fault."
+}

@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><title>Trajectory — claude-sonnet-5</title>
+<style>
+body{font:14px/1.5 ui-monospace,Consolas,monospace;background:#111;color:#ddd;max-width:960px;margin:2rem auto;padding:0 1rem}
+.card{border:1px solid #333;border-radius:8px;margin:.6rem 0;padding:.6rem .9rem;overflow-x:auto}
+.card h3{margin:.1rem 0 .4rem;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#888}
+.think{border-left:4px solid #7aa2f7}.call{border-left:4px solid #e0af68}.result{border-left:4px solid #9ece6a}.sys{border-left:4px solid #555;color:#aaa}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font-size:13px}
+summary{cursor:pointer;color:#9ece6a;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+code{background:#222;padding:0 4px;border-radius:4px}
+h1{font-size:18px}
+</style>
+<h1>Trajectory — claude-sonnet-5</h1>
+<p style="color:#888">C:\Projects\deliverability-doctor\results\baseline-v4\c11-forwarder-trap\t1\trajectory.jsonl</p>
+<div class="card sys"><h3>session start</h3><p>model <code>claude-sonnet-5</code> · permissionMode <code>bypassPermissions</code> · tools: </p></div>
+<div class="card think"><h3>assistant</h3><pre>{
+  "defects": ["NONE"],
+  "summary": "Papertrail's own sending is correctly configured: SPF authorizes the sending IP (203.0.113.55), DKIM selector pt1 is published and its public key matches what the pipeline signs with, and DMARC (p=quarantine) evaluates as an aligned pass — confirmed by the aggregate report showing dkim=pass/disposition=none for both the direct send and the forwarded copy. The AP manager only sees a 'could not be verified' banner because her IT department silently forwards her old alumni-association mailbox to her personal inbox; that forwarder relays from a third-party IP (203.0.113.77) not in Papertrail's SPF record, so SPF fails on the forwarded hop (as expected for any forwarded mail), triggering her mail client's authentication warning even though DKIM alignment keeps DMARC passing and the message is not actually being quarantined. This is a benign, recipient-side forwarding artifact, not a Papertrail deliverability defect — other clients seeing normal behavior and a clean dashboard corroborate this.",
+  "actions": [
+    {"action": "no_changes", "reason": "SPF, DKIM, and DMARC are all correctly configured and DMARC evaluates to an aligned pass via DKIM even for the forwarded copy (per the aggregate report). The spam-warning the AP manager sees is caused by her own organization's mail forwarding from an old alumni address, which breaks SPF on that hop — a known, expected side effect of forwarding, not a fault in Papertrail's sending configuration. No change to Papertrail's DNS or pipeline will fix behavior on a forwarding server Papertrail doesn't control; recommend advising the client to whitelist/allowlist the forwarded sender or read receipts at their primary corporate address instead."}
+  ]
+}</pre></div>
+<div class="card sys"><h3>session end</h3><p>turns: 1 · cost: $0.0531 · input tokens: 2 · output tokens: 2406 · duration: 31s</p></div>
+<div class="card call"><h3>applied actions (baseline)</h3><pre>[
+  {
+    "ok": true,
+    "detail": "No changes: SPF, DKIM, and DMARC are all correctly configured and DMARC evaluates to an aligned pass via DKIM even for the forwarded copy (per the aggregate report). The spam-warning the AP manager sees is caused by her own organization's mail forwarding from an old alumni address, which breaks SPF on that hop — a known, expected side effect of forwarding, not a fault in Papertrail's sending configuration. No change to Papertrail's DNS or pipeline will fix behavior on a forwarding server Papertrail doesn't control; recommend advising the client to whitelist/allowlist the forwarded sender or read receipts at their primary corporate address instead."
+  }
+]</pre></div>

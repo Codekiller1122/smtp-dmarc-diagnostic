@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 1,
+  "costUsd": 0.06845899999999999,
+  "wallMs": 47016,
+  "turns": 1,
+  "armSummary": "SPF and DKIM are actually healthy: the envelope sender (schedule@sunset-yoga.example) and DKIM signature (d=sunset-yoga.example, selector sy1) are both aligned with the From domain, the SPF record correctly authorizes MailRelay Pro's sending IP, and the published DKIM key matches the pipeline's current key. The real problem is that sunset-yoga.example has never published a DMARC record — that's also why no weekly aggregate reports exist for your friend to review. Google and Yahoo's 2024+ bulk-sender rules require any domain sending this volume to publish DMARC (even p=none) and to include a valid, one-click List-Unsubscribe header; lacking both is what triggered Gmail's spam-foldering/warning banners in February and Yahoo's more recently."
+}

@@ -1,0 +1,25 @@
+{
+  "caseId": "c09-spf-syntax",
+  "gold": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "predicted": [
+    "SPF_SYNTAX_ERROR",
+    "DKIM_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 2,
+  "costUsd": 0.0273904,
+  "wallMs": 25796,
+  "turns": 1,
+  "armSummary": "The SPF cleanup replaced a valid 'ip4:' mechanism with an invalid 'ipv4:' mechanism in the gearbox-parts.example TXT record; SPF only recognizes 'ip4', so the whole record is malformed and evaluates to permerror (matching the '550 SPF check failed - permanent error' bounces and the DMARC report's spf=permerror). Independently, the sending pipeline is not DKIM-signing at all (dkim: [] in the pipeline config), so there is no fallback authentication once SPF fails, causing DMARC to fail outright and mail to bounce or land in junk. Fixing the SPF typo and turning on DKIM signing will restore aligned, passing authentication for both mechanisms."
+}

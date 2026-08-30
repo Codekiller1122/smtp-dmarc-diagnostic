@@ -1,0 +1,25 @@
+{
+  "caseId": "c07-no-dmarc-newsletter",
+  "gold": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "predicted": [
+    "DMARC_MISSING",
+    "LIST_UNSUB_MISSING"
+  ],
+  "tp": 2,
+  "fp": 0,
+  "fn": 0,
+  "precision": 1,
+  "recall": 1,
+  "f1": 1,
+  "resolved": true,
+  "resolutionDetail": "all checks green",
+  "mutations": 2,
+  "trial": 3,
+  "costUsd": 0.035165,
+  "wallMs": 34168,
+  "turns": 1,
+  "armSummary": "SPF and DKIM are both correctly configured and aligned (the signing domain, envelope-from domain, and From header all match sunset-yoga.example, and the published DKIM key matches the signing key), so authentication itself is not the problem. The real cause is that sunset-yoga.example has no DMARC record at all — which is why the friend's request for 'DMARC weekly reports' turned up nothing, and why Gmail/Yahoo now flag mail from an unauthenticated-by-policy bulk sender under their 2024 bulk-sender requirements. Compounding this, the messages carry no List-Unsubscribe header, a second explicit requirement for bulk senders at that volume, which independently triggers spam-foldering/warnings at both providers."
+}

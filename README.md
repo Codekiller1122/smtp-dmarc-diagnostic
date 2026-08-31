@@ -141,6 +141,18 @@ consequential actions exist only inside the per-run sandbox; the deliverable
 report requires human review before real-world application; no credentials in
 the repo (auth via gitignored `.env`).
 
+## Tooling disclosure
+
+- **Coding agent used to build this project:** Claude Code (Anthropic), model
+  Claude Fable 5, driving the full build — lab, fixtures, harness, arms, docs —
+  under human direction and review. Nothing in this repository predates the
+  competition; every component was written during the sprint (the only
+  pre-existing assets are public npm dependencies, used per their licenses).
+- **Product agents (the solution itself):** Claude Agent SDK (TypeScript),
+  model `claude-sonnet-5` for both the baseline and agent arms. Full
+  trajectories for every product-agent run are in `results/*/​*/t*/trajectory.jsonl`
+  (with clickable `trajectory.html` renders).
+
 ## Run it
 
 See [REPRODUCE.md](REPRODUCE.md). Improvement history with evidence:

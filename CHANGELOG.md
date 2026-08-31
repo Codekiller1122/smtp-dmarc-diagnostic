@@ -241,3 +241,22 @@ a run's failures were read as evidence against the eval first and the models
 second.
 
 **Main failure mode & hot take:** see README (§ Main failure mode, § Hot take).
+
+## 11. Bonus: live advisory mode on a real domain
+
+**What/why:** To show the engine transfers beyond fixtures, added `pnpm live
+<domain>`: the same diagnostic agent pointed at real public DNS,
+diagnosis-only (it cannot and does not modify anything real; fixes become
+copy-pasteable recommendations). Every observed DNS answer is logged
+(`dns-log.json`) because live DNS is mutable and the log is the evidence of
+record.
+
+**Evidence:** `results/live-dovercrest/` — a real run against dovercrest.com
+(owner's permission): correctly walked the live SPF chain (1/10 lookups),
+discovered the actual `google` DKIM selector by probing 20 candidates, read the
+`p=none` DMARC record, returned `NONE` with a staged hardening plan, and
+explicitly listed what an outside-in check cannot determine. $0.26, one
+command.
+
+**Decision:** kept as a bonus path, excluded from the eval by design — the eval
+stays synthetic and reproducible; live mode is the productization proof.

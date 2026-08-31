@@ -11,7 +11,7 @@
     "compare": "tsx src/eval/compare.ts",
     "render-trajectory": "tsx src/eval/render-trajectory.ts",
     "export-results": "tsx src/eval/export-results.ts",
-    "doctor": "tsx src/live/doctor.ts",
+    "live": "tsx src/live/doctor.ts",
     "typecheck": "tsc --noEmit"
   },
   "license": "MIT",

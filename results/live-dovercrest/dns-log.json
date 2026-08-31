@@ -1,0 +1,153 @@
+[
+  {
+    "name": "dovercrest.com",
+    "type": "TXT",
+    "outcome": "ok",
+    "answers": [
+      [
+        "google-site-verification=0QHjLX1NHV38QktQY5dVkNA_ofhRbR5_6CaPno-vtMM"
+      ],
+      [
+        "v=spf1 include:_spf.google.com ~all"
+      ]
+    ]
+  },
+  {
+    "name": "_dmarc.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ok",
+    "answers": [
+      [
+        "v=DMARC1; p=none; rua=mailto:bb580a4fa47a43a6b64b9512f0c4d7fa@dmarc-reports.cloudflare.net"
+      ]
+    ]
+  },
+  {
+    "name": "dovercrest.com",
+    "type": "MX",
+    "outcome": "ok",
+    "answers": [
+      {
+        "exchange": "smtp.google.com",
+        "priority": 10,
+        "type": "MX"
+      }
+    ]
+  },
+  {
+    "name": "default._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "google._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ok",
+    "answers": [
+      [
+        "v=DKIM1;k=rsa;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoiWmnQt17m47cK6cLCq3u9OeEmmN0i34d0xWbaRsMLgbmUAur+qij2htZBqa42l5P8CU7zMd/OdPvXd9peuDoQkIIcQnbATTTWceOFOCk96vzHQkk21RUJgxZRhjQiECcrYcUe5D8My69jUuvdpvGi6mNKWCCc54ODSEr3irp3I8tiKjF1KnArpr9uW1I0oYwzK",
+        "JfQs3U4kRt9TFlWgC3jVP4JHwAoUq6+udUWTlO1yjYyeOlzxcoUEuCkDLfmDKu4HtnQ2nvtOp8GVCzDCU1E1kmJS5IEAaOTpuKsH9Ebtb/Dkt/x1QQ37cwyufgcFhiGuEEzGnSlFmiabOCMh1QwIDAQAB"
+      ]
+    ]
+  },
+  {
+    "name": "selector1._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "selector2._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "k1._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "k2._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "k3._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "s1._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "s2._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "smtp._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "mail._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "dkim._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "mx._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "zoho._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "pm._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "mandrill._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "everlytickey1._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "krs._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "api._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "em._domainkey.dovercrest.com",
+    "type": "TXT",
+    "outcome": "ENOTFOUND"
+  },
+  {
+    "name": "_spf.google.com",
+    "type": "TXT",
+    "outcome": "ok",
+    "answers": [
+      [
+        "v=spf1 ip4:74.125.0.0/16 ip4:209.85.128.0/17 ip6:2001:4860:4864::/56 ip6:2404:6800:4864::/56 ip6:2607:f8b0:4864::/56 ip6:2800:3f0:4864::/56 ip6:2a00:1450:4864::/56 ip6:2c0f:fb50:4864::/56 ~all"
+      ]
+    ]
+  }
+]

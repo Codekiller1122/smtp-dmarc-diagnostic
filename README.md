@@ -141,6 +141,25 @@ consequential actions exist only inside the per-run sandbox; the deliverable
 report requires human review before real-world application; no credentials in
 the repo (auth via gitignored `.env`).
 
+## Bonus: live mode on a real domain
+
+The same agent brain runs against real public DNS, diagnosis-only:
+
+```bash
+pnpm live yourdomain.com
+```
+
+It walks the live SPF chain against the RFC 7208 lookup limit, probes 20 common
+DKIM selector names, reads the DMARC policy, and produces an advisory report —
+recommendations, never applied changes, with every observed DNS answer logged
+to `dns-log.json` as the evidence of record. Included real run:
+[results/live-dovercrest/report-live.md](results/live-dovercrest/report-live.md)
+— a correct `NONE` verdict on a healthy real-world domain (dovercrest.com, run
+with the owner's permission), with staged hardening recommendations and an
+explicit list of what cannot be assessed from outside. The eval never uses live
+mode; it exists to show the engine transfers beyond fixtures — judges can point
+it at any domain they own.
+
 ## Tooling disclosure
 
 - **Coding agent used to build this project:** Claude Code (Anthropic), model

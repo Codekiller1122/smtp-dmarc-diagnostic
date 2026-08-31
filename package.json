@@ -4,6 +4,10 @@
   "private": true,
   "description": "Agentic email deliverability diagnosis: correlates DNS, headers, and DMARC reports, then proves every root cause by experiment in an offline SMTP lab",
   "type": "module",
+  "packageManager": "pnpm@9.1.4",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  },
   "scripts": {
     "lab:smoke": "tsx src/lab/smoke.ts",
     "build:cases": "tsx src/fixtures/build-cases.ts",
